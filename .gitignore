@@ -1,0 +1,22 @@
+# secrets
+.env*
+*.pem
+*.key
+# not published: shows other installed apps
+assets/home-screen.png
+video/launch.jpg
+# downloaded or generated
+node_modules/
+*.tgz
+__pycache__/
+output/
+video/package/
+video/font/
+video/cap/
+video/aud/
+video/seg/
+video/seg2/
+video/*.wav
+video/tts/env/
+video/tts/*.onnx
+video/tts/*.bin
