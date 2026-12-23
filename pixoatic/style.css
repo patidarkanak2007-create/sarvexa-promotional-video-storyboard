@@ -13,7 +13,7 @@ h1,h2,.h{font-family:Sora;font-weight:700;letter-spacing:-.035em;line-height:1.0
 .hl{position:relative;display:inline-block;color:#fff;padding:.02em .16em .08em;margin:0 .13em 0 -.04em}.hl:last-child{margin-right:0}.hl i{position:absolute;inset:0;background:var(--b);z-index:0;transform-origin:0 50%;clip-path:polygon(0 4%,99% 0,100% 95%,1% 100%)}.hl b{position:relative;font-weight:inherit}
 .inkbg .hl{color:var(--ink)}.inkbg .hl i{background:var(--am)}
 .g{position:absolute;border-radius:34px;background:linear-gradient(140deg,#ffffff4d,#ffffff17 45%,#ffffff26);backdrop-filter:blur(22px) saturate(1.35);border:1.5px solid #ffffff66;box-shadow:inset 0 2px 0 #ffffff80,inset 0 -20px 50px #ffffff14,0 30px 70px #00023e73;color:#fff}
-.g2{border-radius:22px;background:#0104528c;border:1.5px solid #ffffff3d}
+.g2{backdrop-filter:none;border-radius:22px;background:#0104528c;border:1.5px solid #ffffff3d}
 .card{position:absolute;background:#fff;border-radius:6px;box-shadow:0 3px 5px #070a3c26,0 26px 50px #070a3c2e}
 .tape{position:absolute;width:130px;height:38px;background:#ffc23dd9;clip-path:polygon(0 0,4% 20%,0 40%,4% 60%,0 80%,4% 100%,96% 100%,100% 80%,96% 60%,100% 40%,96% 20%,100% 0)}
 .chip{display:inline-flex;align-items:center;gap:10px;border-radius:99px;font-weight:700;white-space:nowrap}

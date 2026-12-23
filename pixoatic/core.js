@@ -1,3 +1,4 @@
+gsap.config({force3D:false}); // plain 2D transforms: far fewer browser layers
 const T=gsap.timeline({paused:true,defaults:{ease:'expo.out',duration:.7}}),H=[],stage=document.getElementById('stage');
 // GSAP would tween transformPerspective toward 0 (extreme distortion near the end), so set it statically.
 const _from=T.from.bind(T);T.from=(tg,v,p)=>{if(v.transformPerspective){gsap.set(tg,{transformPerspective:v.transformPerspective});v={...v};delete v.transformPerspective}return _from(tg,v,p)};
