@@ -23,3 +23,4 @@ video/tts/*.bin
 pixoatic/aud/
 pixoatic/seg/
 pixoatic/*.wav
+pixoatic/film2/*.wav

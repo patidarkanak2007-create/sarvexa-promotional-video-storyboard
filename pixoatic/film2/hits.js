@@ -1,0 +1,6 @@
+// lists the moments where something lands on screen -> hits.json (used by mix.py)
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+(async()=>{const s=http.createServer((q,r)=>fs.readFile(path.join(__dirname,q.url),(e,b)=>{const x=path.extname(q.url);r.writeHead(e?404:200,{'content-type':{'.js':'text/javascript','.html':'text/html','.css':'text/css'}[x]||'application/octet-stream'});r.end(b)})).listen(0);await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();await p.goto(`http://127.0.0.1:${s.address().port}/index.html`);await p.waitForFunction('window.ready');
+const h=await p.evaluate(()=>T.getChildren().filter(t=>t.duration()>.05).map(t=>{const v=t.vars,e=String(v.ease||''),f=v.runBackwards,k=v.yoyo?'click':f&&v.scale===0?'pop':f&&/back/.test(e)?'land':/back\.in|expo\.in$/.test(e)?'out':f&&v.yPercent?'rise':'';return[+t.startTime().toFixed(3),k,t.targets().length,v.stagger&&typeof v.stagger=='number'?v.stagger:0]}).filter(x=>x[1]).sort((a,b)=>a[0]-b[0]));
+fs.writeFileSync(path.join(__dirname,'hits.json'),JSON.stringify(h));console.log(h.length);await b.close();s.close()})()

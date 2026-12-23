@@ -34,3 +34,5 @@ Check single frames with `S=1 node render2.js en stills 7,30,60 frame-` from `vi
 ## Pixoatic film
 
 `pixoatic/` holds a separate 81 s, 1920 × 1080, 60 fps film. Run `pixoatic/build.sh`; it needs Node with Playwright, Python 3, ffmpeg and bc. `scenes.js` has the 12 scenes, `boot.js` the captions, `mix.py` the sound, `tts/` the voice scripts. Check frames with `node render.js stills 5,20,60 frame-`. Music and effects come from Mixkit: check their licence before paid ads.
+
+`pixoatic/film2/` is part two of that film (5:28), about what else PO does. Run `pixoatic/setup.sh`, then from `pixoatic/`: `python3 film2/mix.py` for the sound, `film2/seg.sh` for the picture. `s1.js`, `s2.js` and `s3.js` hold the 24 scenes, `models.js` the 3D objects (three.js), `lines.py` the script. `vo.py` makes the voice, `layout.py` the timing, `hits.js` the effect times.
