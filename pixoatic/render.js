@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const M={'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.json':'application/json'};
 (async()=>{const s=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':M[path.extname(f)]||'text/plain'});r.end(b)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
-const [a,b,o]=process.argv.slice(2),F=+(process.env.FPS||30),br=await chromium.launch({args:['--force-gpu-mem-available-mb=6000']})/* default limit drops tiles */,p=await br.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:+(process.env.S||1)});
+const [a,b,o]=process.argv.slice(2),F=+(process.env.FPS||30),br=await chromium.launch({args:['--force-gpu-mem-available-mb=6000','--default-tile-width=4096','--default-tile-height=4096','--max-untiled-layer-width=4096','--max-untiled-layer-height=4096']})/* defaults drop tiles in 4K */,p=await br.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:+(process.env.S||1)});
 p.on('pageerror',e=>{console.error('ERR',e.stack);process.exit(1)});p.on('console',m=>['error','warning'].includes(m.type())&&console.error(m.text()));
 await p.goto(`http://127.0.0.1:${s.address().port}/index.html`);await p.waitForFunction('window.ready',null,{timeout:30000});
 const jw=b=>{for(let i=2;i<b.length;){const m=b[i+1];if(m>=0xc0&&m<=0xc2)return b.readUInt16BE(i+7);i+=2+b.readUInt16BE(i+2)}};

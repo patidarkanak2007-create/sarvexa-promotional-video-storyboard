@@ -41,7 +41,7 @@ ${[['Takes | *ownership.*'],['Reaches out | when it’s | *blocked.*'],['Picks i
 <svg class="f"><g id="or3"><ellipse cx="1545" cy="700" rx="225" ry="112" stroke="#ffffff88" stroke-width="2" fill="none"/><ellipse cx="1545" cy="700" rx="300" ry="160" stroke="#ffffff33" stroke-width="2" fill="none" stroke-dasharray="4 12"/></g></svg>
 <div class="a" id="mk3" style="${box(1467,638,156)}filter:drop-shadow(0 0 22px #ffffffb0)">${po('100%')}</div><div id="oz3"></div>
 <div class="a" id="lw3" style="${box(1240,466,610)}text-align:center;font-size:28px;font-weight:700">Lives where you work</div>`);
-T.from('#p3',{x:-700,rotationY:35,transformPerspective:1600,duration:.9},8.05);
+T.from('#p3',{x:-700,scaleX:0.73,skewY:5,duration:.9},8.05);
 {const V=[["I've taken ownership of DIAG-892.",8.45,.5,9.0],["I need one thing before I can investigate:",9.2,.5,9.75],["Got it. Starting root-cause analysis.",11.2,.5,11.8]],e=$('#ct3');
 HK(3,t=>{let s='<span style="opacity:.5">Write a comment</span>';V.forEach(([x,a,d,p])=>{if(t>=a&&t<p)s=x.slice(0,Math.ceil(pr(t,a,d)*x.length))+'<span style="color:#0a12f2">|</span>'});e.innerHTML=s});
 V.forEach(v=>T.to('#sb3',{scale:.78,duration:.08,yoyo:true,repeat:1},v[3]-.1));
@@ -88,7 +88,7 @@ ${code.map((c,i)=>`<div class="a mono cl5" id="cd${c[0]}" style="left:0;right:0;
 ${[1,2].map(n=>`<div class="a" id="mb${n}" style="${box(16,94+[2,5][n-1]*60+10,38,38)}border-radius:50%;background:var(--bad);display:grid;place-items:center;font-size:22px;font-weight:800">${n}</div><div class="a" id="mg${n}" style="${box(16,94+[2,5][n-1]*60+10,38,38)}border-radius:50%;background:var(--okl);color:#052a1b;display:grid;place-items:center"><span style="width:24px">${tick}</span></div>`).join('')}
 <div class="a" id="cp5" style="left:28px;right:28px;bottom:24px;height:66px;border-radius:18px;background:#6dffbd2b;border:2px solid #6dffbd;color:#d5ffec;font-size:27px;font-weight:700;display:flex;align-items:center;padding-left:24px">Commit pushed · fix: address review feedback</div></div>
 <div class="note" style="right:80px;bottom:112px">Illustrative example</div>`);
-headIn('#h5',24.15,'wide');pop('#u5',24.15);T.from('#e5',{x:900,rotationY:-40,transformPerspective:1700,duration:.9},24.15);T.from('.cl5',{x:60,opacity:0,stagger:.04,duration:.5},24.45);
+headIn('#h5',24.15,'wide');pop('#u5',24.15);T.from('#e5',{x:900,scaleX:0.69,skewY:-6,duration:.9},24.15);T.from('.cl5',{x:60,opacity:0,stagger:.04,duration:.5},24.45);
 [['r50',24.9],['r51',25.3],['r52',25.75]].forEach(([i,t])=>T.from('#'+i,{x:-760,duration:.65,ease:'back.out(1.1)'},t));
 $('#dt5').dataset.x=1;HK(5,t=>{const m='@PO',r=' address review feedback.',n=Math.floor(pr(t,26,.75)*(m.length+r.length));$('#dt5').innerHTML=`<b style="color:var(--am)">${m.slice(0,n)}</b>${r.slice(0,Math.max(0,n-m.length))}${n<34&&t>25.9?'|':''}`;
  const b=t<24.95?0:t<25.35?1:t<27.35?2:t<28.1?1:0,q=t>27;$('#nn5').textContent=b;$('#nn5').style.color=b?'#fff':q?'#6dffbd':'#fff';$('#nl5').textContent=b==1?'blocker':'blockers';
@@ -196,7 +196,7 @@ ${mini('m90',80,'Legacy platforms')}${mini('m91',620,'Customer variants')}
 <div class="a h" id="bk9" style="left:32px;top:392px;transform:rotate(-5deg);background:var(--bad);border:5px solid #fff;border-radius:16px;font-size:44px;padding:12px 22px;letter-spacing:0;box-shadow:0 18px 40px #00023e80">BLOCKED</div><div class="a" id="bt9" style="left:318px;top:400px;width:320px;font-size:28px;font-weight:700;line-height:1.3">Merge blocked until the author confirms</div></div>
 <h2 class="a" id="f9" style="${box(1180,806,700)}font-size:53px;white-space:nowrap">${words('Flagged before it *merges.*')}</h2><div class="note" style="right:80px;bottom:112px">Illustrative example</div>`);
 headIn('#h9',54.5,'wide');T.from('#sm9',{opacity:0,x:-40},54.85);T.from('#m90',{y:420,rotation:-9,duration:.7,ease:'back.out(1.3)'},56.05);T.from('#m91',{y:420,rotation:9,duration:.7,ease:'back.out(1.3)'},56.5);
-T.from('#p9',{x:800,rotationY:-40,transformPerspective:1500,duration:.85},56.4);slap('#ex9',56.95);slap('#bk9',57.7,{scale:3});T.from('#bt9',{opacity:0,x:30},57.95);T.to('#p9',{x:14,duration:.05,repeat:7,yoyo:true,ease:'none'},57.9);headIn('#f9',59,'flip');
+T.from('#p9',{x:800,scaleX:0.69,skewY:-6,duration:.85},56.4);slap('#ex9',56.95);slap('#bk9',57.7,{scale:3});T.from('#bt9',{opacity:0,x:30},57.95);T.to('#p9',{x:14,duration:.05,repeat:7,yoyo:true,ease:'none'},57.9);headIn('#f9',59,'flip');
 const fr=t=>cl(.085*pr(t,54.75,.4)+.07*pr(t,55.15,.4)+.3*eio(pr(t,55.55,.9))+.545*pr(t,56.4,3));
 HK(9,t=>{const bt=parseFloat(stage.style.getPropertyValue('--k'))||0,en=back(pr(t,54.5,.55)),d=eio(pr(t,DOCK,.55)),gx=80,gy=mix(236,250,d)+(1-en)*500,gw=mix(1760,1060,d),gh=mix(690,462,d),ca=$('#g9');ca.style.transform=`translate(${gx}px,${gy}px)`;ca.style.width=gw+'px';ca.style.height=gh+'px';ca.style.opacity=cl(en*1.3);
  const x0=gx+44,x1=gx+gw-44,base=gy+gh-72,top=gy+mix(170,160,d),H=base-top,f=fr(t),PX=v=>mix(x0,x1,v),PY=v=>base-F(v)*H*1.06,xf=PX(f),yf=PY(f);
@@ -256,7 +256,7 @@ ${['GitHub','Issue tickets','Knowledge base'].map((n,i)=>`<div class="a br11" st
 <h1 class="a" id="h11" style="${box(1230,110,680)}font-size:86px;white-space:nowrap">${words('New project?')}</h1><h1 class="a" id="h11b" style="${box(1230,222,680)}font-size:74px;white-space:nowrap">${words('Around *an* *hour.*')}</h1>
 <div class="g" id="b110" style="${box(1230,400,620,170)}padding:36px 36px;font-size:34px;line-height:1.38">1-click import of an existing <span class="mono" style="font-size:31px;color:#ffdf94">project-hints.yaml</span></div>
 <div class="g" id="b111" style="${box(1230,600,620,220)}padding:36px 36px;font-size:34px;line-height:1.38">Repositories and knowledge base spaces auto-discovered. Zero credential entry.</div>`);
-T.from('#f11',{y:1000,rotationX:-40,transformPerspective:1600,duration:.9},69.65);headIn('#h11',69.85,'flip');headIn('#h11b',70.7,'flip');
+T.from('#f11',{y:1000,scaleY:.72,skewX:-6,duration:.9},69.65);headIn('#h11',69.85,'flip');headIn('#h11b',70.7,'flip');
 type('#ty11','A short overview of the project',70.1,1.2,73.4);
 [['.rp1',71],['.rp2',71.3],['.rp3',71.5],['.sp1',71.8],['.sp2',72.05]].forEach(([s,t])=>pop('#s11 '+s,t,{y:0}));
 pop('#b110',71.2);pop('#b111',72.1);pop('#bt11',72.5);T.to('#bt11',{scale:.95,duration:.09,yoyo:true,repeat:1},73.15);T.from('.br11',{opacity:0,y:30,stagger:.08,duration:.4},73.1);pop('#kl11',75.5);
