@@ -51,3 +51,6 @@ const HK=(n,f)=>H.push(t=>{if(t>=S[n-1]-.05&&t<=S[n]+.6)f(t)});
 
 // small lockup: mark + wordmark, h = mark height
 const lockup=(h,col,id='')=>`<div ${id?`id="${id}"`:''} style="display:flex;align-items:center;gap:${h*.32}px;color:${col}">${mark(`height:${h}px;width:${h*1.06}px`)}<div class="wm" style="position:static;width:${h*3}px"></div></div>`;
+
+// PO product logo (panda), always on white
+const po=w=>`<img src="lib/po-icon.png" style="width:${w};display:block">`,poTile=s=>`<span style="display:grid;place-items:center;overflow:hidden;width:${s}px;height:${s}px;border-radius:${s*.28}px;background:#fff;box-shadow:0 10px 26px #00023e40">${po('92%')}</span>`;

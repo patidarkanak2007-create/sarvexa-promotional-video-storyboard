@@ -2,6 +2,7 @@
 import sys,re,json
 from kokoro_onnx import Kokoro
 import soundfile as sf,numpy as np
+# "Pixoatic" below is only a stand-in word that gen() speaks as the product name, PO
 L=[(0.25,"Not another coding agent.",2.6),(3.55,"Your newest teammate. Meet Pixoatic.",4.1),(8.25,"It takes ownership. Asks when it's blocked. Then picks right back up.",6.0),
 (15.5,"A bug comes in. Pixoatic checks for duplicates, finds the root cause, and proves the fix.",7.6),(24.1,"When a reviewer comments, Pixoatic fixes the code and replies on the pull request.",7),
 (33.2,"It sees your whole system: the code, the tickets, and the reasons behind them.",5.2),(38.85,"GitHub shows what's built. Issue tickets, what's planned. Knowledge base, why.",4.75),
@@ -12,7 +13,7 @@ k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
 TM=json.load(open('time.json'));inv=lambda t:float(np.interp(t,TM['S'],TM['B']))  # scene time -> film time
 VO=.8*k.get_voice_style('am_onyx')+.2*k.get_voice_style('am_fenrir')  # deep voice, livelier delivery
 def gen(t,v,sp):
-    p=k.tokenizer.phonemize(t,'en-us'); p=p.replace(k.tokenizer.phonemize("Pixoatic").strip(),"pˈɪksˈoʊtˌɪk")
+    p=k.tokenizer.phonemize(t,'en-us'); p=p.replace(k.tokenizer.phonemize("Pixoatic").strip(),"pˈoʊ")
     a,sr=k.create(p,voice=v,speed=sp,is_phonemes=True); i=np.where(abs(a)>.01)[0]; return a[max(0,i[0]-400):i[-1]+2000],sr
 if __name__=='__main__':
     if sys.argv[1]=='test':

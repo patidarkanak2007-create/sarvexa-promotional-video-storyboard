@@ -33,3 +33,4 @@ svg{display:block;overflow:visible}svg.f{position:absolute;inset:0;width:1920px;
 .sc{box-shadow:0 0 0 80px var(--paper)}.inkbg{box-shadow:0 0 0 80px #0206a6}
 .hl{scale:calc(1 + var(--k,0)*.045)}
 #cap span.on.now{color:var(--am)}
+.av{overflow:hidden}
