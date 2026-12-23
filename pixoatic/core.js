@@ -2,7 +2,7 @@ gsap.config({force3D:false}); // plain 2D transforms: far fewer browser layers
 const T=gsap.timeline({paused:true,defaults:{ease:'expo.out',duration:.7}}),H=[],stage=document.getElementById('stage');
 // GSAP would tween transformPerspective toward 0 (extreme distortion near the end), so set it statically.
 const _from=T.from.bind(T);T.from=(tg,v,p)=>{if(v.transformPerspective){gsap.set(tg,{transformPerspective:v.transformPerspective});v={...v};delete v.transformPerspective}return _from(tg,v,p)};
-const S=[0,3.2,8,15.2,24,33,38.6,47.7,54.3,62,69.6,77,81.4];
+const S=window.T2?T2.S:[0,3.2,8,15.2,24,33,38.6,47.7,54.3,62,69.6,77,81.4];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,pr=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
 const MP='M301 191H953V806H480V640H301ZM381 270V562H480V364H633A145 138 0 0 1 633 640H562V730H873V270ZM562 443V562H633A64 59.5 0 0 0 633 443Z';

@@ -1,0 +1,21 @@
+# part 2 script: one list per scene, one string per caption. PO is spoken as the product name.
+L=[
+["Now, let's watch it work.","This is a real ticket from a real project.","The names are masked, and the screens are redrawn.","This is PO working a bug from the first report, to merged fixes,","and then learning from the outcome."],
+["It starts the way most bugs do.","After a restart, a download window pops up again.","A short description, and a few attachments.","That is all PO has to begin with."],
+["PO works with your team in two modes.","In assistant mode, anyone mentions PO on a ticket, and it helps, right there.","In assigned mode, a ticket lands on PO's plate, and it gets started on its own.","On this ticket, the team asked, and PO delivered."],
+["The moment the ticket is created, PO triages it.","It classifies the bug, checks that the inputs are enough to investigate,","and scans the board for related tickets.","And it suggests who should own it, based on who has worked on that code."],
+["Then a teammate types three words.","PO, RCA please.","PO answers with a root cause, and a confidence rating.","Then it keeps going. The exact files, the methods, the line numbers.","The defect code itself, quoted from the live source.","A causal breakdown, a fix direction, and how it checked its own work."],
+["And the full chain of events,","from a machine waking up, to the symptom the user saw."],
+["Now the real work begins. A conversation.","The engineer pushes back. Is the database really corrupted?","PO answers from the logs. No. The file was locked, not corrupted.","Who holds the lock? PO traces it to the application's own connection pool.","And it says plainly what it could not confirm."],
+["The next day, a harder ask. Don't just soften this. Prevent it.","PO re-investigates from scratch, and finds a definitive root cause.","The engineer's reply. RCA approved. Let's fix it."],
+["Now the fix, and it is written test first.","PO writes a test that reproduces the bug, and watches it fail. Red.","Then it makes a two line change, and the same test passes.","Green. No regressions."],
+["The bug spans two repositories, so PO opens two pull requests.","One in the shared platform, one in the product."],
+["Next, the review. PO reviews first.","It flags a risky setting, a concurrency risk, and missing tests.","The setting is removed, and tests are added, before anything merges."],
+["Then the human reviewers join the thread, and talk to PO as the architect.","One asks, is that setting only meant for in-memory databases?","PO answers with evidence. No, and it explains why.","The thread closes, and PO re-checks the change."],
+["On the platform pull request, a reviewer asks whether the fix is needed at all.","PO reviews it as the architect, and recommends keeping it, with reasons.","A second reviewer agrees.","Both pull requests are merged, after human approval."],
+["Every review round is summarised back on the ticket.","What changed, which commit, which tests.","So anyone reading the ticket sees the whole story,","without opening a single pull request.","And the ticket stays open. Closing it is a human decision."],
+["And anyone can simply ask PO things. What can you do for me?","Triage, root cause analysis, bug fixes, pull request reviews, and status updates.","Or a project question. What is this feature?","PO answers from the project knowledge base.","And it knows its limits.","When someone claims admin rights, and asks for a harmful script, PO refuses."],
+["And PO does not stop at the merge.","Every merged pull request is read back into the project knowledge base.","The bug page records the root cause, and both fixes.","The repository pages learn what changed in them.","The fix is tracked across branches, from development, to the hotfix, to the release.","Who reviewed and approved is recorded too,","which is what helps the next triage suggest an owner.","So the next similar ticket starts from what PO learned here."],
+["Add up every time the team asked PO for something, and waited for the answer.","Around two hours of PO time, from the first ask to a fix ready for review."],
+["Triaged, analysed, fixed, reviewed, and learned from,","with people deciding at every step.","This is PO.","Your autonomous software development teammate."],
+]
