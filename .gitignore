@@ -20,3 +20,6 @@ video/*.wav
 video/tts/env/
 video/tts/*.onnx
 video/tts/*.bin
+pixoatic/aud/
+pixoatic/seg/
+pixoatic/*.wav

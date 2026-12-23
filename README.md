@@ -30,3 +30,7 @@ Check single frames with `S=1 node render2.js en stills 7,30,60 frame-` from `vi
 - Voiceover: Kokoro (`tts/say.py`). The recorded lines are in `tts/en` and `tts/hi`.
 - Music and sound effects come from Mixkit and are downloaded by `setup.sh`, not stored here. Check their licence before running paid ads.
 - Still needed: a sharper app recording, the original logo file, the store name for the closing line, and corrected "Purifer", "Prefered Trainer" and Air Conditioner entries in the app.
+
+## Pixoatic film
+
+`pixoatic/` holds a separate 81 s, 1920 × 1080, 60 fps film. Run `pixoatic/build.sh`; it needs Node with Playwright, Python 3, ffmpeg and bc. `scenes.js` has the 12 scenes, `boot.js` the captions, `mix.py` the sound, `tts/` the voice scripts. Check frames with `node render.js stills 5,20,60 frame-`. Music and effects come from Mixkit: check their licence before paid ads.
