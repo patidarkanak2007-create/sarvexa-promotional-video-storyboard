@@ -1,4 +1,4 @@
-# voice (vo/*.wav) + music (aud/157.mp3) + effects (aud/s*.mp3) -> mix.wav
+# voice (vo/*.wav) + music (aud/m1.wav) + effects (aud/s*.mp3) -> mix.wav
 import subprocess,json,wave,numpy as np
 TM=json.load(open('time.json'));B=TM['B'];D=B[-1];inv=lambda t:float(np.interp(t,TM['S'],B))  # scene time -> film time
 LN=json.load(open('vo/len.json'));V=[(f'vo/{n:02d}.wav',t) for n,t,*_ in LN];X=[]
@@ -26,7 +26,7 @@ for b in B[1:-1]:put(b,boom(.55));put(b-TM['beat']*2,riser(.22,TM['beat']*2))
 for t in (2.0,9.85,29.95,43.75,57.8,65.95,67.15,77.6,78.65):put(inv(t),boom(.4,.5))
 put(B[-1]-4*TM['beat'],boom(.7,1.4))
 w=wave.open('aud/fx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(fx,-1,1)*32000).astype('<i2').tobytes());w.close();X.append(('aud/fx.wav',0,.8))
-cmd=['ffmpeg','-v','error','-y','-ss','0.233','-i','aud/157.mp3'];st='aresample=48000,aformat=channel_layouts=stereo'
+cmd=['ffmpeg','-v','error','-y','-i','aud/m1.wav'];st='aresample=48000,aformat=channel_layouts=stereo'
 f=f'[0]atrim=0:{D},volume=0.5,{st},afade=t=in:d=0.3,afade=t=out:st={D-1.8}:d=1.8[m];';v=[];x=[]
 for i,(p,t) in enumerate(V,1):cmd+=['-i',p];f+=f'[{i}]{st},adelay={int(t*1000)}|{int(t*1000)}[a{i}];';v.append(f'[a{i}]')
 for i,(p,t,g) in enumerate(X,len(V)+1):cmd+=['-i',p];f+=f'[{i}]{st},volume={g},adelay={int(t*1000)}|{int(t*1000)}[a{i}];';x.append(f'[a{i}]')

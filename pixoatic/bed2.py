@@ -2,7 +2,7 @@
 import subprocess,json,wave,numpy as np
 from scipy.signal import butter,sosfiltfilt
 s=open('time2.js').read();S=json.loads(s[s.index('{'):])['S'];D=S[-1];SR=48000;bt=60/140
-a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss','0.233','-i','aud/157.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2)
+a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','aud/m1.wav','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2)
 L=int(round(48*4*bt*SR));n=int((D+1)*SR);x=int(.012*SR);o=np.zeros((n+L+x*2,2),'f4');r=np.linspace(0,1,x)[:,None]
 for k in range(n//L+1):
     c=a[:L+x].copy();c[-x:]*=1-r

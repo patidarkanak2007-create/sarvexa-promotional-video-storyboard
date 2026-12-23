@@ -8,7 +8,7 @@ def save(p,a):
 def put(o,t,a):
     i=int(max(0,t)*SR);a=a[:len(o)-i];o[i:i+len(a)]+=a
 # music: 48 bars looped, muffled under the detailed scenes, a beat of silence before the big turns
-m=load('aud/868.mp3',2);L=96*SR;x=int(.015*SR);r=np.linspace(0,1,x)[:,None];bed=np.zeros((N+L+x*2,2),'f4')
+m=load('aud/m2.wav',2);L=96*SR;x=int(.015*SR);r=np.linspace(0,1,x)[:,None];bed=np.zeros((N+L+x*2,2),'f4')
 for k in range(N//L+1):
     c=m[:L+x].copy();c[-x:]*=1-r
     if k:c[:x]*=r
