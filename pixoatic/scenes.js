@@ -3,28 +3,28 @@ add(1,'inkbg',`${inkBg(1,560,-60,900)}<svg class="f" id="o1l"></svg><div id="o1"
 <div class="g" id="q1" style="${box(330,425,1260,230)}border-radius:48px"><div class="h" id="q1t" style="position:absolute;left:62px;top:66px;font-size:80px;white-space:nowrap"></div><div id="q1b" class="a" style="right:36px;top:67px;width:96px;height:96px;border-radius:30px;background:var(--am);color:var(--ink);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="46"><path d="M12 20V5M5 11l7-7 7 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <svg class="a" style="left:50px;top:60px" width="1030" height="100"><path class="sk1" d="M4 62C200 38 360 74 560 52S900 66 1026 46" stroke="#ffc23d" stroke-width="13" fill="none" stroke-linecap="round"/></svg></div>
 <h1 id="n1" class="a" style="left:0;right:0;top:470px;text-align:center;font-size:210px">${words('Not this *one.*')}</h1>`);
-type('#q1t','Another AI coding agent?',-.25,1.35,1.5);
-draw('#s1 .sk1',1.45,.35);T.to('#q1b',{scale:.8,duration:.1,yoyo:true,repeat:1,ease:'power1.inOut'},1.2);
-T.to('#q1',{y:-255,scale:.62,opacity:.75,duration:.6,ease:'expo.inOut'},1.72);
-headIn('#n1',1.95,'flip');
+type('#q1t','Another AI coding agent?',-.3,1.2,1.1);
+draw('#s1 .sk1',1.08,.3);T.to('#q1b',{scale:.8,duration:.1,yoyo:true,repeat:1,ease:'power1.inOut'},.92);
+T.to('#q1',{y:-255,scale:.62,opacity:.75,duration:.6,ease:'expo.inOut'},1.3);
+headIn('#n1',1.5,'flip');
 {const ic=['M6 7l-5 5 5 5M18 7l5 5-5 5','M4 5h16v11H9l-5 4z','M5 12h14M12 5v14','M4 6h16M4 12h10M4 18h13','M12 3l8 5v8l-8 5-8-5V8z','M5 5h14v14H5zM9 9h6v6H9z','M3 12h4l3-8 4 16 3-8h4','M12 4a8 8 0 100 16 8 8 0 000-16z'];
 $('#o1').innerHTML=ic.map((d,i)=>`<div class="g" id="oc${i}" style="left:-62px;top:-62px;width:124px;height:124px;border-radius:36px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="58"><path d="${d}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`).join('');
-HK(1,t=>{const x=eio(pr(t,1.7,.7));$('#o1l').innerHTML=[0,1].map(k=>`<ellipse cx="960" cy="540" rx="${780+k*70+x*500}" ry="${330+k*40+x*300}" transform="rotate(${-9+k*3} 960 540)" stroke="#ffffff" stroke-opacity="${(.42-k*.2)*(1-x*.7)}" stroke-width="2" fill="none"/>`).join('');
+HK(1,t=>{const x=eio(pr(t,1.28,.7));$('#o1l').innerHTML=[0,1].map(k=>`<ellipse cx="960" cy="540" rx="${780+k*70+x*500}" ry="${330+k*40+x*300}" transform="rotate(${-9+k*3} 960 540)" stroke="#ffffff" stroke-opacity="${(.42-k*.2)*(1-x*.7)}" stroke-width="2" fill="none"/>`).join('');
  ic.forEach((_,i)=>{const a=i/8*6.283+t*.85+x*1.4,X=780+x*640,Y=330+x*420,c=Math.cos(a)*X,s=Math.sin(a)*Y,r=-.157,z=(Math.sin(a)+1)/2;const e=$('#oc'+i);e.style.transform=`translate(${960+c*Math.cos(r)-s*Math.sin(r)}px,${540+c*Math.sin(r)+s*Math.cos(r)}px) scale(${mix(.62,1.12,z)*eo(pr(t,-.4+i*.05,.6))})`;e.style.opacity=mix(.6,1,z)*(1-x*.6)})})}
 
 // 2 ── meet Pixoatic: white collage
-add(2,'paper',`${paperBg(2,3.15,[['blue',-90,-70,760,1230,-3],['half',560,640,460,460,0],['rule',1380,-190,700,330,5],['amber',1610,700,420,150,-8],['sky',1240,830,820,330,4],['navy',520,-60,200,300,12]])}
-<div class="card" id="lc2" style="${box(150,170,600,660)}transform:rotate(-3deg)"><div class="tape" style="left:235px;top:-20px"></div><div class="a" style="${box(140,80,320)}color:var(--b)">${markDraw('m2')}</div><div class="wm" id="w2" style="left:70px;top:460px;width:460px;color:#0109c0"></div></div>
-<h1 id="h2" class="a" style="${box(880,210,1000)}font-size:124px">${words('Your newest | *teammate*')}</h1>
-<div id="it2" class="a h" style="${box(890,610)}font-size:92px;line-height:140px">It</div>
-<div id="v2" class="a" style="${box(1010,600,10,160)}background:var(--ink);overflow:hidden;border-radius:26px;transform:rotate(-2deg);color:#fff"></div>`);
-T.from('#lc2',{y:-900,rotation:18,duration:.75,ease:'back.out(1.1)'},3.15);
-T.fromTo('#m2',{strokeDashoffset:1},{strokeDashoffset:0,duration:.95,ease:'power2.inOut'},3.5);
-T.from('#w2',{clipPath:'inset(0 100% 0 0)',x:-30,duration:.6},4.2);
+add(2,'paper',`${paperBg(2,3.15,[['blue',-150,-170,640,400,-4],['half',1380,-140,560,560,0],['rule',-90,760,720,420,6],['amber',1610,820,420,220,-8],['sky',1240,880,620,300,4],['navy',430,960,340,220,-5]])}
+<div class="a" id="lk2" style="${box(70,56)}">${lockup(62,'#fff')}</div>
+<div class="card" id="lc2" style="${box(765,170,390,126)}transform:rotate(-1.5deg)"><div class="tape" style="left:130px;top:-22px"></div><div class="wm" id="w2" style="left:55px;top:32px;width:280px;color:#0109c0"></div></div>
+<h1 id="h2" class="a" style="left:0;right:0;top:372px;text-align:center;font-size:140px;white-space:nowrap">${words('Your newest *teammate*')}</h1>
+<div class="a" id="it2" style="left:0;right:0;top:640px;display:flex;justify-content:center;gap:30px"><div class="h" style="font-size:96px;line-height:150px">It</div>
+<div id="v2" style="position:relative;height:160px;width:10px;background:var(--ink);overflow:hidden;border-radius:26px;transform:rotate(-2deg);color:#fff"></div></div>`);
+T.from('#lk2',{x:-420,duration:.7},3.55);T.from('#lc2',{y:-420,rotation:16,duration:.7,ease:'back.out(1.2)'},3.2);
+T.from('#w2',{clipPath:'inset(0 100% 0 0)',duration:.6},3.6);
 headIn('#h2',3.55,'cut');pop('#it2',4.7);
 {const V=['owns','asks','remembers','learns','watches'],at=[4.75,5.4,5.95,6.6,7.2],w=[330,300,650,370,460],bg=['#070a3c','#0a12f2','#070a3c','#0a12f2','#070a3c'];
 $('#v2').innerHTML=V.map((v,i)=>`<div class="a h" id="vv${i}" style="left:0;top:0;height:160px;line-height:150px;padding-left:44px;font-size:92px;white-space:nowrap">${v}</div>`).join('');
-HK(2,t=>{let W=0;V.forEach((v,i)=>{const k=back(pr(t,at[i],.32)),o=i<4?eo(pr(t,at[i+1],.25)):0;W=mix(W,w[i],k);$('#vv'+i).style.transform=`translateY(${(1-k)*170-o*170}px) rotate(${(1-k)*8}deg)`;if(t>=at[i])$('#v2').style.background=bg[i]});$('#v2').style.width=W+'px'})}
+HK(2,t=>{let W=0;V.forEach((v,i)=>{const k=back(pr(t,at[i],.32)),o=i<4?eo(pr(t,at[i+1],.25)):0;W=mix(W,w[i],k);$('#vv'+i).style.transform=`translateY(${(1-k)*170-o*170}px) rotate(${(1-k)*8}deg)`;if(t>=at[i])$('#v2').style.background=bg[i]});$('#v2').style.width=W+'px';$('#v2').style.opacity=W>30?1:0})}
 
 // 3 ── ticket thread: comment-box glass + orbit of tools
 const cm=(id,x,y,w,h,n,body,p)=>`<div class="g g2" id="${id}" style="${box(x,y,w,h)}"><div class="av ${p?'p':''}" style="left:20px;top:20px">${p||mark()}</div><div class="nm a" style="left:96px;top:15px">${n}</div><div class="a" style="left:96px;top:46px;right:20px;font-size:27px;line-height:1.38">${body}</div></div>`;
@@ -39,7 +39,7 @@ ${cm('c33',36,568,1018,144,'Pixoatic',"<span class='mono' style='font-size:23px'
 <div class="a" id="cb3" style="${box(36,742,1014,92)}border-radius:28px;background:#fff;color:var(--ink)"><div class="a" style="left:32px;top:29px;font-size:27px;width:850px;height:40px;overflow:hidden;white-space:nowrap" id="ct3"></div><div class="a" id="sb3" style="right:14px;top:14px;width:64px;height:64px;border-radius:20px;background:var(--b);color:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="32"><path d="M12 20V5M5 11l7-7 7 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
 ${[['Takes | *ownership.*'],['Reaches out | when it’s | *blocked.*'],['Picks it right | *back* *up.*']].map((h,i)=>`<h1 class="a" id="h3${i}" style="${box(1240,90,660)}font-size:80px">${words(h[0])}</h1>`).join('')}
 <svg class="f"><g id="or3"><ellipse cx="1545" cy="700" rx="225" ry="112" stroke="#ffffff88" stroke-width="2" fill="none"/><ellipse cx="1545" cy="700" rx="300" ry="160" stroke="#ffffff33" stroke-width="2" fill="none" stroke-dasharray="4 12"/></g></svg>
-<div class="a" id="mk3" style="${box(1485,640,120)}color:#fff">${mark('width:100%')}</div><div id="oz3"></div>
+<div class="a" id="mk3" style="${box(1500,654,90)}color:#fff">${mark('width:100%')}</div><div id="oz3"></div>
 <div class="a" id="lw3" style="${box(1240,466,610)}text-align:center;font-size:28px;font-weight:700">Lives where you work</div>`);
 T.from('#p3',{x:-700,rotationY:35,transformPerspective:1600,duration:.9},8.05);
 {const V=[["I've taken ownership of DIAG-892.",8.45,.5,9.0],["I need one thing before I can investigate:",9.2,.5,9.75],["Got it. Starting root-cause analysis.",11.2,.5,11.8]],e=$('#ct3');
@@ -65,9 +65,9 @@ ${pc(2,570,-1.2,'03 · Proof','Proof of fix',`<div class="chip" style="border:2.
 ${pc(3,520,1.8,'04 · Handoff','PR opened',`<span class="mono chip" style="background:#dfe5ff;color:var(--bd);font-size:23px;padding:10px 18px">bugfix/DIAG-892_pixoatic</span>${li('l43','Proof attached')}${li('l44','Ready for human review')}`)}</div>
 <div class="a chip" id="u4" style="${box(90,44)}background:var(--b);color:#fff;font-size:24px;padding:8px 22px">Use case</div><h1 class="a" id="h4" style="${box(86,98)}font-size:84px;white-space:nowrap">${words('Bug to *verified* fix')}</h1>
 <div class="card" id="cf4" style="right:70px;top:54px;padding:20px 30px;transform:rotate(1.5deg);text-align:right"><div style="font-size:22px;font-weight:700;color:var(--b)">Continues from <span class="mono">DIAG-892</span></div><div style="font-size:26px">ECU connection fails during double-launch</div></div>
-<div class="note" style="left:60px;bottom:18px;font-size:19px">Illustrative example. Targets are design goals.</div>`);
+<div class="note" style="left:60px;bottom:5px;font-size:19px">Illustrative example. Targets are design goals.</div>`);
 headIn('#h4',15.35,'cut');slap('#u4',15.4);slap('#cf4',15.6);
-[[0,15.75],[1,18.0],[2,19.75],[3,21.5]].forEach(([i,t])=>T.from('#k4'+i,{y:-760,rotation:i%2?22:-22,duration:.7,ease:'back.out(1.1)'},t));
+[[0,15.75],[1,18.0],[2,19.75],[3,21.5]].forEach(([i,t])=>T.from('#k4'+i,{y:-1150,rotation:i%2?22:-22,duration:.7,ease:'back.out(1.1)'},t));
 draw('#ln4',16,5.8,'none');
 [['l40',16.3],['l41',16.65],['l42',17.35],['d40',18.4],['d41',18.65],['d42',18.9],['d44',19.5],['l43',22.1],['l44',22.4]].forEach(([i,t])=>T.from('#'+i,{x:-40,opacity:0,duration:.4,ease:'back.out(1.6)'},t));
 [['g40',17.7],['d43',19.1],['g41',19.4],['b40',20.1],['b41',20.55],['b42',21]].forEach(([i,t])=>slap('#'+i,t));
@@ -150,8 +150,8 @@ add(8,'paper',`${paperBg(8,47.65,[['blue',930,130,1100,860,4],['half',-140,700,5
 <svg class="f">${[0,1].map(i=>`<path class="ar8" d="M${250+i*70} ${400+i*215}c-90 40 -90 100 -14 118" stroke="#070a3c" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</svg>
 ${st.map((s,i)=>`<div class="a" id="s8${i}" style="${box(100+i*85,240+i*215,570,165)}background:${s[2]};color:${s[3]};border:7px solid #fff;border-radius:10px;box-shadow:0 18px 36px #070a3c33;transform:rotate(${[-2,1.2,-1][i]}deg);padding:22px 32px"><div class="h" style="font-size:44px;display:flex;gap:16px;align-items:center">${s[0]}${i==2?ck('background:#fff;color:#0b8f55;width:40px;height:40px'):''}</div><div style="font-size:26px;line-height:1.3;margin-top:4px">${s[1]}</div></div>`).join('')}
 ${cs.map((c,i)=>`<div class="card" id="c8${i}" style="${box(900+(i%2)*478,[196,232][i%2]+(i>>1)*370,452,340)}transform:rotate(${[-1.6,1.4,1.1,-1.3][i]}deg);padding:34px 34px"><div class="tape" style="left:161px;top:-20px"></div><div style="font-size:25px;font-weight:800;color:var(--b)">${c[0]}</div><div class="h" style="font-size:37px;margin:4px 0 12px;white-space:nowrap">${c[1]}</div><div style="font-size:27px;line-height:1.36">${c[2]}</div></div>`).join('')}`);
-headIn('#h8',47.85,'cut');[48.35,48.9,49.45].forEach((t,i)=>T.from('#s8'+i,{x:-800,rotation:-25,duration:.7,ease:'back.out(1.1)'},t));draw('#s8 .ar8',48.9,.5);
-[49.7,50.15,50.6,51.05].forEach((t,i)=>T.from('#c8'+i,{y:900,x:300,rotation:i%2?30:-30,duration:.7,ease:'back.out(1.05)'},t));
+headIn('#h8',47.85,'cut');[48.35,48.9,49.45].forEach((t,i)=>T.from('#s8'+i,{x:-1100,rotation:-25,duration:.7,ease:'back.out(1.1)'},t));draw('#s8 .ar8',48.9,.5);
+[49.7,50.15,50.6,51.05].forEach((t,i)=>T.from('#c8'+i,{y:1250,x:300,rotation:i%2?30:-30,duration:.7,ease:'back.out(1.05)'},t));
 [51.9,52.4,52.9].forEach((t,i)=>T.to('#s8'+i,{scale:1.07,duration:.22,yoyo:true,repeat:1,ease:'power2.inOut'},t))}
 
 // 9 ── never clocks out: graphs instead of the clock
@@ -181,7 +181,7 @@ const hc=(i,y,ti,d)=>`<div class="card" id="h10${i}" style="${box(1170,y,660,236
 add(10,'paper',`${paperBg(10,61.95,[['sky',-120,170,860,760,-6],['amber',1660,-70,380,210,8],['half',1300,660,560,560,0],['rule',1080,130,840,480,3],['navy',-90,900,520,280,5]])}<svg class="f" id="g10"></svg>
 <h1 class="a" id="h10" style="${box(80,60)}font-size:100px;white-space:nowrap">${words('You stay *in* control.')}</h1>
 ${A.map((a,i)=>`<div class="card" id="a10${i}" style="${box(100,ys[i]-54,430,108)}border-radius:10px;transform:rotate(${[-1.5,1,-1,1.6][i]}deg);display:flex;align-items:center;gap:22px;padding-left:34px"><i style="width:22px;height:22px;background:var(--b)"></i><span class="h" style="font-size:46px">${a}</span></div>`).join('')}
-<div class="a" id="gt10" style="${box(780,232,170,540)}background:linear-gradient(#1a24ff,#0109b4);border:8px solid #fff;border-radius:14px;box-shadow:0 24px 50px #0a12f24d;color:#fff"><div class="a" style="left:37px;top:28px;width:80px">${mark('width:100%')}</div><div class="a h" style="left:77px;top:310px;transform:translate(-50%,-50%) rotate(-90deg);font-size:40px;white-space:nowrap;letter-spacing:0">Approval gate</div></div>
+<div class="a" id="gt10" style="${box(780,232,170,540)}background:linear-gradient(#1a24ff,#0109b4);border:8px solid #fff;border-radius:14px;box-shadow:0 24px 50px #0a12f24d;color:#fff"><div class="a" style="left:49px;top:30px;width:56px">${mark('width:100%')}</div><div class="a h" style="left:77px;top:310px;transform:translate(-50%,-50%) rotate(-90deg);font-size:40px;white-space:nowrap;letter-spacing:0">Approval gate</div></div>
 ${hc(0,234,'Review + Merge','PR merged by a person')}${hc(1,528,'Close ticket','Ticket closed by a person')}
 <h2 class="a" id="y10" style="${box(560,836,1300)}font-size:62px;white-space:nowrap">${words('You review, *merge* and *close.*')}</h2>
 <svg class="a" id="cu10" style="left:0;top:0;width:76px;filter:drop-shadow(0 8px 10px #070a3c55)" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1.2L8.500 21z" fill="#ffc23d" stroke="#070a3c" stroke-width="1.6" stroke-linejoin="round"/></svg>`);
@@ -215,5 +215,5 @@ HK(11,t=>[0,1,2].forEach(i=>{const k=eio(pr(t,73.3+i*.4,1.3)),e=$('#pb'+i);e.sty
 // 12 ── close
 add(12,'paper',`${paperBg(12,76.95,[['blue',-260,-330,620,500,-8],['sky',1300,560,820,640,6],['blue',1500,720,560,460,-7],['half',-120,560,560,560,0],['amber',1580,-60,420,230,7],['navy',250,960,520,220,-4],['rule',1080,-110,520,260,-4]])}
 <h1 class="a" id="h12" style="left:0;right:0;top:196px;text-align:center;font-size:158px;line-height:1.16">${words('Context once. | Remembered *always.*')}</h1>
-<div class="card" id="lc12" style="${box(560,650,800,250)}transform:rotate(-1.2deg)"><div class="tape" style="left:335px;top:-20px"></div><div class="a" style="${box(56,46,166)}color:var(--b)">${markDraw('m12')}</div><div class="wm" id="w12" style="left:270px;top:76px;width:472px;color:#0109c0"></div></div>`);
+<div class="card" id="lc12" style="${box(735,700,450,140)}transform:rotate(-1.2deg)"><div class="tape" style="left:160px;top:-20px"></div><div class="a" style="${box(42,34,77)}color:var(--b)">${markDraw('m12')}</div><div class="wm" id="w12" style="left:148px;top:43px;width:254px;color:#0109c0"></div></div>`);
 headIn('#h12',77.1,'cut');T.from('#lc12',{y:600,rotation:14,duration:.8,ease:'back.out(1.1)'},78.35);T.fromTo('#m12',{strokeDashoffset:1},{strokeDashoffset:0,duration:.8,ease:'power2.inOut'},78.6);T.from('#w12',{clipPath:'inset(0 100% 0 0)',x:-20,duration:.6},79.1);

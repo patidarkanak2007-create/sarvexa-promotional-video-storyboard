@@ -1,4 +1,6 @@
 const T=gsap.timeline({paused:true,defaults:{ease:'expo.out',duration:.7}}),H=[],stage=document.getElementById('stage');
+// GSAP would tween transformPerspective toward 0 (extreme distortion near the end), so set it statically.
+const _from=T.from.bind(T);T.from=(tg,v,p)=>{if(v.transformPerspective){gsap.set(tg,{transformPerspective:v.transformPerspective});v={...v};delete v.transformPerspective}return _from(tg,v,p)};
 const S=[0,3.2,8,15.2,24,33,38.6,47.7,54.3,62,69.6,77,81.4];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,pr=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
@@ -38,11 +40,14 @@ function collage(n,t,P){return P.map(([k,x,y,w,h,r],i)=>{const id=`co${n}_${i}`;
  return `<div id="${id}" class="a" style="${box(x,y,w,h)}transform:rotate(${r}deg)"><div style="position:absolute;inset:0;${k=='half'||k=='mark'?'':'filter:drop-shadow(0 12px 16px #070a3c33)'}">${inn}</div></div>`}).join('')}
 const paperBg=(n,t,P)=>`<div class="dots"></div>${collage(n,t,P)}<div class="grain"></div>`;
 function inkBg(n,mx=1150,my=-120,ms=1100){const id='ib'+n;
- H.push(t=>{const e=$('#'+id);e.children[0].style.transform=`translate(${Math.sin(t*.22+n)*60}px,${Math.cos(t*.2+n)*40}px) rotate(${-14+Math.sin(t*.16+n)*7}deg)`;
+ H.push(t=>{const e=$('#'+id);e.children[0].style.transform=`translate(${Math.sin(t*.22+n)*60}px,${Math.cos(t*.2+n)*40}px) rotate(${t*14+n*50}deg)`;
   [1,2,3].forEach(k=>{const a=t*(.34+.07*k)+k*2.1+n;e.children[k].style.transform=`translate(${960+Math.cos(a)*(820-k*90)}px,${540+Math.sin(a)*(400-k*50)}px)`})});
  const ball=(s,c)=>`<div class="a" style="left:${-s/2}px;top:${-s/2}px;width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(circle at 34% 28%,${c});box-shadow:0 30px 60px #00023e66"></div>`;
- return `<div id="${id}" class="a" style="inset:0"><div class="a" style="left:${mx}px;top:${my}px;width:${ms}px;color:#3a4dff;opacity:.62">${mark('width:100%')}</div>${ball(150,'#a9b8ff,#5468ff 45%,#1722ff')}${ball(90,n==1?'#fff3cf,#ffc23d 45%,#e58a00':'#8fa0ff,#3c4eff 50%,#0f18d8')}${ball(210,'#7f92ff,#1c28ff 50%,#0106a0')}</div><div class="grain"></div>`}
+ return `<div id="${id}" class="a" style="inset:0"><div class="a" style="left:${mx}px;top:${my}px;width:${ms}px;opacity:.5"><svg viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><circle cx="50" cy="50" r="44" stroke="#3a4dff" stroke-width="9" pathLength="100" stroke-dasharray="62 38"/><circle cx="50" cy="50" r="30" stroke="#4a5cff" stroke-width="7" pathLength="100" stroke-dasharray="40 14 26 20"/><circle cx="50" cy="50" r="18" stroke="#3a4dff" stroke-width="5" pathLength="100" stroke-dasharray="70 30"/></g></svg></div>${ball(150,'#a9b8ff,#5468ff 45%,#1722ff')}${ball(90,n==1?'#fff3cf,#ffc23d 45%,#e58a00':'#8fa0ff,#3c4eff 50%,#0f18d8')}${ball(210,'#7f92ff,#1c28ff 50%,#0106a0')}</div><div class="grain"></div>`}
 const bez=(a,b,v)=>v?`M${a[0]} ${a[1]}C${a[0]} ${mix(a[1],b[1],.55)} ${b[0]} ${mix(a[1],b[1],.45)} ${b[0]} ${b[1]}`:`M${a[0]} ${a[1]}C${mix(a[0],b[0],.5)} ${a[1]} ${mix(a[0],b[0],.5)} ${b[1]} ${b[0]} ${b[1]}`;
 const Q=[];function add(n,cls,html){const d=document.createElement('div');d.id='s'+n;d.className='sc '+cls;d.innerHTML=html;stage.appendChild(d);Q.splice(0).forEach(f=>f())}
 // scene-local hook
 const HK=(n,f)=>H.push(t=>{if(t>=S[n-1]-.05&&t<=S[n]+.6)f(t)});
+
+// small lockup: mark + wordmark, h = mark height
+const lockup=(h,col,id='')=>`<div ${id?`id="${id}"`:''} style="display:flex;align-items:center;gap:${h*.32}px;color:${col}">${mark(`height:${h}px;width:${h*1.06}px`)}<div class="wm" style="position:static;width:${h*3}px"></div></div>`;
