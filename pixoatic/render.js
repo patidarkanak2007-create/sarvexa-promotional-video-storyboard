@@ -7,6 +7,6 @@ p.on('pageerror',e=>{console.error('ERR',e.stack);process.exit(1)});p.on('consol
 await p.goto(`http://127.0.0.1:${s.address().port}/index.html`);await p.waitForFunction('window.ready',null,{timeout:30000});
 const shot=async t=>{await p.evaluate(t=>renderAt(t),t);return p.screenshot({type:'jpeg',quality:96})};
 if(a=='stills'){const t0=Date.now(),ts=b.split(',');for(const t of ts)fs.writeFileSync(`${o}${(+t).toFixed(2).padStart(5,'0')}.jpg`,await shot(+t));console.log('ms/frame',(Date.now()-t0)/ts.length)}
-else{const f0=Math.round(a*F),f1=Math.round(b*F),ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',F,'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','1','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',o],{stdio:['pipe','inherit','inherit']});
+else{const f0=Math.round(a*F),f1=Math.round(b*F),ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',F,'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','1','-preset','veryfast','-crf',process.env.CRF||'15','-pix_fmt','yuv420p',o],{stdio:['pipe','inherit','inherit']});
 for(let f=f0;f<f1;f++){const j=await shot(f/F);if(!ff.stdin.write(j))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('DONE',o)}
 await br.close();s.close()})()

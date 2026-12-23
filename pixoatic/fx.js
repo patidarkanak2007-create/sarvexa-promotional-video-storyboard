@@ -4,10 +4,10 @@ const interp=(x,a,b)=>{let i=1;while(i<a.length-1&&x>a[i])i++;return b[i-1]+(x-a
 const warp=o=>interp(o,TM.B,TM.S),unwarp=t=>interp(t,TM.S,TM.B);
 // impacts: [scene time, strength, element to burst from]
 const HIT=[[1.12,.5],[2.0,1,'#n1 .hl'],[4.05,1,'#h2 .hl'],[8.95,.5,'#t31'],[9.85,.6,'#h31 .hl'],[11.9,.6,'#h32 .hl'],[15.85,.8,'#h4 .hl'],[17.7,.4],[19.1,.5,'#d43'],[20.1,.4],[21,.5],[24.65,.8,'#h5 .hl'],[24.95,.5],[25.35,.5],[26.95,.6],[27.7,.6],[29.95,1,'#cl5'],[33.65,.8,'#h6 .hl'],[36.1,.6,'#v6'],[39,.5],[40.4,.5],[41.8,.5],[43.75,.9,'#h7b .hl'],[48.35,.8,'#h8 .hl'],[48.95,.4],[49.5,.7,'#s82'],[55,.8,'#h9 .hl'],[57.8,1.2,'#bk9'],[59.5,.6,'#f9 .hl'],[62.65,.8,'#h10 .hl'],[63.7,.5],[65.95,.8,'#hd0'],[67.15,.8,'#hd1'],[71.15,.8,'#h11b .hl'],[73.2,.5],[77.6,1,'#h12 .hl'],[78.65,1.1,'#lc12']];
-const fxc=document.createElement('canvas');fxc.width=1920;fxc.height=1080;fxc.style.cssText='position:absolute;inset:0;z-index:40;pointer-events:none';const fg=fxc.getContext('2d');
+const fxc=document.createElement('canvas');const DP=devicePixelRatio||1;fxc.width=1920*DP;fxc.height=1080*DP;fxc.style.cssText='position:absolute;inset:0;width:1920px;height:1080px;z-index:40;pointer-events:none';const fg=fxc.getContext('2d');fg.scale(DP,DP);
 const rnd=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)};
 const EQ={};
-function eqInit(){for(let n=1;n<=12;n++){const c=document.createElement('canvas');c.width=1920;c.height=300;c.style.cssText='position:absolute;left:0;bottom:0;pointer-events:none';const s=$('#s'+n);s.insertBefore(c,s.children[1]);EQ[n]=c.getContext('2d')}}
+function eqInit(){for(let n=1;n<=12;n++){const c=document.createElement('canvas');c.width=1920*DP;c.height=300*DP;c.style.cssText='width:1920px;height:300px;position:absolute;left:0;bottom:0;pointer-events:none';const s=$('#s'+n);s.insertBefore(c,s.children[1]);EQ[n]=c.getContext('2d');EQ[n].scale(DP,DP)}}
 function eq(n,o,ink){const g=EQ[n],a=BD[Math.min(BD.length-1,Math.floor(o*30))],b=BD[Math.min(BD.length-1,Math.floor(o*30)+1)],f=o*30%1;g.clearRect(0,0,1920,300);g.fillStyle=ink?'rgba(120,145,255,.34)':'rgba(10,18,242,.10)';
  for(let i=0;i<64;i++){const k=i<32?31-i:i-32,h=8+mix(a[k],b[k],f)/99*(150-Math.abs(i-31.5)*-3);g.beginPath();g.roundRect(i*30+4,300-h,22,h+20,8);g.fill()}}
 const beatK=o=>{const p=o/TM.beat,b=Math.floor(p),f=p-b;return Math.exp(-5.5*f)*(b%4==0?1:.6)};
