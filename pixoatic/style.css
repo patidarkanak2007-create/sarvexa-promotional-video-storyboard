@@ -22,10 +22,14 @@ h1,h2,.h{font-family:Sora;font-weight:700;letter-spacing:-.035em;line-height:1.0
 .nm{font-size:21px;font-weight:700;opacity:.85}
 .st{position:absolute;white-space:nowrap}
 #cap{position:absolute;left:0;right:0;bottom:34px;height:58px;z-index:50}
-#cap div{position:absolute;left:50%;transform:translateX(-50%);height:58px;padding:0 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:28px;font-weight:600;display:flex;align-items:center;gap:.28em;white-space:nowrap}
+#cap div{position:absolute;left:50%;transform:translateX(-50%);height:66px;padding:0 34px;border-radius:99px;background:var(--ink);color:#fff;font-size:32px;font-weight:700;display:flex;align-items:center;gap:.28em;white-space:nowrap}
 #cap span{opacity:.55}#cap span.on{opacity:1}
 .strip{position:absolute;top:0;height:1260px;z-index:40;width:400px}
 svg{display:block;overflow:visible}svg.f{position:absolute;inset:0;width:1920px;height:1080px}
 .ck{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ok);color:#fff;flex:none}.ck svg{width:20px}
 .note{position:absolute;font-size:21px;font-weight:600;opacity:.75}
 .wm{background:currentColor;-webkit-mask:url(lib/wordmark.png) center/100% 100%;aspect-ratio:948/204;position:absolute}
+/* energy layer: --k = beat strength 0..1 */
+.sc{box-shadow:0 0 0 80px var(--paper)}.inkbg{box-shadow:0 0 0 80px #0206a6}
+.hl{scale:calc(1 + var(--k,0)*.045)}
+#cap span.on.now{color:var(--am)}

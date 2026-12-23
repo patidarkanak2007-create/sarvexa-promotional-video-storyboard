@@ -1,8 +1,9 @@
+# word timings for the captions
 from faster_whisper import WhisperModel
-import json,librosa
+import json,subprocess,numpy as np
 m=WhisperModel("base.en",device="cpu",compute_type="int8",local_files_only=True)
-T=json.load(open('vo/len.json'));o=[]
-for n,t0,*_ in T:
-    a,_=librosa.load(f'vo/{n:02d}.wav',sr=16000)
-    s,_=m.transcribe(a,word_timestamps=True); w=[(x.word.strip(),float(round(t0+x.start,2))) for y in s for x in y.words]; o.append(w); print(n,w)
+o=[]
+for n,t0,*_ in json.load(open('vo/len.json')):
+    a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'vo/{n:02d}.wav','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,'f4')
+    w=[(x.word.strip(),round(t0+float(x.start),2)) for s in m.transcribe(a,word_timestamps=True)[0] for x in s.words]; o.append(w); print(n,' '.join(x[0] for x in w))
 json.dump(o,open('vo/words.json','w'))

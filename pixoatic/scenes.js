@@ -65,7 +65,7 @@ ${pc(2,570,-1.2,'03 · Proof','Proof of fix',`<div class="chip" style="border:2.
 ${pc(3,520,1.8,'04 · Handoff','PR opened',`<span class="mono chip" style="background:#dfe5ff;color:var(--bd);font-size:23px;padding:10px 18px">bugfix/DIAG-892_pixoatic</span>${li('l43','Proof attached')}${li('l44','Ready for human review')}`)}</div>
 <div class="a chip" id="u4" style="${box(90,44)}background:var(--b);color:#fff;font-size:24px;padding:8px 22px">Use case</div><h1 class="a" id="h4" style="${box(86,98)}font-size:84px;white-space:nowrap">${words('Bug to *verified* fix')}</h1>
 <div class="card" id="cf4" style="right:70px;top:54px;padding:20px 30px;transform:rotate(1.5deg);text-align:right"><div style="font-size:22px;font-weight:700;color:var(--b)">Continues from <span class="mono">DIAG-892</span></div><div style="font-size:26px">ECU connection fails during double-launch</div></div>
-<div class="note" style="left:60px;bottom:5px;font-size:19px">Illustrative example. Targets are design goals.</div>`);
+<div class="note" style="left:80px;bottom:24px;font-size:19px">Illustrative example. Targets are design goals.</div>`);
 headIn('#h4',15.35,'cut');slap('#u4',15.4);slap('#cf4',15.6);
 [[0,15.75],[1,18.0],[2,19.75],[3,21.5]].forEach(([i,t])=>T.from('#k4'+i,{y:-1150,rotation:i%2?22:-22,duration:.7,ease:'back.out(1.1)'},t));
 draw('#ln4',16,5.8,'none');
