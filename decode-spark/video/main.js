@@ -33,7 +33,7 @@ const wm=$('<div id=wm class=a style="z-index:40"></div>');logo(wm,'left:0;top:0
 const top_=(p,h)=>{const e=$(`<div class=s>${h}</div>`,p);p._top=e;return e};
 
 // 1 hook: the interviewer looks straight at the viewer
-S[0].l=[['ask',0,1.28,1.36,'contrast(1.06) saturate(1.05)',4],['ask',1.12,2.0,2.12,'contrast(1.08) saturate(1.05)',15.5]];
+S[0].l=[['ask',0,1.28,1.36,'contrast(1.06) saturate(1.05)',4],['ask',1.5,2.0,2.12,'contrast(1.08) saturate(1.05)',15.5]];
 const shade='<div class=s style="background:linear-gradient(180deg,rgba(0,8,32,.35),rgba(0,8,32,0) 24%,rgba(0,8,32,0) 48%,rgba(0,8,32,.9) 88%)"></div>';
 const h1=top_(S[0],`${shade}<div class=a style="left:64px;top:216px;background:#fff;border-radius:18px;padding:12px 28px 17px;font-size:42px;font-weight:800">POV: aapka interview</div><div class="a h" style="left:64px;top:1290px;font-size:104px">Degree toh<br>theek hai...</div><div class="a h" style="left:64px;top:1240px;font-size:172px">${words('Kaam / *kya* / *aata* *hai?*')}</div>`);
 S[1].l=[['worry',0,1.25,1.4,'grayscale(.75) contrast(1.15) brightness(.82)',3],['write',2,1.2,1.32,'grayscale(.75) contrast(1.15) brightness(.82)']];
@@ -97,7 +97,7 @@ const e9=$(`<div class="s" style="z-index:32"><div class="a c h" style="top:1110
 
 const pop=(e,t,a,ex='')=>{const k=spring(P(t,a,.9));css(e,{opacity:P(t,a,.16),transform:`translateY(${(1-k)*110}px) scale(${.82+.18*k}) ${ex}`})};
 const F=[
-t=>{cut(S[0],t,S[0].l);const h=h1.querySelectorAll('.h');h[0].style.display=t<1.12?'':'none';rise(h[1],t,1.12,.09)},
+t=>{cut(S[0],t,S[0].l);const h=h1.querySelectorAll('.h');h[0].style.display=t<1.5?'':'none';rise(h[1],t,1.5,.1)},
 t=>{cut(S[1],t,S[1].l);const h=h1b.querySelectorAll('.h'),e=h1b.querySelector('#en');h[0].style.display=t<2?'':'none';rise(h[0],t,.35,.12);rise(h[1],t,2.0,.1);const z=out(P(t,2.7,.4));css(e,{opacity:z,transform:`translateX(${(1-z)*-60}px)`});
   const q=(t%.86)/.86,beat=Math.exp(-q*7)+.7*Math.exp(-Math.abs(q-.3)*22);h1b.querySelector('#vig').style.opacity=.6+.4*beat},
 t=>{cut(S[2],t,S[2].l);orbit(t,out(P(t,.25,1.1)));drawLogo(L2,t-.05);L2.style.transform=`scale(${1+t*.012})`;rise(c2,t,1.9,.1);rise(c2b,t,.95,.1)},
@@ -114,7 +114,7 @@ t=>{cut(S[7],t,S[7].l);const k=out(P(t,.05,.7)),q=out(P(t,.55,.7)),f=Math.sin(t*
 t=>{cut(S[8],t,S[8].l);g8.querySelectorAll('.j').forEach((e,i)=>{const a=J[i][2],n=J.filter((x,q)=>q>i).reduce((s,x)=>s+out(P(t,x[2],.45)),0),k=spring(P(t,a,.9));css(e,{opacity:P(t,a,.15)*cl(1-(n-2.2)*1.2),transform:`translateY(${(1-k)*160-n*206}px) scale(${1-n*.03})`});e.querySelector('.tick').style.strokeDashoffset=1-P(t,a+.35,.3)});rise(g8.querySelector('#h8'),t,.2,.12)},
 t=>{cut(S[9],t,S[9].l);const h=h9.querySelectorAll('.h');[0,1.9,3.4].forEach((a,i)=>{const n=[1.9,3.4,9][i];h[i].style.display=t>=a&&t<n?'':'none';rise(h[i],t,a+.08,.09)})},
 t=>{cut(S[10],t,S[10].l);orbit9(t+3,out(P(t,.2,1.1)));drawLogo(L9,t-.05);rise(e9.querySelector('.h'),t,1.75,.09);const b=e9.querySelector('#btn'),k=spring(P(t,2.1,.9)),pu=t>6?1+.022*Math.sin((t-6)*Math.PI*2):1;css(b,{opacity:P(t,2.1,.12),transform:`scale(${(.6+.4*k)*pu})`});
-  const D=[2.88,3.22,3.54,4,4.24,4.68,4.92,5.22,5.5,5.8];e9.querySelectorAll('.dg').forEach((d,i)=>{const z=back(P(t,D[i]-.05,.28));css(d,{opacity:z>0?1:.0,transform:`translateY(${(1-z)*60}px) scale(${.6+.4*z})`})});
+  const D=[3.06,3.36,3.64,4.02,4.24,4.76,5.02,5.3,5.6,5.88];e9.querySelectorAll('.dg').forEach((d,i)=>{const z=back(P(t,D[i]-.05,.28));css(d,{opacity:z>0?1:.0,transform:`translateY(${(1-z)*60}px) scale(${.6+.4*z})`})});
   [['#wa',2.7],['#ct9',2.9],['#url',3.1]].forEach(([s,a])=>{const e=e9.querySelector(s),z=out(P(t,a,.5));css(e,{opacity:z,transform:`translateY(${(1-z)*40}px)`})})}
 ];
 window.renderAt=async t=>{let i=T.findIndex((a,k)=>t<T[k+1]);if(i<0||i>10)i=10;
