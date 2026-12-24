@@ -1,19 +1,39 @@
-# Voice + music + effects, everything placed on the 120 BPM grid. Music is Mixkit track 822, started at 34.13 s so its drop lands on the closing card.
-import subprocess
-T=[0,3,8,14,21,26,31,36,42];VO=[.4,.35,.3,.25,.3,.3,.4,.3,.6]
-ev=[(f'tts/{i+1:02d}.wav',T[i]+VO[i],1.5,1) for i in range(9)]
+# Voice + music + hits on a 120 BPM grid. Music: Mixkit track 132, its drop placed on the logo reveal at 7 s. Booms, riser and heartbeat are synthesised here.
+import subprocess,numpy as np,soundfile as sf
+SR=48000;D=48.5;T=[0,3,7,10.5,15.5,21.5,25,29,32,36,40.5]
+VO=[(1,.12),(2,3.1),(3,7.25),(4,10.7),(5,15.75),(6,21.75),(7,25.15),(8,29.15),(9,32.15),(10,36.1),(11,38.0),(12,40.8)]
+n=int(SR*D);fx=np.zeros(n);rng=np.random.default_rng(3)
+def add(t,a):
+    i=int(t*SR);
+    if i<0: a=a[-i:];i=0
+    a=a[:n-i];fx[i:i+len(a)]+=a
+def boom(g,d=1.1,f=48):
+    t=np.arange(int(SR*d))/SR;ph=2*np.pi*(f*t+95*(1-np.exp(-t*22))/22)
+    return g*(np.tanh(2.2*np.sin(ph)*np.exp(-t*4.2))+.35*rng.standard_normal(len(t))*np.exp(-t*38))
+def riser(d,g):
+    t=np.arange(int(SR*d))/SR;x=np.diff(rng.standard_normal(len(t)+1));return g*x*(t/d)**3
+def heart(g):
+    t=np.arange(int(SR*.3))/SR;b=np.sin(2*np.pi*(52*t+4*(1-np.exp(-t*30))))*np.exp(-t*16);o=np.zeros(int(SR*.6));o[:len(b)]+=b;o[int(SR*.24):int(SR*.24)+len(b)]+=.7*b;return g*np.tanh(o*1.5)
+add(0,boom(.55,.8));add(1.1,boom(.75))
+for k in range(4): add(3+.86*k,heart(.7))
+add(5,riser(2,.22));add(7,boom(1,1.6,42))
+for c in T[3:9]: add(c,boom(.42,.7,52))
+add(19.55,boom(.6));add(36,boom(.5));add(37.9,boom(.45,.7));add(39.0,riser(1.5,.18));add(39.4,boom(.5,.7));add(40.5,boom(1,1.6,42))
+sf.write('fx.wav',fx*.8,SR)
+ev=[(f'tts/{i:02d}.wav',t,1.5,1) for i,t in VO]
 S=lambda i,t,v:ev.append((f'aud/s{i}.mp3',max(0,t),v,0))
-S(1489,.95,.3);S(1492,2.55,.5);S(3109,4.05,.3)
-for c in (8,14,21,26,31,36): S(1490,c-.35,.4)
-S(1492,41.55,.55);S(3109,43.05,.3)
-for t in (8.3,9.75,10.7,14.22,14.85,16.05,17.3,26.4,27.75,28.35,29.45,36.35,37.2,38.6,39.55): S(3005,t,.4)
-for t in (22.25,23.3,23.95): S(1109,t,.45);S(2568,t+.3,.35)
-S(1143,18.4,.3);S(1489,31.1,.35);S(1490,31.8,.35);S(3109,33,.25);S(3108,40.5,.3)
-for d in (1.54,1.88,2.2,2.62,2.9,3.24,3.72,4.02,4.36,4.68): S(2568,42+d-.03,.3)
-cmd=['ffmpeg','-v','error','-y','-ss','34.13','-i','aud/m822.mp3']
-f='[0]atrim=0:50,volume=.62,afade=t=in:d=0.4,afade=t=out:st=47.8:d=2.2,aresample=48000,aformat=channel_layouts=stereo[m];';v=[];x=[]
-for i,(p,t,g,isv) in enumerate(ev,1):
+S(1492,6.55,.45);S(1492,40.05,.45);S(3109,8.05,.25);S(3109,41.55,.25)
+for c in T[3:9]: S(1490,c-.3,.35)
+for t in (10.75,12.1,13.15,15.72,16.35,17.35,18.45,25.2,26.5,26.95,28.15,32.3,33,34,34.75,42.6): S(3005,t,.35)
+for t in (22.35,23.1,23.7): S(1109,t,.4);S(2568,t+.28,.3)
+S(1490,29.5,.3)
+for d in (2.88,3.22,3.54,4,4.24,4.68,4.92,5.22,5.5,5.8): S(2568,40.5+d-.03,.25)
+cmd=['ffmpeg','-v','error','-y','-ss','8.998','-i','aud/m132.mp3','-i','fx.wav']
+# held low under the interview question, builds, then opens up at the drop
+f="[0]atempo=0.99166,aresample=48000,aformat=channel_layouts=stereo,atrim=0:48.5,asplit[q][w];[q]lowpass=f=420,volume='if(lt(t,3),0.55,if(lt(t,7),0.7,0))':eval=frame[ql];[w]volume='if(lt(t,5),0,if(lt(t,7),0.25*(t-5)/2,if(between(t,36,37.9),0.28,0.72)))':eval=frame[wh];[ql][wh]amix=2:normalize=0,afade=t=out:st=46.6:d=1.9[m];[1]aformat=channel_layouts=stereo,volume=0.62[fx];"
+v=[];x=[]
+for i,(p,t,g,isv) in enumerate(ev,2):
     cmd+=['-i',p];f+=f'[{i}]aresample=48000,aformat=channel_layouts=stereo,volume={g},adelay={int(t*1000)}|{int(t*1000)}[a{i}];';(v if isv else x).append(f'[a{i}]')
-f+=''.join(v)+f'amix={len(v)}:normalize=0,highpass=f=85,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.6,apad=whole_dur=50,asplit[v][k];'
-f+=''.join(x)+f'amix={len(x)}:normalize=0,apad=whole_dur=50[x];[m][k]sidechaincompress=threshold=.03:ratio=6:attack=40:release=380[md];[md][v][x]amix=3:normalize=0,atrim=0:50,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[o]'
+f+=''.join(v)+f'amix={len(v)}:normalize=0,highpass=f=120,equalizer=f=3600:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=2.8:attack=6:release=110:makeup=1.8,apad=whole_dur=48.5,asplit[v][k];'
+f+=''.join(x)+f'amix={len(x)}:normalize=0,apad=whole_dur=48.5[x];[m][k]sidechaincompress=threshold=.04:ratio=4.5:attack=30:release=260[md];[md][v][x][fx]amix=4:normalize=0,atrim=0:48.5,acompressor=threshold=-12dB:ratio=2:attack=20:release=200,loudnorm=I=-13:TP=-1.2:LRA=11,aresample=48000[o]'
 subprocess.run(cmd+['-filter_complex',f,'-map','[o]','-c:a','pcm_s16le','mix.wav'],check=True)

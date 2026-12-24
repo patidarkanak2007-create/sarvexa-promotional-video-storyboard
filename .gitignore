@@ -27,3 +27,4 @@ decode-spark/video/aud/
 decode-spark/video/seg/
 decode-spark/video/mix.wav
 decode-spark/video/list.txt
+decode-spark/video/fx.wav
