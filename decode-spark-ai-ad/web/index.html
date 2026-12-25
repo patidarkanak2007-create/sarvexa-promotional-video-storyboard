@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf8"><style>
+@font-face{font-family:A;src:url(al.woff2);font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:D;src:url(ad.woff2);font-weight:100 800;font-stretch:75% 125%;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+:root{--n:#00154A;--o:#FF7300}
+*{box-sizing:border-box;margin:0}body{background:#000;width:1080px;height:1920px;overflow:hidden;font-family:D,A,sans-serif;color:#fff}
+.sc,.fill{position:absolute;inset:0;overflow:hidden}.sc{display:none}.ab{position:absolute}
+.x{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.92}
+.glass{background:linear-gradient(140deg,rgba(190,215,255,.26),rgba(120,160,230,.09) 45%,rgba(10,25,70,.34));backdrop-filter:blur(22px) saturate(1.3);border-radius:44px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 0 0 1.5px rgba(255,255,255,.17),0 40px 80px rgba(0,5,30,.5)}
+#shade{background:linear-gradient(180deg,rgba(0,8,34,.55),transparent 26%,transparent 58%,rgba(0,8,34,.82))}
+#cap{left:60px;right:60px;top:1500px;text-align:center;z-index:60}
+#cap .h{font-size:56px;font-weight:700;line-height:1.22;text-wrap:balance}#cap .e{font-size:41px;font-weight:600;margin-top:8px;opacity:.94;text-wrap:balance}
+#cap.dk{text-shadow:0 2px 18px rgba(0,8,34,.9),0 0 3px rgba(0,8,34,.6)}#cap.lt{color:var(--n)}
+#chip{left:56px;top:84px;width:178px;background:#fff;border-radius:22px;padding:12px 18px 14px;z-index:55}#chip img{width:100%;display:block}
+.tape{position:absolute;padding:20px 44px 12px;font-size:118px;white-space:nowrap}
+.photo{position:absolute;background:#fff;padding:26px;box-shadow:0 26px 50px rgba(0,21,74,.24)}
+</style></head><body>
+<canvas id="gl" class="ab" width="1080" height="1920"></canvas>
+<div id="shade" class="fill"></div>
+<canvas id="ov" class="ab" width="1080" height="1920"></canvas>
+<div id="s0" class="sc"><div class="ab x" id="h1" style="left:64px;top:395px;font-size:104px">THE FUTURE IS</div><div class="ab x" id="h2" style="left:58px;top:500px;font-size:163px;white-space:nowrap"></div><div class="ab x" id="h3" style="left:64px;top:690px;font-size:104px;color:var(--o)">ARE YOU READY?</div></div>
+<div id="s1" class="sc"><div class="ab x" id="t1" style="left:60px;top:1105px;font-size:148px">ARTIFICIAL</div><div class="ab x" id="t2" style="left:60px;top:1245px;font-size:141px;letter-spacing:-.035em">INTELLIGENCE</div></div>
+<div id="s2" class="sc">
+ <div class="ab" id="cb" style="left:80px;top:560px;width:920px;background:#fff;border-radius:48px;color:var(--n);padding:44px 48px 40px;box-shadow:0 60px 120px rgba(0,5,30,.6)">
+  <div style="display:flex;align-items:center;gap:26px"><div style="width:92px;height:92px;border-radius:50%;background:var(--n);color:#fff;display:grid;place-items:center"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></div><div style="font-size:42px;font-weight:700">Student</div></div>
+  <div id="ctx" style="font-size:80px;font-weight:700;margin:34px 0 34px;height:100px;white-space:nowrap"></div>
+  <div style="display:flex;justify-content:flex-end"><div id="send" style="background:var(--o);color:#fff;border-radius:60px;padding:22px 48px 16px;font-size:42px;font-weight:700">Comment</div></div></div>
+ <div class="ab glass" id="rp" style="left:200px;top:1040px;width:800px;padding:36px 42px;display:flex;gap:28px;align-items:center"><div style="flex:none;width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center"><img src="img/logo_star_c.png" width="62"></div><div><div style="font-size:36px;font-weight:600;opacity:.9">Decode Spark</div><div style="font-size:58px;font-weight:700;line-height:1.15">AI data से सीखता है</div></div></div>
+ <div id="wg"></div></div>
+<div id="s3" class="sc" style="background:radial-gradient(900px 900px at 50% 47%,#0b3390,#021046 55%,#000a2a)"><canvas id="ring" class="ab" width="1080" height="1920" style="z-index:5"></canvas>
+ <div class="ab" id="br" style="left:90px;top:520px;width:900px;height:900px;z-index:10;mix-blend-mode:screen;background:url(img/pbrain.jpg) -390px -350px/1800px;-webkit-mask:radial-gradient(closest-side,#000 48%,transparent 82%);filter:hue-rotate(-32deg) contrast(1.25) brightness(1.05)"></div>
+ <div id="cards"></div><div class="ab x" id="o1" style="left:0;right:0;top:300px;text-align:center;font-size:132px;z-index:40"></div></div>
+<div id="s4" class="sc" style="background:#fff"><div id="bd" class="ab" style="width:2160px;height:3840px;left:0;top:0;transform-origin:0 0"></div></div>
+<div id="s5" class="sc"><div class="ab x" id="p0" style="left:60px;right:60px;top:330px;font-size:150px"></div><div id="pl"></div></div>
+<div id="s6" class="sc" style="background:#fff;color:var(--n)"><canvas id="net" class="ab" width="1080" height="1920"></canvas>
+ <div class="ab" id="lg" style="left:115px;top:330px;width:850px;height:588px"><img class="ab" id="l_sw" src="img/logo_swoosh.png"><img class="ab" id="l_de" src="img/logo_decode.png"><img class="ab" id="l_sp" src="img/logo_spark.png"><img class="ab" id="l_st" src="img/logo_star.png"></div>
+ <div class="ab x" id="f1" style="left:0;right:0;top:990px;text-align:center;font-size:96px"><div id="f1a">ARTIFICIAL INTELLIGENCE</div>COURSE</div>
+ <div class="ab" id="f2" style="left:0;right:0;top:1212px;text-align:center;font-size:56px;font-weight:700;font-stretch:112%;color:#c95500">LEARN AI. CREATE THE FUTURE.</div>
+ <div class="ab" id="f3" style="left:110px;width:860px;top:1325px;background:var(--o);border-radius:60px;text-align:center;color:var(--n);padding:34px 0 20px"><div style="font-size:46px;font-weight:700;font-stretch:115%;line-height:1">CONTACT NOW</div><div class="x" style="font-size:122px;line-height:1.05;letter-spacing:-.01em">7771867777</div></div></div>
+<div id="iris" class="fill" style="z-index:65;display:none"></div>
+<div id="chip" class="ab"><img src="img/logo.png"></div>
+<div id="cap" class="ab"><div class="h"></div><div class="e"></div></div>
+<div id="fl" class="fill" style="background:#fff;opacity:0;z-index:70"></div>
+<script src="cfg.js"></script><script src="app.js"></script></body></html>

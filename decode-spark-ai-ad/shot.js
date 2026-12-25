@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+(async()=>{const root=__dirname+'/web';const s=http.createServer((q,r)=>{const f=path.join(root,decodeURI(q.url.split('?')[0]));const e=path.extname(f);fs.readFile(f,(x,d)=>{if(x){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'}[e]||'application/octet-stream'});r.end(d)})}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://localhost:${s.address().port}/index.html`);const m=process.argv[2];
+if(m=='still'){fs.mkdirSync('st',{recursive:true});for(const t of process.argv[3].split(',')){const a=Date.now();await p.evaluate(t=>seek(t),+t);await p.screenshot({path:`st/${t}.jpg`,type:'jpeg',quality:88});console.log(t,Date.now()-a)}}
+else{const[a,z,step,off]=process.argv.slice(3).map(Number);fs.mkdirSync('fr',{recursive:true});for(let f=a+off;f<z;f+=step){const o=`fr/${String(f).padStart(5,'0')}.jpg`;await p.evaluate(t=>seek(t),f/30);await p.screenshot({path:o,type:'jpeg',quality:95})}}
+await b.close();s.close()})().catch(e=>{console.error(e);process.exit(1)});
