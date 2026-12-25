@@ -31,6 +31,6 @@ Check single frames with `S=1 node render2.js en stills 7,30,60 frame-` from `vi
 - Music and sound effects come from Mixkit and are downloaded by `setup.sh`, not stored here. Check their licence before running paid ads.
 - Still needed: a sharper app recording, the original logo file, the store name for the closing line, and corrected "Purifer", "Prefered Trainer" and Air Conditioner entries in the app.
 
-## Decode Spark ad
+## 3D Website (Decode Spark ad)
 
-Source for the 3D website course ad is in `decode-spark-ad/`.
+Source for the 3D website course ad is in `3D-Website/`.

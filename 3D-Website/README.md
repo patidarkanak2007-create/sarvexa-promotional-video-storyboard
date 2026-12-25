@@ -1,4 +1,4 @@
-# Decode Spark: 3D Website Development Course ad
+# 3D Website: Decode Spark course ad
 
 Source for the 38.75 s vertical ad (1080 x 1920, 24 fps).
 
