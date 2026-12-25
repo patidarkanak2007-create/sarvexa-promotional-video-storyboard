@@ -36,10 +36,11 @@ def up(im):
             r=(r.clip(0,1)*255).round().astype('uint8');ye,xe=min(h,y+t),min(w,x+t)
             out[y*4:ye*4,x*4:xe*4]=r[(y-y0)*4:(ye-y0)*4,(x-x0)*4:(xe-x0)*4]
     return out
+PX={'p1':4308099,'p2':4963448,'p3':4308091} # Pexels photo ids
 for n in sys.argv[1:]:
-    im=cv2.imread(f'img/{n}.jpg');h,w=im.shape[:2]
+    im=cv2.imread(f'img/{n}.jpg') if n[0]!='p' else cv2.imread(f'work/px/{PX[n]}.jpg');h,w=im.shape[:2]
     if n=='02': im=im[5:714];h=709
-    W=4400;Hh=round(h*W/w);u=cv2.resize(up(im),(W,Hh),interpolation=cv2.INTER_AREA);l=cv2.resize(im,(W,Hh),interpolation=cv2.INTER_LANCZOS4)
+    W=4400;Hh=round(h*W/w);u=cv2.resize(up(im) if n[0]!='p' else im,(W,Hh),interpolation=cv2.INTER_AREA if n[0]!='p' else 2);l=cv2.resize(im,(W,Hh),interpolation=cv2.INTER_LANCZOS4)
     cv2.imwrite(f'work/{n}.jpg',cv2.addWeighted(u,.75,l,.25,0),[1,95])
     s=(cv2.resize(im,(384,384),interpolation=cv2.INTER_AREA)[...,::-1]/255.-[.485,.456,.406])/[.229,.224,.225]
     d=M.run(None,{mi.name:s.astype('f4').transpose(2,0,1)[None]})[0].squeeze();d=(d-d.min())/(d.max()-d.min())

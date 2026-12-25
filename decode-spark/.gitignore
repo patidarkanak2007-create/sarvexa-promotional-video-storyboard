@@ -8,7 +8,9 @@ tts/env/
 tts/*.onnx
 tts/*.bin
 tts/hm_psi/
-tts/hf_*/
+tts/hf_beta/
+tts/st_*/
+tts/env2/
 web/three.module.js
 web/env/
 font/
@@ -16,3 +18,4 @@ __pycache__/
 img/*.jpg
 web/p*.jpg
 web/end.jpg
+tts/hm_omega/

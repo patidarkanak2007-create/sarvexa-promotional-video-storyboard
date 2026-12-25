@@ -15,8 +15,15 @@ SH=[('11',0,4.7,1.95,1.12,.42,.46,.47,.48,.010,-1.2,1.2,-7,0),
 ('3d',30.8,35.0),
 ('02',35.0,37.5,1.06,1.22,.52,.46,.46,.42,.012,-1.4,1.2,0,0),
 ('01',37.5,39.9,1.20,1.06,.45,.45,.50,.48,.013,1.5,-1.2,0,0),
-('03',39.9,46.6,1.05,1.22,.50,.50,.56,.50,.014,-1.6,1.4,0,0)]
-END=46.4;X=.5
+('03',39.9,46.6,1.05,1.22,.50,.50,.56,.50,.014,-1.6,1.4,0,0),
+('ct',53.35,67.0,'main'),
+('p1',67.0,71.3,1.22,1.08,.47,.54,.50,.52,.013,-1.5,1.2,0,0),
+('p2',71.3,77.7,1.02,1.14,.50,.45,.50,.40,.013,-1.4,1.3,0,0),
+('05',77.7,82.2,1.20,1.05,.44,.42,.50,.45,.013,1.5,-1.2,0,0),
+('p3',82.2,87.5,1.05,1.20,.50,.50,.52,.47,.013,-1.5,1.3,0,0),
+('ct',87.5,89.9,'end'),
+('p2',89.9,93.9,1.30,1.22,.50,.50,.50,.45,.012,-1,1,0,0)]
+END=93.8;X=.5
 gx,gy=np.meshgrid((np.arange(W//4)+.5)/(W//4)-.5,(np.arange(H//4)+.5)/(H//4)-.5);gx=gx.astype('f4');gy=gy.astype('f4')
 vig=np.clip(1.06-1.15*(gx**2+gy**2*.8),.45,1)[...,None]
 VIG=cv2.resize((vig*255).clip(0,255).astype('uint8'),(W,H));VIG=cv2.merge([VIG]*3)
@@ -24,6 +31,7 @@ rs=np.random.RandomState(3);GR=[cv2.merge([rs.normal(128,4.2,(H//2,W//2)).clip(0
 def lut(n):
     x=np.arange(256)/255.;c=x+.06*np.sin((x-.5)*2*np.pi)*(-1)*-1 if False else x-.035*np.sin(2*np.pi*x)
     b,g,r=c+.035*(1-x)**2,c*.985,c*.98
+    if n in('p1','p2','p3'): b,g,r=c*.90+.05*(1-x)**2,c*.87,c*.87
     if n in('09','12','02'): b,g,r=c*.96+.04*(1-x)**2,c*.90,c*.90
     if n=='09': b,g,r=b*.74+.02,g*.70,r*.70
     if n=='13': b,g,r=c*1.08+.05*(1-x),c*.95,c*.97
@@ -41,6 +49,7 @@ def src(n):
     return i,d
 def shot(s,t):
     n,a,b=s[:3];u=(t-a+X/2)/(b-a+X)
+    if n=='ct': return cv2.imread(f'work/ct/{s[3]}{max(0,min((424 if s[3]=="main" else 86),round((t-a+X/2)*F))):03d}.jpg')
     if n=='3d': return cv2.imread(f'work/3d/{max(0,min(149,round((t-a+X/2)*F))):03d}.jpg')
     z0,z1,x0,y0,x1,y1,par,o0,o1,r0,r1=s[3:];i,d=src(n);h,w=i.shape[:2];e=.65*u+.35*ease(u);L=lambda p,q:p+(q-p)*e
     z=np.exp(L(np.log(z0),np.log(z1)));base=min(w/W,h/H);vw,vh=W*base/z/w,H*base/z/h
@@ -62,9 +71,11 @@ def shot(s,t):
     return im
 def zoom(i,z): return cv2.warpAffine(i,np.float32([[z,0,W/2*(1-z)],[0,z,H/2*(1-z)]]),(W,H),flags=1,borderMode=cv2.BORDER_REFLECT)
 def frame(f):
-    t=f/F;k=[j for j,s in enumerate(SH) if s[1]<=t<s[2]];k=k[0];im=shot(SH[k],t)
+    t=f/F;k=[j for j,s in enumerate(SH) if s[1]<=t<s[2]]
+    if not k: return np.zeros((H,W,3),'uint8') # white collage section: no photo behind
+    k=k[0];im=shot(SH[k],t)
     for j,(o,cut) in enumerate(((k-1,SH[k][1]),(k+1,SH[k][2]))): # push-through dissolve
-        if 0<=o<len(SH) and abs(t-cut)<X/2:
+        if 0<=o<len(SH) and abs(t-cut)<X/2 and (SH[o][2]==cut or SH[o][1]==cut):
             m=ease((t-cut+X/2)/X);A,B=(shot(SH[o],t),im) if j==0 else (im,shot(SH[o],t))
             im=cv2.addWeighted(zoom(A,1+.12*m),1-m,zoom(B,1.10-.10*m),m,0)
             g=np.sin(np.pi*m);lk=np.exp(-((gx-(-.9+1.8*m))/.28)**2)*g;im=cv2.add(im,cv2.resize((lk[...,None]*np.float32([90,28,55])).astype('uint8'),(W,H)))

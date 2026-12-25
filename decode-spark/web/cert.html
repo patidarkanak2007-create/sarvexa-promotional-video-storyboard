@@ -1,0 +1,48 @@
+<!doctype html><style>@font-face{font-family:Cz;font-weight:700;src:url(../font/cinzel-latin-700-normal.woff2)}@font-face{font-family:Cv;font-weight:600;src:url(../font/caveat-latin-600-normal.woff2)}@font-face{font-family:P;font-weight:500;src:url(../font/poppins-latin-500-normal.woff2)}@font-face{font-family:P;font-weight:600;src:url(../font/poppins-latin-600-normal.woff2)}body{margin:0;background:#04061a;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {RoomEnvironment} from './env/RoomEnvironment.js';import {RoundedBoxGeometry} from './env/RoundedBoxGeometry.js';
+await Promise.all([...document.fonts].map(f=>f.load()));const logo=new Image();logo.src='logo.png';await logo.decode();
+const W=4096,H=2896;let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return[c,c.getContext('2d')]};
+const [cc,c]=mk(),[mc,m]=mk(); // colour map; metal map (blue=metal, green=roughness)
+c.fillStyle='#fbf9f3';c.fillRect(0,0,W,H);m.fillStyle='rgb(0,190,0)';m.fillRect(0,0,W,H);
+const NAVY='#001850',G='#c2965a',GM='rgb(0,70,255)';
+const both=(f,gold)=>{c.save();c.fillStyle=c.strokeStyle=gold?G:NAVY;f(c);c.restore();m.save();m.fillStyle=m.strokeStyle=gold?GM:'rgb(0,170,0)';f(m);m.restore()};
+// faint guilloche in the paper
+c.globalAlpha=.07;c.strokeStyle='#8a6a1e';c.lineWidth=2;for(let k=0;k<70;k++){c.beginPath();for(let a=0;a<=361;a+=1.5){const r=420+k*9+70*Math.sin(a*Math.PI/180*12+k*.09);const x=W/2+Math.cos(a*Math.PI/180)*r*1.3,y=H/2+Math.sin(a*Math.PI/180)*r;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1;
+const rect=(g,i,w)=>{g.lineWidth=w;g.strokeRect(i,i,W-2*i,H-2*i)};
+both(g=>rect(g,130,54),false);both(g=>rect(g,196,22),true);both(g=>rect(g,236,6),true);both(g=>rect(g,84,10),true);
+for(const [x,y,a] of[[196,196,0],[W-196,196,1],[W-196,H-196,2],[196,H-196,3]])both(g=>{g.translate(x,y);g.rotate(a*Math.PI/2);g.lineWidth=9;for(let k=0;k<4;k++){g.beginPath();g.arc(0,0,130+k*44,0,Math.PI/2);g.stroke()}for(let k=0;k<7;k++){const t=(k+.5)/7*Math.PI/2;g.beginPath();g.arc(Math.cos(t)*325,Math.sin(t)*325,17,0,7);g.fill()}g.beginPath();g.arc(0,0,86,0,7);g.fill()},true);
+const tx=(s,y,f,gold,sp=0,x=W/2)=>both(g=>{g.textAlign='center';g.font=f;g.letterSpacing=sp+'px';g.fillText(s,x+sp/2,y)},gold);
+const lw=760,lh=lw*logo.height/logo.width;c.drawImage(logo,W/2-lw/2,330,lw,lh);
+tx('CERTIFICATE',1160,'700 300px Cz',false,34);tx('OF COURSE COMPLETION',1330,'700 116px Cz',true,26);
+tx('This certificate is presented to',1530,'500 74px P',false);tx('Aapka Naam',1790,'600 270px Cv',false);both(g=>g.fillRect(W/2-820,1850,1640,7),true);
+tx('for successfully completing the course',1990,'500 74px P',false);tx('VLSI Developer & Chip Design',2130,'600 112px P',false);
+for(const [x,s] of[[900,'Date'],[W-900,'Authorised Signatory']]){both(g=>g.fillRect(x-360,2500,720,5),false);tx(s,2590,'500 62px P',false,0,x)}
+// foil seal with the logo's spark
+both(g=>{g.translate(W/2,2430);g.beginPath();for(let i=0;i<72;i++){const r=i%2?196:218,a=i/72*2*Math.PI;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill()},true);
+c.strokeStyle='#8a6114';c.lineWidth=7;for(const r of[178,150]){c.beginPath();c.arc(W/2,2430,r,0,7);c.stroke()}
+for(const g of[c,m]){g.save();g.translate(W/2,2430);g.fillStyle=g===c?NAVY:'rgb(0,120,0)';g.beginPath();const R=112,q=16;g.moveTo(0,-R);g.quadraticCurveTo(q,-q,R*.9,0);g.quadraticCurveTo(q,q,0,R);g.quadraticCurveTo(-q,q,-R*.9,0);g.quadraticCurveTo(-q,-q,0,-R);g.fill();g.restore()}
+c.fillStyle='#7d8199';c.font='500 46px P';c.fillText('Sample design',2420,H-275);
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);R.setSize(1920,1080);document.body.append(R.domElement);R.toneMapping=THREE.LinearToneMapping;R.toneMappingExposure=.76;R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;
+const S=new THREE.Scene();S.background=new THREE.Color(0x04061a);S.fog=new THREE.Fog(0x04061a,3.2,7.5);S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture;
+const T=(cv,srgb)=>{const t=new THREE.CanvasTexture(cv);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;return t};
+const noise=(n,f)=>{const v=document.createElement('canvas');v.width=v.height=n;const g=v.getContext('2d');f(g,n);const t=new THREE.CanvasTexture(v);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=16;return t};
+// walnut desk
+const wood=noise(2048,(g,n)=>{g.fillStyle='#2a1a14';g.fillRect(0,0,n,n);for(let i=0;i<1500;i++){const y=rnd()*n,a=.03+rnd()*.10;g.strokeStyle=rnd()<.5?`rgba(12,6,6,${a})`:`rgba(120,76,48,${a*.8})`;g.lineWidth=.6+rnd()*5;g.beginPath();const p=rnd()*6,q=6+rnd()*16;for(let x=0;x<=n;x+=64)g.lineTo(x,y+Math.sin(x/n*2*Math.PI+p)*q);g.stroke()}});wood.colorSpace=THREE.SRGBColorSpace;wood.repeat.set(3,3);
+const desk=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshStandardMaterial({map:wood,roughness:.42,metalness:0,envMapIntensity:.25}));desk.rotation.x=-Math.PI/2;desk.receiveShadow=true;S.add(desk);
+const leather=noise(1024,(g,n)=>{g.fillStyle='#808080';g.fillRect(0,0,n,n);for(let i=0;i<26000;i++){const v=90+rnd()*90|0;g.fillStyle=`rgba(${v},${v},${v},.5)`;g.beginPath();g.arc(rnd()*n,rnd()*n,1.5+rnd()*4,0,7);g.fill()}});leather.repeat.set(5,4);
+const fold=new THREE.Mesh(new RoundedBoxGeometry(1.62,.03,1.19,4,.014),new THREE.MeshStandardMaterial({color:0x0a1a52,roughness:.55,bumpMap:leather,bumpScale:.6,envMapIntensity:.6}));fold.position.y=.016;fold.castShadow=fold.receiveShadow=true;S.add(fold);
+const pg=new THREE.PlaneGeometry(1.414,1,60,40);{const p=pg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.012*Math.pow(Math.abs(x)/.707,4)*(.75-.5*y)+.006*Math.pow(Math.abs(y)/.5,6))}pg.computeVertexNormals()}
+const mt=T(mc);const paper=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({map:T(cc,1),metalnessMap:mt,roughnessMap:mt,metalness:1,roughness:1,envMapIntensity:1.15}));paper.rotation.x=-Math.PI/2;paper.position.y=.034;paper.castShadow=paper.receiveShadow=true;S.add(paper);
+// pen
+{const p=new THREE.Group(),nv=new THREE.MeshStandardMaterial({color:0x07123c,roughness:.18,metalness:.3}),gd=new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.2,metalness:1});const cy=(a,b,h,y,mm)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,40),mm);q.position.y=y;q.castShadow=true;p.add(q)};cy(.024,.027,.36,.2,nv);cy(.0285,.0285,.02,.015,gd);cy(.027,.02,.24,-.11,nv);cy(.02,.006,.07,-.265,gd);cy(.018,.024,.02,.39,gd);cy(.0045,.0045,.24,.27,gd);p.children.at(-1).position.x=.03;p.rotation.set(Math.PI/2,0,1.12);p.position.set(1.10,.028,.46);S.add(p)}
+const sp=new THREE.SpotLight(0xfff4e4,15,0,.62,.8,1.7);sp.position.set(-1.5,2.7,-1.2);sp.target.position.set(0,0,0);sp.castShadow=true;sp.shadow.mapSize.set(2048,2048);sp.shadow.radius=9;sp.shadow.blurSamples=20;sp.shadow.camera.near=.8;sp.shadow.camera.far=7;sp.shadow.bias=-.0004;S.add(sp,sp.target);
+const pl=(col,i,x,y,z)=>{const l=new THREE.PointLight(col,i,0,1.8);l.position.set(x,y,z);S.add(l);return l};pl(0x6a4cff,3.2,2.6,1,-1.7);pl(0x2f55ff,2.4,-2.6,.9,1.4);const gl=pl(0xffe0a0,1.6,0,.6,0);
+const cam=new THREE.PerspectiveCamera(32,16/9,.02,40),sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)},v=(a,b,k)=>a.clone().lerp(b,k),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+// path: glide over the foil seal and border -> rise to the whole certificate -> slow push
+window.renderAt=(t,mode)=>{let P,L;if(mode=='end'){const k=t/2.6;P=v(V(.12,1.98,1.12),V(.03,1.66,.80),k);L=v(V(0,0,.05),V(0,0,.02),k);gl.position.set(-1+t*.95,.55,.15)}
+else{const a=Math.min(1,t/3.4),k=sm((t-2.3)/2.6),d=Math.max(0,t-4.6)/8;const p0=v(V(-.62,.24,.74),V(.10,.30,.83),a),l0=v(V(-.42,.02,.34),V(.04,.02,.33),a),p1=v(V(.50,2.02,1.40),V(.36,1.86,1.22),d),l1=v(V(.34,0,.09),V(.32,0,.06),d);P=v(p0,p1,k);L=v(l0,l1,k);const g=t<4?-.8+t*.5:-1.1+((t-4)%4.2)*.62;gl.position.set(g,.5,.25)}
+cam.position.copy(P);cam.lookAt(L);R.render(S,cam)};window.ready=1;
+</script>
