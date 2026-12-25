@@ -5,7 +5,7 @@
 | File | Purpose |
 | --- | --- |
 | `web/app.js`, `web/index.html` | The animation. `seek(t)` draws the frame at `t` seconds. |
-| `web/cfg.js` | Scene times and bilingual subtitles |
+| `web/cfg.js` | Scene times and subtitles (Hindi in Roman script) |
 | `shot.js` | Renders stills (`still 1,2,3`) or frames (`frames 0 1110 4 <worker>`) |
 | `depth.py`, `prep.py`, `det.py` | Depth maps and cut-outs, logo layers, object detection |
 | `tts/` | Voiceover takes used (Chatterbox Multilingual, synthetic reference voice) |
