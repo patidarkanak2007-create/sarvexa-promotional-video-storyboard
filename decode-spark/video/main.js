@@ -11,7 +11,7 @@ const NS=T.length-1,VW=W?1920:1080,VH=W?1080:1920;
 const pend=[];
 const clip=(e,name,f)=>{const n=String(1+Math.max(0,Math.min(N[name]-1,Math.floor(f)))).padStart(3,'0');const u=`clips/${name}/${n}.jpg`;if(e._u!==u){e._u=u;const i=new Image();i.src=u;pend.push(i.decode().then(()=>{e._i=i;e.style.backgroundImage=`url(${u})`}))}};
 const WY={ask:30,ask2:30,write:32,worry:42,study:28,bright:42,talk:24,resume:42,mock:24,call:12,desk:34,five:30,grads:30};
-const N={bright:90,type:75,win:170,office:240,talk:120,write:80,worry:70,ask:100,ask2:70,home:60,mock:50,five:60,girl:150,grads:110,campus:75,group:75,study:75,code:65,keys:75,coder:130,desk:170,team:170,resume:60,call:50,shake:50};
+const N={bright:90,type:75,win:170,office:240,talk:120,write:80,worry:70,ask:100,ask2:65,home:60,mock:50,five:60,girl:150,grads:110,campus:75,group:75,study:75,code:65,keys:75,coder:130,desk:170,team:170,resume:60,call:50,shake:50};
 const words=(txt,o='')=>txt.split(' ').map(w=>w=='/'?'<br>':`<span class=w><i>${w.replace(/\*(.+?)\*/,'<span class=o>$1</span>')}</i></span>`).join(' ');
 const rise=(e,t,a,st=.08)=>e.querySelectorAll('.w>i').forEach((w,i)=>{const k=out(P(t,a+i*st,.55));w.style.opacity=k>0?1:0;w.style.transform=`translateY(${(1-k)*150}%) rotate(${(1-k)*7}deg)`});
 const S=[];for(let i=0;i<NS;i++)S.push($('<div class="s sc"></div>'));
