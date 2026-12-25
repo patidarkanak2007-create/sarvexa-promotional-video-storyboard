@@ -1,5 +1,7 @@
 # Decode Spark: Generative AI course ad
 
+See `landscape-4k/` for the later 76 second 4K version, which replaces the old contact number.
+
 35 second vertical ad (1080 x 1920, 30 fps). This folder is a snapshot of the source. The finished video, supplied images, stock footage and voice files are not stored here because this repository is public.
 
 - `main.js`, `index.html`: every scene, drawn per frame by `renderAt(t)`. Expected in a `www/` folder.
