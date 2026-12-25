@@ -4,4 +4,4 @@ ls frl | wc -l
 ffmpeg -v error -y -framerate 30 -i frl/%05d.jpg -i aud/mix.wav -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" $E -crf 19 -maxrate 40M -bufsize 80M out_169.mp4 && echo LSDONE
 for i in 0 1 2 3; do node shot.js frames 0 2100 4 $i & done; wait
 ls fr | wc -l
-ffmpeg -v error -y -framerate 30 -i fr/%05d.jpg -i aud/mix.wav -vf "noise=alls=4:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" $E -crf 18 -maxrate 14M -bufsize 28M out_916.mp4 && echo VDONE
+ffmpeg -v error -y -framerate 30 -i fr/%05d.jpg -i aud/mix.wav -vf "noise=alls=4:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" $E -crf 20 -maxrate 8M -bufsize 16M out_916.mp4 && echo VDONE
