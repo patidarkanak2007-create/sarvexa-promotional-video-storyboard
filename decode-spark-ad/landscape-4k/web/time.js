@@ -1,0 +1,2 @@
+const TL=[['site', 3.95], ['burst', 7.95], ['dev', 12.35], ['devices', 15.55], ['wall', 18.0], ['pay', 20.6], ['live', 25.45], ['train', 27.75], ['course', 30.45], ['cert', 36.65], ['cert2', 39.5], ['resume', 41.9], ['job', 44.15], ['interview', 46.85], ['future', 52.65], ['cert3', 54.35], ['sum', 57.95], ['end', 65.15]];
+const FN={fA:82,fB:82,fC:77,fD:113,fE:216},DEVN=94,JT=0,CF={l:417,t:151,w:1086,h:766},HS=[[400,520,'Polarised lens','UV400, anti-fog'],[800,230,'Hand-stitched leather','Full grain, brass fittings']];
