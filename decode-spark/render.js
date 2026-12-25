@@ -1,0 +1,6 @@
+// node render.js stills t1,t2,..   |  node render.js <f0> <f1> <out.mp4>
+const fs=require('fs'),{spawn}=require('child_process');(async()=>{const[a,b,o]=process.argv.slice(2),{p,close}=await require('./serve')('ad.html');
+const shot=async f=>{const n=String(f).padStart(5,'0');await p.evaluate(([t,s])=>renderAt(t,s),[f/30,`../work/bg/${n}.jpg`]);return p.screenshot({type:'jpeg',quality:95})};
+if(a=='stills'){const t0=Date.now(),l=b.split(',').map(t=>Math.round(t*30));for(const f of l)fs.writeFileSync(`work/st/${String(f).padStart(5,'0')}.jpg`,await shot(f));console.log('ms/frame',(Date.now()-t0)/l.length)}
+else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709','-c:v','libx264','-threads','2','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',o],{stdio:['pipe','inherit','inherit']});
+for(let f=+a;f<+b;f++){if(!ff.stdin.write(await shot(f)))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('DONE',o)}await close()})()

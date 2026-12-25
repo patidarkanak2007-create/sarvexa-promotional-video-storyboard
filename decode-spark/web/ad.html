@@ -1,0 +1,104 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:P;font-weight:500;src:url(../font/poppins-latin-500-normal.woff2)}@font-face{font-family:P;font-weight:600;src:url(../font/poppins-latin-600-normal.woff2)}@font-face{font-family:P;font-weight:700;src:url(../font/poppins-latin-700-normal.woff2)}@font-face{font-family:P;font-weight:800;src:url(../font/poppins-latin-800-normal.woff2)}
+@font-face{font-family:D;font-weight:500;src:url(../font/poppins-devanagari-500-normal.woff2)}@font-face{font-family:D;font-weight:600;src:url(../font/poppins-devanagari-600-normal.woff2)}@font-face{font-family:D;font-weight:700;src:url(../font/poppins-devanagari-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:P,D;color:#fff;--o:#ff7200;--n:#001850}
+.a{position:absolute}.k{will-change:auto}#bg{width:1920px;height:1080px;left:0;top:0}
+.g{position:absolute;background-image:linear-gradient(150deg,rgba(38,40,104,.70),rgba(10,14,48,.80) 55%,rgba(44,24,92,.70)),var(--bl);background-size:100% 100%,1920px 1080px;background-origin:border-box;border:1.5px solid rgba(190,196,255,.34);border-top-color:rgba(255,255,255,.6);border-radius:26px;box-shadow:0 24px 60px rgba(2,4,24,.5)}
+.t{font-weight:700;letter-spacing:.5px;line-height:1.12}.s{font-weight:500;color:#cfd3f5}
+#sub{left:0;width:1920px;top:962px;text-align:center}#sub span{display:inline-block;padding:11px 30px 9px;font-weight:600;font-size:35px;line-height:1.4;background:rgba(5,8,32,.74);border-radius:16px}
+pre{font:500 23px/1.5 'DejaVu Sans Mono',monospace;color:#dfe3ff;white-space:pre}pre b{color:#c79bff;font-weight:500}pre i{color:#ffb066;font-style:normal}pre u{color:#7fd6ff;text-decoration:none}
+.dot{display:inline-block;width:12px;height:12px;border-radius:9px;background:var(--o)}
+.pr{position:absolute;width:390px;height:268px;background:#fff;padding:12px;box-shadow:0 14px 40px rgba(0,24,80,.28);border-radius:4px}.pr img{width:366px;height:244px;display:block}
+svg text{font-family:P;font-weight:600}
+</style><body><img id=bg class=a><div id=scrim class=a style="inset:0"></div><div id=L class=a style="inset:0"></div><div id=sub class=a></div>
+<script type=module>
+const E=x=>{x=Math.min(1,Math.max(0,x));return 1-(1-x)**4},I=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},C=(x,a,b)=>Math.min(b,Math.max(a,x));
+const V=(t,a,b,i=.55,o=.35)=>Math.min(E((t-a)/i),1-I((t-b+o)/o)); // visibility window
+const L=document.getElementById('L'),items=[];
+const add=(h,a,b,f)=>{const w=document.createElement('div');w.innerHTML=h;const e=w.firstElementChild;L.append(e);items.push({e,a,b,f,g:e.classList.contains('g'),x:parseFloat(e.style.left),y:parseFloat(e.style.top)});return e};
+const put=(e,o,x,y,ex='')=>{e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) ${ex}`};
+const ph=await(await fetch('../tts/hm_omega/phrases.json')).json();
+// ---------- brand bug
+add(`<div class=a style="right:56px;top:46px;background:rgba(255,255,255,.95);border-radius:20px;padding:12px 20px 10px;box-shadow:0 10px 30px rgba(2,4,24,.35)"><img src=logo.png style="height:84px;display:block"></div>`,9.6,45.5,(e,t)=>put(e,V(t,9.7,45.4),0,0));
+// ---------- 1 hook
+const hook=(txt,a,b)=>add(`<div class=a style="left:110px;top:640px;font-weight:800;font-size:92px;line-height:1.08;letter-spacing:-1.5px;text-shadow:0 6px 40px rgba(2,4,24,.8)">${txt.map(l=>`<div style="overflow:hidden;padding:4px 0 10px"><div>${l}</div></div>`).join('')}</div>`,a,b,(e,t)=>{e.style.opacity=1-I((t-b+.35)/.35);[...e.children].forEach((c,i)=>c.firstChild.style.transform=`translateY(${(1-E((t-a-i*.16)/.8))*125}%)`)});
+hook(["The World’s Smartest","Technology"],.8,4.6);hook(["Starts With a","<span style='color:#ff8a26'>Tiny Chip.</span>"],5.2,9.3);
+const tag=(x,a,b)=>add(`<div class=a style="right:56px;bottom:40px;font-size:19px;font-weight:500;color:#d6d9f2;background:rgba(5,8,32,.6);padding:7px 16px;border-radius:10px">${x}</div>`,a,b,(e,t)=>put(e,V(t,a,b),0,0));
+tag('Concept visual',5,9.3);tag('Simplified 3D model · not to scale',32,34.9);
+// ---------- 2 semiconductor technology
+{const cap=[[9.4,'Silicon wafer inspection'],[11.9,'Automated wafer handling'],[14.2,'Wafer batch loading']];
+const e=add(`<div class=g style="left:96px;top:676px;width:860px;padding:34px 44px 30px"><div class=t style="font-size:59px">SEMICONDUCTOR<br>TECHNOLOGY</div><div style="height:5px;width:0;background:var(--o);border-radius:3px;margin:18px 0 14px" class=ln></div><div class="s c" style="font-size:29px;height:42px"></div></div>`,9.8,16.4,(e,t)=>{const v=V(t,10,16.35,.7);put(e,v,(1-v)*-70,0,`perspective(1500px) rotateY(${7*Math.cos((t-10)*.6)*1}deg)`);e.querySelector('.ln').style.width=E((t-10.5)/1.2)*300+'px';let c=cap[0];for(const q of cap)if(t>=q[0]+.1)c=q;const n=e.querySelector('.c');n.textContent=c[1];n.style.opacity=E((t-c[0]-.1)/.5)})}
+// ---------- 3 digital design
+const ln='fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"';
+const wave=(b,y,w,h)=>{let d=`M0 ${y-(b[0]?h:0)}`;b.forEach((v,i)=>{d+=`V${y-(v?h:0)}h${w}`});return d};
+const W3=[['DIGITAL<br>ELECTRONICS',`<svg width=470 height=128 viewBox="0 0 470 128"><g ${ln}><path pathLength=1 class=dr stroke="#8fa8ff" transform="translate(70)" d="${wave([0,1,0,1,0,1,0,1,0,1],34,40,26)}"/><path pathLength=1 class=dr stroke="#ff8a26" transform="translate(70)" d="${wave([0,0,1,1,1,1,0,0,0,0],78,40,26)}"/><path pathLength=1 class=dr stroke="#c79bff" transform="translate(70)" d="${wave([0,0,0,1,1,1,1,0,0,0],122,40,26)}"/></g><g fill="#cfd3f5" font-size=21><text x=0 y=32>CLK</text><text x=0 y=76>D</text><text x=0 y=120>Q</text></g></svg>`],
+['LOGIC<br>DESIGN',`<svg width=470 height=128 viewBox="0 0 470 128"><g ${ln}><path pathLength=1 class=dr d="M36 18H200M36 44H200M90 18V84H196M120 44V110H196"/><path pathLength=1 class=dr stroke="#c79bff" d="M186 6Q206 31 186 56M196 6Q216 31 196 56Q240 56 262 31Q240 6 196 6"/><path pathLength=1 class=dr stroke="#ff8a26" d="M196 72V122H226A25 25 0 0 0 226 72Z"/><path pathLength=1 class=dr d="M262 31H330M251 97H330"/></g><g fill="#fff"><circle cx=90 cy=18 r=5 /><circle cx=120 cy=44 r=5 /></g><g fill="#cfd3f5" font-size=21><text x=8 y=25>A</text><text x=8 y=51>B</text><text x=342 y=38>SUM</text><text x=342 y=104>CARRY</text></g></svg>`],
+['RTL<br>DESIGN',`<svg width=470 height=128 viewBox="0 0 470 128"><g ${ln}><path pathLength=1 class=dr stroke="#c79bff" d="M130 8L176 28V88L130 108Z"/><path pathLength=1 class=dr d="M52 34H130M52 84H130M176 58H244"/><path pathLength=1 class=dr stroke="#ff8a26" d="M244 14H334V112H244ZM244 84L262 95L244 106"/><path pathLength=1 class=dr d="M334 58H400"/></g><g fill="#cfd3f5" font-size=21><text x=8 y=41>D0</text><text x=8 y=91>D1</text><text x=134 y=65 font-size=15>MUX</text><text x=268 y=64 fill="#fff">REG</text><text x=412 y=65>Q</text></g></svg>`]];
+const T3=[17.2,17.2+ph[2][1][0],17.2+ph[2][2][0]];
+W3.forEach((w,i)=>add(`<div class=g style="left:${96+i*586}px;top:640px;width:556px;height:296px;padding:26px 36px"><div class=t style="font-size:39px;height:90px">${w[0]}</div><div style="margin-top:20px">${w[1]}</div></div>`,T3[i]-.2,23.6,(e,t)=>{const v=V(t,T3[i]-.1,23.55,.75);put(e,v,(1-v)*120,(1-v)*60+5*Math.sin(t*1.3+i),`perspective(1500px) rotateY(${(1-v)*-50+4*Math.sin(t*.8+i)}deg)`);e.querySelectorAll('.dr').forEach((p,j)=>{p.style.strokeDasharray=1;p.style.strokeDashoffset=1-I((t-T3[i]-.15-j*.12)/.8)})}));
+// ---------- 4 HDL carousel
+const hl=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\b(module|endmodule|parameter|input|output|wire|reg|always|posedge|negedge|if|else|logic|property|endproperty|disable|iff|assert|initial|begin|end|or)\b/g,'<b>$1</b>').replace(/(\d*'[bd]\d+|#\d+)/g,'<i>$1</i>').replace(/(\$\w+)/g,'<u>$1</u>');
+const c1=`module counter #(parameter W = 4)(
+  input  wire         clk,
+  input  wire         rst_n,
+  input  wire         en,
+  output reg  [W-1:0] q
+);
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n)  q <= {W{1'b0}};
+    else if (en) q <= q + 1'b1;
+endmodule`.split('\n'),c2=`module counter_tb;
+  logic clk = 0, rst_n = 0, en = 0;
+  logic [3:0] q;
+  counter dut (.*);
+  always #5 clk = ~clk;
+  property p_count;
+    @(posedge clk) disable iff (!rst_n)
+      en |=> q == $past(q) + 4'd1;
+  endproperty
+  a_count: assert property (p_count);
+  initial begin #12 rst_n = 1; en = 1; #200 $finish; end
+endmodule`.split('\n');
+const q0=[[0,1.5,'0'],...[1,2,3,4,5,6,7].map(k=>[k+.5,k+1.5,k])],u=62;
+const wv=`<svg width=780 height=330 viewBox="0 0 780 330"><g ${ln}><path stroke="#8fa8ff" d="${wave([0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],52,u/1.55,32).replace(/M0/,'M100')}"/><path stroke="#c79bff" d="M100 118H${100+1.2*2*u/1.55}V86H780"/><path stroke="#ff8a26" d="M100 184H${100+1.2*2*u/1.55}V152H780"/></g><g fill="#cfd3f5" font-size=22><text x=0 y=48>clk</text><text x=0 y=114>rst_n</text><text x=0 y=180>en</text><text x=0 y=250>q[3:0]</text></g>${q0.map(([a,b,v])=>{const s=2*u/1.55,x=100+(a==0?0:a*s),y=100+b*s;return`<path ${ln} stroke="#7fd6ff" fill="rgba(127,214,255,.12)" d="M${x+7} 218H${y-7}L${y} 238L${y-7} 258H${x+7}L${x} 238Z"/><text x=${(x+y)/2-6} y=246 fill="#fff" font-size=22>${v}</text>`}).join('')}<line class=cur x1=0 x2=0 y1=8 y2=268 stroke="#ff7200" stroke-width=3 /></svg>`;
+const cards=[['VERILOG','counter.v · RTL',`<pre class=cd></pre>`,c1,42],['SYSTEMVERILOG','counter_tb.sv · testbench',`<pre class=cd style="font-size:20.5px"></pre>`,c2,60],['DESIGN VERIFICATION','Simulation waveform',`<div style="padding-top:18px">${wv}</div><div class=ok style="font-weight:600;font-size:26px;margin-top:-34px;color:#a9f0c8">✓ a_count holds: q steps by 1 on every enabled clock</div>`]];
+const T4=[24.4,24.4+ph[3][1][0],24.4+ph[3][2][0]];
+cards.forEach((c,i)=>add(`<div class=g style="left:96px;top:196px;width:860px;height:640px;padding:34px 40px;transform-origin:50% 50%"><div style="display:flex;justify-content:space-between;align-items:baseline;height:62px"><div class=t style="font-size:47px">${c[0]}</div></div><div class=s style="font-size:23px;padding-bottom:16px;border-bottom:1.5px solid rgba(190,196,255,.3);margin-bottom:16px"><span class=dot style="margin-right:12px"></span>${c[1]}</div>${c[2]}</div>`,23.9,30.8,(e,t)=>{
+ let p=0;for(let k=1;k<3;k++)p+=I((t-T4[k]+.35)/.7);const o=i-p; // o: angle step on the orbit ring; upcoming cards wait off-ring
+ const an=o*2*Math.PI/3,front=Math.cos(an),x=o>.99?700:-Math.sin(an)*-1*430,sc=.70+.30*(front+.5)/1.5;const v=V(t,24,30.75,.6)*(o>=1?0:1)*C((1-o)*2.2,0,1);
+ put(e,v*(front<.4?.55+.45*C((front+.5)/.9,0,1):1),x+(o<-.01||o>.01?200*C(1-front,0,1):0),-10*C(1-front,0,1.5),`perspective(1700px) rotateY(${-Math.sin(an)*24+2.5*Math.sin(t)}deg) scale(${sc})`);e.style.zIndex=Math.round(front*10)+20;
+ const cd=e.querySelector('.cd');if(cd){let n=Math.floor((t-T4[i]+.15)*(i?230:200));const out=[];for(const l of c[3]){if(n<=0)break;out.push(hl(l.slice(0,n)));n-=l.length}cd.innerHTML=out.join('\n')}
+ const cu=e.querySelector('.cur');if(cu){const x=100+C((t-T4[2])/1.7,0,1)*670;cu.setAttribute('x1',x);cu.setAttribute('x2',x);e.querySelector('.ok').style.opacity=E((t-T4[2]-1.5)/.4)}}));
+// ---------- 5 chip architecture
+const an=[];for(let i=0;i<150;i++)an.push(fetch(`../work/3d/${String(i).padStart(3,'0')}.json`).then(r=>r.json()));const A3=await Promise.all(an);
+add(`<div class=a style="left:1308px;top:206px"><div class=t style="font-size:56px;font-weight:800;text-shadow:0 4px 30px #04061c">CHIP<br>ARCHITECTURE</div><div class=ln style="height:5px;background:var(--o);border-radius:3px;margin-top:16px"></div></div>`,31.2,35,(e,t)=>{const v=V(t,31.5,34.95,.7);put(e,v,(1-v)*60,0);e.querySelector('.ln').style.width=E((t-31.9)/1)*260+'px'});
+[['lid','Heat spreader',0],['die','Silicon die',452],['m2','Metal interconnect',542],['sub','Package substrate',700],['balls','Solder balls',800]].forEach(([k,n,ty],i)=>{if(!ty)return;add(`<div class=a style="left:0;top:0"><svg class=a width=1920 height=1080 style="left:0;top:0"><path ${ln} stroke-width=2.5 /><circle r=6 fill="#ff7200"/></svg><div class="a s" style="font-size:28px;font-weight:600;color:#fff;white-space:nowrap;text-shadow:0 2px 14px #04061c">${n}</div></div>`,32,35,(e,t)=>{const v=V(t,32.15+i*.14,34.95,.5),[x,y]=A3[C(Math.round((t-30.8+.25)*30),0,149)][k],tx=1330;put(e,v,0,0);const s=e.firstChild;s.firstChild.setAttribute('d',`M${x} ${y}L${x+(tx-40-x)*v} ${y+(ty-y)*v}`);s.lastChild.setAttribute('cx',x);s.lastChild.setAttribute('cy',y);const d=e.lastChild;d.style.left=tx-22+'px';d.style.top=ty-21+'px'})});
+const flow=(ti,st,a,b)=>add(`<div class=g style="left:96px;top:694px;width:1180px;padding:32px 44px 34px"><div class=t style="font-size:58px">${ti}</div><div style="display:flex;margin-top:24px">${st.map(x=>`<div style="flex:1"><div style="height:6px;border-radius:3px;background:rgba(200,205,255,.25);margin-right:12px"><div class=b style="height:6px;border-radius:3px;background:var(--o)"></div></div><div class=s style="font-size:25px;margin-top:12px;font-weight:600">${x}</div></div>`).join('')}</div></div>`,a,b,(e,t)=>{const v=V(t,a+.05,b,.6);put(e,v,0,(1-v)*70,`perspective(1500px) rotateX(${(1-v)*-24}deg) rotateY(${3.5*Math.cos((t-a)*.9)}deg)`);e.querySelectorAll('.b').forEach((q,i)=>q.style.width=I((t-a-.35-i*.28)/.35)*100+'%')});
+flow('PHYSICAL DESIGN',['Floorplan','Placement','Clock tree','Routing','Sign-off'],35.1,37.45);flow('VLSI DESIGN',['Specification','RTL','Verification','Layout','Tape-out'],37.6,39.85);
+// ---------- 6 comment box
+{const Q='VLSI और Chip Design सीखना है। कहाँ से शुरू करूँ?',seg=[...new Intl.Segmenter('hi',{granularity:'grapheme'}).segment(Q)].map(x=>x.segment);
+add(`<div class=g style="left:96px;top:150px;width:850px;padding:30px 36px 32px"><div class=s style="font-size:22px;font-weight:600;margin-bottom:18px">Ask Decode Spark</div><div style="background:#fff;color:#0b1238;border-radius:22px 22px 22px 6px;padding:20px 28px 16px;font-size:32px;font-weight:600;line-height:1.4;min-height:80px;width:fit-content" class=q></div><div class=r style="display:flex;gap:18px;margin-top:20px;justify-content:flex-end;align-items:flex-end"><div style="background:var(--o);border-radius:22px 22px 6px 22px;padding:20px 28px 16px;font-size:29px;font-weight:600;line-height:1.4;color:#0b1238;white-space:nowrap">VLSI Developer Course, Practical Learning के साथ।</div></div></div>`,40.4,45.6,(e,t)=>{const v=V(t,40.6,45.4,.6);put(e,v,0,(1-v)*-50,`perspective(1500px) rotateY(${4*Math.cos((t-40)*.7)}deg)`);const n=Math.floor((t-41)*32);const q=e.querySelector('.q');q.textContent=seg.slice(0,C(n,0,99)).join('')||'\u00a0';q.style.opacity=E((t-40.9)/.3);const r=e.querySelector('.r'),w=E((t-43)/.5);r.style.opacity=w;r.style.transform=`translateY(${(1-w)*30}px) scale(${.92+.08*w})`})}
+// ---------- white collage + reveal
+const R0=45.55;
+add(`<div class=a style="inset:0;background:radial-gradient(circle at 50% 42%,#fff 35%,#e9ebf8 100%);z-index:30"></div>`,R0,60,(e,t)=>{const r=I((t-R0)/.75)*1250;e.style.clipPath=`circle(${r}px at 960px 540px)`});
+add(`<div class=a style="inset:0;z-index:31"><svg width=1920 height=1080><circle cx=960 cy=540 fill=none stroke="#ff7200"/></svg></div>`,R0,46.5,(e,t)=>{const c=e.querySelector('circle'),k=(t-R0)/.75;c.setAttribute('r',I(k)*1250);c.setAttribute('stroke-width',26*(1-C(k,0,1))+4)});
+for(let i=0;i<13;i++)add(`<div class=pr style="left:765px;top:326px"><img src=p${String(i+1).padStart(2,'0')}.jpg></div>`,R0+.1,50.9,(e,t)=>{const v=E((t-R0-.15-i*.035)/1.3),x=I((t-49.7)/1),a=i/13*2*Math.PI+(t-R0)*.42+(1-v)*-1.6,z=Math.sin(a),r=v*(1+x*1.1);const s=(.62+.24*z)*(.3+.7*v);put(e,v*(1-x*x)*(.78+.22*(z+1)/2),Math.cos(a)*770*r,z*345*r,`rotate(${Math.sin(i*2.4)*5}deg) scale(${s})`);e.style.zIndex=z>0?45:35;e.style.filter=z<-.2?`blur(${(-z-.2)*1.6}px)`:'none'});
+const lg=add(`<div class=a style="left:0;top:0;z-index:40"><img src=logo.png style="width:760px;display:block"></div>`,R0+.3,60,(e,t)=>{const v=E((t-R0-.45)/.9),m=I((t-49.9)/.9),br=1+.012*Math.sin((t-46)*1.5);const s=(.6+.4*v)*(.80+.10*m)*br;const w=760*s,h=528*s;put(e,E((t-R0-.45)/.4),960+(450-960)*m-w/2,402+18*m-h/2,`scale(${s})`);e.style.transformOrigin='0 0'});
+// ---------- end card
+add(`<div class=a style="left:0;top:0;width:1920px;height:1080px;z-index:50"><div style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(4,8,40,.94),rgba(26,12,84,.86) 60%,rgba(70,26,140,.72)),url(end.jpg) center/cover"></div><div style="position:absolute;left:985px;top:0;width:900px;height:1080px" class=c>
+<div class=x style="position:absolute;top:92px;font-weight:800;font-size:82px;line-height:1.08;letter-spacing:-.5px">VLSI DEVELOPER</div><div class=x style="position:absolute;top:186px;font-weight:700;font-size:58px;color:#d3c5ff">CHIP DESIGN COURSE</div>
+${['SEMICONDUCTOR<br>TECHNOLOGY','DIGITAL<br>DESIGN','VERILOG &<br>SYSTEMVERILOG','PRACTICAL<br>LEARNING'].map((s,i)=>`<div class=x style="position:absolute;left:${(i%2)*446}px;top:${312+(i>>1)*136}px;width:426px;height:116px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1.5px solid rgba(210,214,255,.4);display:flex;align-items:center;padding:0 28px;gap:20px;font-weight:700;font-size:28px;line-height:1.22"><span class=dot style="width:14px;height:14px;flex:none"></span><span>${s}</span></div>`).join('')}
+<div class=x style="position:absolute;top:618px;font-weight:700;font-size:48px;color:#ff9a45">GOOD COURSE PACKAGE</div>
+<div class="x cta" style="position:absolute;top:722px;width:872px;height:236px;border-radius:30px;background:var(--o);color:#07103a;padding:28px 42px"><div style="font-weight:700;font-size:40px;line-height:1.1">CONTACT NOW</div><div style="font-weight:800;font-size:122px;line-height:1.12;letter-spacing:1px">7771867777</div></div></div></div>`,49.9,60,(e,t)=>{const v=I((t-49.95)/.95);const x=1920-v*1080;e.style.clipPath=`polygon(${x+110*v}px 0,1920px 0,1920px 1080px,${x-20*v}px 1080px)`;e.querySelectorAll('.x').forEach((q,i)=>{const w=E((t-50.5-i*.16)/.7);q.style.opacity=w;q.style.transform=`translateX(${(1-w)*80}px)`+(q.classList.contains('cta')?` scale(${1+.012*Math.max(0,Math.sin((t-52)*3))})`:'')})});
+add(`<div class=a style="left:0;width:900px;top:752px;z-index:49;text-align:center;color:var(--n);font-weight:800;font-size:52px;line-height:1.2"><div>THINK BEYOND.</div><div style="color:#d95800">DESIGN THE FUTURE.</div></div>`,51.5,60,(e,t)=>{[...e.children].forEach((c,i)=>{const w=E((t-51.9-i*.45)/.8);c.style.opacity=w;c.style.transform=`translateY(${(1-w)*34}px)`})});
+// ---------- subtitles
+const VO=[1.3,10.1,17.2,24.4,31.9,40.3],TX=[['आपके Smartphone से लेकर Supercomputers तक,','हर Smart Technology के पीछे है एक छोटा सा Chip!'],['Welcome to the World of VLSI and Semiconductor Design.'],['Learn Digital Electronics, Logic Design और RTL Design.'],['Explore Verilog, SystemVerilog और Verification Concepts.'],['Understand Chip Architecture, Physical Design','और Semiconductor Technology.'],['Technology की दुनिया में अपनी Engineering Skills को','नई दिशा दीजिए।','Design the Future with Decode Spark!']];
+const bc=document.createElement('canvas');bc.width=240;bc.height=135;const bx=bc.getContext('2d');bx.filter='blur(3px)';const SU=[];TX.forEach((l,i)=>l.forEach((x,j)=>{let p=ph[i],a=p[0][0],b=p.at(-1)[1];if(l.length>1){const k=i==4?[[0,1],[2,2]][j]:[j,j];a=p[k[0]][0];b=p[k[1]][1]}SU.push([VO[i]+a,VO[i]+b+(j==l.length-1?.45:.1),x])}));window.SU=SU;
+const sub=document.getElementById('sub'),bg=document.getElementById('bg'),sc=document.getElementById('scrim');sub.style.zIndex=60;let last='';
+window.renderAt=async(t,src)=>{if(t<46.35){bg.style.display='';if(src!==last){bg.src=src;await bg.decode();last=src;bx.drawImage(bg,0,0,240,135);const u=bc.toDataURL('image/png');const im=new Image();im.src=u;await im.decode();document.body.style.setProperty('--bl',`url(${u})`)}}else bg.style.display='none';
+ for(const o of items){const on=t>=o.a&&t<=o.b;o.e.style.display=on?'':'none';if(on){o.f(o.e,t);if(o.g){const m=/translate\((-?[\d.e-]+)px, ?(-?[\d.e-]+)px\)/.exec(o.e.style.transform);o.e.style.backgroundPosition=`0 0,${-(o.x+ +m[1])}px ${-(o.y+ +m[2])}px`}}}
+ sc.style.background=t<9.4?'linear-gradient(20deg,rgba(4,6,30,.85),rgba(4,6,30,.25) 50%,transparent 70%)':'linear-gradient(0deg,rgba(4,6,30,.7),transparent 34%)';
+ const s=SU.find(s=>t>=s[0]-.05&&t<s[1]);sub.innerHTML=s?`<span style="opacity:${Math.min(E((t-s[0]+.05)/.2),1)}">${s[2]}</span>`:'';
+ await new Promise(r=>requestAnimationFrame(r))};
+await document.fonts.load('600 20px P');await Promise.all([...document.fonts].map(f=>f.load()));await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode()));window.ready=1;
+</script>

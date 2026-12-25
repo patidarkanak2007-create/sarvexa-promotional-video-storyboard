@@ -1,0 +1,10 @@
+#!/bin/bash
+# Full 4K render. Needs work/ (prep.py), web/logo.png + web/p*.jpg (logo.py), work/3d (chip3d.js) and tts/hm_omega (say.py).
+set -e; cd "$(dirname "$0")"; mkdir -p work/seg ../output; P=tts/env/bin/python
+$P mix.py
+seq 0 58 1391 | xargs -P4 -I{} sh -c "$P plates.py {} \$(({}+58))"; echo plates done
+seq 0 145 1739 | xargs -P4 -I{} sh -c 'node render.js {} $(({}+145)) work/seg/$(printf %05d {}).mp4'
+for f in work/seg/*.mp4; do echo "file '$PWD/$f'"; done > work/list.txt
+O=../output/Decode-Spark-VLSI-Ad
+ffmpeg -v error -y -f concat -safe 0 -i work/list.txt -i work/mix.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -b:v 26M -maxrate 40M -bufsize 60M -pix_fmt yuv420p -c:a aac -b:a 320k -movflags +faststart $O-4K.mp4
+ffmpeg -v error -y -i $O-4K.mp4 -vf scale=1920:-2:flags=lanczos -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a copy -movflags +faststart $O-1080p.mp4; echo BUILD OK
