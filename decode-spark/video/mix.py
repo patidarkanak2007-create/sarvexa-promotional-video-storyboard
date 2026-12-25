@@ -1,6 +1,6 @@
 # Voice + music + soft hits on a 120 BPM grid. Scene and word times come from sync.js. Music: Mixkit track 132, its lift placed on the logo reveal.
 import subprocess,re,json,numpy as np,soundfile as sf
-J=open('sync.js').read();J=J[J.index('{'):J.rindex('}')+1];X=json.loads(re.sub(r'([{,])(\w+):',r'\1"\2":',J));T=X['T'];Q=X['Q'];VO=X['VO']
+J=open('sync.js').read();J=J[J.index('{'):J.rindex('}')+1];X=json.loads(re.sub(r'([{,]\s*)(\w+):',r'\1"\2":',J));T=X['T'];Q=X['Q'];VO=X['VO']
 SR=48000;D=T[-1];n=int(SR*D);fx=np.zeros(n);rng=np.random.default_rng(3)
 def add(t,a):
     i=int(t*SR);
