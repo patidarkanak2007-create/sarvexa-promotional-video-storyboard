@@ -1,4 +1,4 @@
-# Decode Spark: Artificial Intelligence Course ad
+# Ai: Decode Spark Artificial Intelligence Course ad
 
 70 s, 30 fps, in two layouts from one page: 16:9 at 3840 × 2160 (`index.html?ls`) and 9:16 at 2160 × 3840. The finished video goes in `output/`, which is not committed.
 
