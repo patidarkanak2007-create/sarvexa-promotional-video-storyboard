@@ -1,4 +1,4 @@
-# Decode Spark: VLSI Developer & Chip Design Course ad
+# VLSI Chip: Decode Spark VLSI Developer & Chip Design Course ad
 
 1 min 41 s, 16:9, 3840 x 2160, 30 fps. Hindi and English voiceover with subtitles.
 

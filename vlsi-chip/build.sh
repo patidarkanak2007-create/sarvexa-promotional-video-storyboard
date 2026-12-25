@@ -5,6 +5,6 @@ $P mix.py
 seq 0 58 2813 | xargs -P4 -I{} sh -c "$P plates.py {} \$(({}+58))"; echo plates done
 rm -f work/seg/*; seq 0 101 3029 | xargs -P4 -I{} sh -c 'node render.js {} $(({}+101)) work/seg/$(printf %05d {}).mp4'
 for f in work/seg/*.mp4; do echo "file '$PWD/$f'"; done > work/list.txt
-O=../output/Decode-Spark-VLSI-Ad
+O=../output/VLSI-Chip
 ffmpeg -v error -y -f concat -safe 0 -i work/list.txt -i work/mix.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -b:v 26M -maxrate 40M -bufsize 60M -pix_fmt yuv420p -c:a aac -b:a 320k -movflags +faststart $O-4K.mp4
 ffmpeg -v error -y -i $O-4K.mp4 -vf scale=1920:-2:flags=lanczos -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a copy -movflags +faststart $O-1080p.mp4; echo BUILD OK
