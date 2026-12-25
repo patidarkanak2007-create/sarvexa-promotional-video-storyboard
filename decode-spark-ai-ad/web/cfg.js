@@ -1,6 +1,7 @@
-const CFG={S:[0,3,9,15,20,26,30.5,37],s1b:4.75,s1c:6.5,ai:6.85,s2b:12,w3:[15.92,16.9,17.8],z4:[20,21,22,23,23.75],z5:[26,27.5,28.75],cap:[
-{a:3.1,e:4.5,b:4.6,h:'Duniya badal rahi hai'},{a:4.6,e:8.45,b:8.9,h:'aur is badlaav ke kendra mein hai Artificial Intelligence!'},
-{a:9.05,e:11.9,b:12.05,h:'Samajhiye AI kaise kaam karta hai'},{a:12.05,e:14.3,b:14.8,h:'aur kaise badal raha hai hamari duniya.'},
-{a:15.25,e:19.2,b:19.6,h:'Explore Machine Learning, AI Models aur Intelligent Systems.'},
-{a:20.15,e:21.8,b:21.85,h:'Learn to use AI Tools'},{a:21.85,e:25.15,b:25.6,h:'aur apni Productivity ko Next Level par le jaiye.'},
-{a:29.35,e:30.45,b:30.5,h:'Future-Ready baniye'},{a:30.5,e:32,b:32.6,h:'Decode Spark ke saath!'}]};
+const CFG={S:[0,3,9,15,20,26,32,42,59,70],s1b:4.75,s1c:6.5,ai:6.8,s2b:12,w3:[15.9,17.2,18.5],z4:[20,21,22,23,23.75],z5:[26,27.5,29],ct:37.5,hp:45.5,j2:47.05,j3:51,e1:2.2,e2:5.2,cap:[
+{a:3.05,e:4.55,b:4.6,h:'Duniya badal rahi hai'},{a:4.6,e:8.3,b:8.9,h:'aur is badlaav ke kendra mein hai Artificial Intelligence!'},
+{a:9.05,e:11.5,b:11.8,h:'Samajhiye AI kaise kaam karta hai'},{a:11.8,e:14.2,b:14.8,h:'aur kaise badal raha hai hamari duniya.'},
+{a:15.15,e:19.8,b:19.95,h:'Explore Machine Learning, AI Models aur Intelligent Systems.'},
+{a:20.15,e:21.9,b:21.95,h:'Learn to use AI Tools'},{a:21.95,e:25.3,b:25.7,h:'aur apni Productivity ko Next Level par le jaiye.'},
+{a:28.2,e:29.75,b:29.8,h:'Future-Ready baniye'},{a:29.8,e:31.3,b:31.7,h:'Decode Spark ke saath!'},
+{a:32.25,e:33.6,b:33.65,h:'Aur sabse khaas baat!'},{a:33.7,e:36.15,b:36.2,h:'Decode Spark mein course poora karne ke baad'},{a:36.2,e:38.85,b:38.9,h:'aapko milta hai aapka Course Completion Certificate,'},{a:38.9,e:41.4,b:41.8,h:'jo aapke seekhe hue Skills ko darshata hai.'},{a:42.25,e:43.75,b:43.8,h:'Sirf itna hi nahi!'},{a:43.8,e:46.9,b:46.95,h:'Decode Spark aapko deta hai 100% Job Support,'},{a:47,e:50.4,b:50.7,h:'taaki aap apne Career ki agli manzil tak pahunch sakein.'},{a:50.85,e:53.85,b:53.9,h:'Kyunki hamara uddeshya sirf aapko course sikhana nahi,'},{a:53.93,e:57.9,b:58.6,h:'balki aapke behtar bhavishya ki disha mein aapka saath dena hai!'}]};

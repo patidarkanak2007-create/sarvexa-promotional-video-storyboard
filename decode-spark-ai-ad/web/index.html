@@ -1,18 +1,33 @@
 <!doctype html><html><head><meta charset="utf8"><style>
 @font-face{font-family:A;src:url(al.woff2);font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:CV;src:url(cv.woff2);font-weight:700}
 @font-face{font-family:D;src:url(ad.woff2);font-weight:100 800;font-stretch:75% 125%;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
-:root{--n:#00154A;--o:#FF7300}
+:root{--n:#00154A;--o:#F5B73C;--pu:#5B2BC4}
 *{box-sizing:border-box;margin:0}body{background:#000;width:1080px;height:1920px;overflow:hidden;font-family:D,A,sans-serif;color:#fff}
 .sc,.fill{position:absolute;inset:0;overflow:hidden}.sc{display:none}.ab{position:absolute}
 .x{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.92}
 .glass{background:linear-gradient(140deg,rgba(190,215,255,.26),rgba(120,160,230,.09) 45%,rgba(10,25,70,.34));backdrop-filter:blur(22px) saturate(1.3);border-radius:44px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 0 0 1.5px rgba(255,255,255,.17),0 40px 80px rgba(0,5,30,.5)}
-#shade{background:linear-gradient(180deg,rgba(0,8,34,.55),transparent 26%,transparent 58%,rgba(0,8,34,.82))}
+#shade{background:linear-gradient(180deg,rgba(12,4,46,.55),transparent 26%,transparent 58%,rgba(12,4,46,.82))}
 #cap{left:60px;right:60px;top:1535px;text-align:center;z-index:60}
 #cap .h{font-size:62px;font-weight:700;line-height:1.22;text-wrap:balance}#cap .e{font-size:41px;font-weight:600;margin-top:8px;opacity:.94;text-wrap:balance}
-#cap.dk{text-shadow:0 2px 18px rgba(0,8,34,.9),0 0 3px rgba(0,8,34,.6)}#cap.lt{color:var(--n)}
+#cap.dk{text-shadow:0 2px 18px rgba(12,4,46,.9),0 0 3px rgba(12,4,46,.6)}#cap.lt{color:var(--n)}
 #chip{left:56px;top:84px;width:178px;background:#fff;border-radius:22px;padding:12px 18px 14px;z-index:55}#chip img{width:100%;display:block}
 .tape{position:absolute;padding:20px 44px 12px;font-size:118px;white-space:nowrap}
 .photo{position:absolute;background:#fff;padding:26px;box-shadow:0 26px 50px rgba(0,21,74,.24)}
+.ls,body.ls{width:1920px;height:1080px}
+.cert{width:1200px;height:848px;background:linear-gradient(135deg,#fff,#fbfaf6 60%,#f4f1ea);color:var(--n);overflow:hidden;box-shadow:0 60px 120px rgba(4,0,30,.55),0 8px 20px rgba(4,0,30,.3)}
+.cert .c{position:absolute;left:0;right:0;text-align:center}
+.gold{background:linear-gradient(180deg,#FFF1BF,#F7C65A 38%,#D8952A 62%,#FFE39A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;align-items:center;gap:26px;font-weight:700;color:var(--n)}.row i{flex:none;width:76px;height:76px;border-radius:22px;background:linear-gradient(140deg,#5B2BC4,#1a1070);display:grid;place-items:center}
+.ls #h1{left:100px!important;top:290px!important}.ls #h2{left:94px!important;top:395px!important}.ls #h3{left:100px!important;top:585px!important}
+.ls #t1{left:90px!important;top:560px!important}.ls #t2{left:90px!important;top:700px!important}
+.ls #cb{left:120px!important;top:330px!important}.ls #rp{left:1020px!important;top:470px!important}
+.ls #orb{transform:translate(850px,-455px) scale(.78);transform-origin:540px 970px}.ls #o1{left:90px!important;right:auto!important;top:390px!important;text-align:left!important}
+.ls #p0{left:100px!important;top:190px!important}.ls #pl>div{left:100px!important}
+.ls #cap{left:160px;right:160px;top:930px}.ls #cap .h{font-size:54px;text-wrap:normal}
+.ls #chip{left:64px;top:52px;width:164px}
+.ls #g1{left:70px!important;top:360px!important;font-size:80px!important}
+.ls #f3 .x{font-size:108px!important}
 </style></head><body>
 <canvas id="gl" class="ab" width="1080" height="1920"></canvas>
 <div id="shade" class="fill"></div>
@@ -23,19 +38,28 @@
  <div class="ab" id="cb" style="left:80px;top:560px;width:920px;background:#fff;border-radius:48px;color:var(--n);padding:44px 48px 40px;box-shadow:0 60px 120px rgba(0,5,30,.6)">
   <div style="display:flex;align-items:center;gap:26px"><div style="width:92px;height:92px;border-radius:50%;background:var(--n);color:#fff;display:grid;place-items:center"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></div><div style="font-size:42px;font-weight:700">Student</div></div>
   <div id="ctx" style="font-size:72px;font-weight:700;margin:34px 0 34px;height:100px;white-space:nowrap"></div>
-  <div style="display:flex;justify-content:flex-end"><div id="send" style="background:var(--o);color:#fff;border-radius:60px;padding:22px 48px 16px;font-size:42px;font-weight:700">Comment</div></div></div>
+  <div style="display:flex;justify-content:flex-end"><div id="send" style="background:var(--o);color:var(--n);border-radius:60px;padding:22px 48px 16px;font-size:42px;font-weight:700">Comment</div></div></div>
  <div class="ab glass" id="rp" style="left:200px;top:1040px;width:800px;padding:36px 42px;display:flex;gap:28px;align-items:center"><div style="flex:none;width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center"><img src="img/logo_star_c.png" width="62"></div><div><div style="font-size:36px;font-weight:600;opacity:.9">Decode Spark</div><div style="font-size:58px;font-weight:700;line-height:1.15">AI data se seekhta hai</div></div></div>
  <div id="wg"></div></div>
-<div id="s3" class="sc" style="background:radial-gradient(900px 900px at 50% 47%,#0b3390,#021046 55%,#000a2a)"><canvas id="ring" class="ab" width="1080" height="1920" style="z-index:5"></canvas>
- <div class="ab" id="br" style="left:90px;top:520px;width:900px;height:900px;z-index:10;mix-blend-mode:screen;background:url(img/pbrain.jpg) -390px -350px/1800px;-webkit-mask:radial-gradient(closest-side,#000 48%,transparent 82%);filter:hue-rotate(-32deg) contrast(1.25) brightness(1.05)"></div>
- <div id="cards"></div><div class="ab x" id="o1" style="left:0;right:0;top:300px;text-align:center;font-size:132px;z-index:40"></div></div>
+<div id="s3" class="sc" style="background:radial-gradient(900px 900px at 50% 47%,#3d20a8,#150c5c 55%,#07031f)"><div id="orb" class="ab" style="left:0;top:0;width:1080px;height:1920px"><canvas id="ring" class="ab" width="1920" height="1920" style="z-index:5;left:-420px;top:0"></canvas>
+ <div class="ab" id="br" style="left:90px;top:520px;width:900px;height:900px;z-index:10;mix-blend-mode:screen;background:url(img/pbrain.jpg) -390px -350px/1800px;-webkit-mask:radial-gradient(closest-side,#000 48%,transparent 82%);filter:contrast(1.25) brightness(1.05)"></div>
+ <div id="cards"></div></div><div class="ab x" id="o1" style="left:0;right:0;top:300px;text-align:center;font-size:132px;z-index:40"></div></div>
 <div id="s4" class="sc" style="background:#fff"><div id="bd" class="ab" style="width:2160px;height:3840px;left:0;top:0;transform-origin:0 0"></div></div>
 <div id="s5" class="sc"><div class="ab x" id="p0" style="left:60px;right:60px;top:330px;font-size:150px"></div><div id="pl"></div></div>
-<div id="s6" class="sc" style="background:#fff;color:var(--n)"><canvas id="net" class="ab" width="1080" height="1920"></canvas>
- <div class="ab" id="lg" style="left:115px;top:330px;width:850px;height:588px"><img class="ab" id="l_sw" src="img/logo_swoosh.png"><img class="ab" id="l_de" src="img/logo_decode.png"><img class="ab" id="l_sp" src="img/logo_spark.png"><img class="ab" id="l_st" src="img/logo_star.png"></div>
- <div class="ab x" id="f1" style="left:0;right:0;top:990px;text-align:center;font-size:96px"><div id="f1a">ARTIFICIAL INTELLIGENCE</div>COURSE</div>
- <div class="ab" id="f2" style="left:0;right:0;top:1212px;text-align:center;font-size:56px;font-weight:700;font-stretch:112%;color:#c95500">LEARN AI. CREATE THE FUTURE.</div>
- <div class="ab" id="f3" style="left:110px;width:860px;top:1325px;background:var(--o);border-radius:60px;text-align:center;color:var(--n);padding:34px 0 20px"><div style="font-size:46px;font-weight:700;font-stretch:115%;line-height:1">CONTACT NOW</div><div class="x" style="font-size:122px;line-height:1.05;letter-spacing:-.01em">7771867777</div></div></div>
+<div id="s6" class="sc"><div class="ab x" id="g1" style="left:60px;top:270px;font-size:104px"><span style="font-size:.62em;display:block;margin-bottom:12px">COURSE COMPLETION</span><span class="gold">CERTIFICATE</span></div>
+ <div class="ab" id="cw"><div class="ab cert" id="ct"></div></div></div>
+<div id="s7" class="sc"><div class="ab" id="jb"><div class="x gold" id="j1" style="font-size:420px;width:max-content;padding-right:14px">100%</div><div class="x" id="j2" style="font-size:170px">JOB SUPPORT</div></div><div id="jl"></div>
+ <div class="ab" id="jd" style="font-size:36px;font-weight:600">Career guidance &amp; support. Job guarantee nahi.</div></div>
+<div id="s8" class="sc" style="background:radial-gradient(1300px 1300px at 50% 45%,#3d20a8,#150c5c 55%,#07031f)">
+ <div class="fill grp" id="ea"></div>
+ <div class="fill grp" id="eb"><div class="ab" id="eb1" style="left:0;right:0;text-align:center"><div class="x gold" id="e1" style="font-size:300px;width:max-content;margin:auto">100%</div><div class="x" id="e2">JOB SUPPORT</div></div><div class="ab" id="eb2" style="left:0;right:0;text-align:center;font-weight:700"></div></div>
+ <div class="fill grp" id="ec" style="background:#fff;color:var(--n)"><canvas id="net" class="ab"></canvas>
+  <div class="ab" id="lg" style="width:850px;height:588px;transform-origin:50% 0"><img class="ab" id="l_sw" src="img/logo_swoosh.png"><img class="ab" id="l_de" src="img/logo_decode.png"><img class="ab" id="l_sp" src="img/logo_spark.png"><img class="ab" id="l_st" src="img/logo_star.png"></div>
+  <div class="ab x" id="f1" style="text-align:center"><div id="f1a">ARTIFICIAL INTELLIGENCE COURSE</div></div>
+  <div class="ab" id="f2" style="text-align:center;font-weight:700;font-stretch:112%;color:var(--pu)">LEARN AI. CREATE THE FUTURE.</div>
+  <div class="ab" id="f3" style="background:linear-gradient(120deg,#00154A,#4a1fb0);border-radius:56px;text-align:center;color:#fff;padding:34px 0 20px"><div style="font-size:44px;font-weight:700;font-stretch:115%;line-height:1">CONTACT NOW</div><div class="x" style="font-size:118px;line-height:1.08;letter-spacing:0;color:#FFC94F">7415525567</div></div>
+  <div class="ab row" id="f4"><i><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFC94F" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><span>decodespark.in</span></div>
+  <div class="ab row" id="f5"><i><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFC94F" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></i><span>decodespark77@gmail.com</span></div></div></div>
 <div id="iris" class="fill" style="z-index:65;display:none"></div>
 <div id="chip" class="ab"><img src="img/logo.png"></div>
 <div id="cap" class="ab"><div class="h"></div></div>
