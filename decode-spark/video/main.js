@@ -8,8 +8,9 @@ const {T,Q}=SYNC;                                  // scene starts on the beat (
 const W=location.search.includes('wide');         // 16:9 layout: words on a navy-purple panel, footage beside it
 if(W)document.documentElement.classList.add('wide');
 const NS=T.length-1,VW=W?1920:1080,VH=W?1080:1920;
+const K4=new Set(location.search.includes('k4')?['resume','call','write','worry','ask','ask2','desk','bright','office']:[]);
 const pend=[];
-const clip=(e,name,f)=>{const n=String(1+Math.max(0,Math.min(N[name]-1,Math.floor(f)))).padStart(3,'0');const u=`clips/${name}/${n}.jpg`;if(e._u!==u){e._u=u;const i=new Image();i.src=u;pend.push(i.decode().then(()=>{e._i=i;e.style.backgroundImage=`url(${u})`}))}};
+const clip=(e,name,f)=>{const n=String(1+Math.max(0,Math.min(N[name]-1,Math.floor(f)))).padStart(3,'0');const u=`${K4.has(name)?'clips4k':'clips'}/${name}/${n}.jpg`;if(e._u!==u){e._u=u;const i=new Image();i.src=u;pend.push(i.decode().then(()=>{e._i=i;e.style.backgroundImage=`url(${u})`}))}};
 const WY={ask:30,ask2:30,write:32,worry:42,study:28,bright:42,talk:24,resume:42,mock:24,call:12,desk:34,five:30,grads:30};
 const N={bright:90,type:75,win:170,office:240,talk:120,write:80,worry:70,ask:100,ask2:65,home:60,mock:50,five:60,girl:150,grads:110,campus:75,group:75,study:75,code:65,keys:75,coder:130,desk:170,team:170,resume:60,call:50,shake:50};
 const words=(txt,o='')=>txt.split(' ').map(w=>w=='/'?'<br>':`<span class=w><i>${w.replace(/\*(.+?)\*/,'<span class=o>$1</span>')}</i></span>`).join(' ');
@@ -107,19 +108,21 @@ const h9=top_(S[10],`${shade.replace('.35','0')}<div class="a h" style="left:64p
 // 11 ending, part one: certificate, then the promise
 S[11].l=[['office',0,1.15,1.2,'brightness(.6) saturate(.8) blur(11px)']];
 const s11=$('<div class=s></div>',S[11]);$('<div class=s style="background:radial-gradient(circle at 50% 46%,rgba(70,38,150,.42),rgba(10,8,48,.88) 80%)"></div>',s11);
-const c11=$(`<div class=a style="left:${VW/2-500}px;top:${VH/2-(W?375:560)}px;width:1000px;height:750px">${certHTML}</div>`,s11);
-const b11=$(`<div class="a c" style="top:${W?170:560}px">${js(W?300:290)}</div>`,s11);
-const l11=$(`<div class="a c h" style="top:${W?700:1130}px;font-size:${W?62:80}px;line-height:1.2">${words(W?'YOUR SKILLS. YOUR CERTIFICATE. / *YOUR* *CAREER* *SUPPORT.*':'YOUR SKILLS. / YOUR CERTIFICATE. / *YOUR* *CAREER* *SUPPORT.*')}</div>`,s11);
+const c11=$(`<div class=a style="left:${VW/2-500}px;top:${VH/2-375}px;width:1000px;height:750px">${certHTML}</div>`,s11);
+const b11=$(`<div class="a c" style="${W?'left:1010px;right:60px;top:250px':'top:985px'}">${js(W?250:300)}</div>`,s11);
+const l11=$(`<div class="a c h" style="${W?'left:1010px;right:60px;top:660px':'top:1492px'};font-size:${W?56:82}px;line-height:1.22">${words('YOUR SKILLS. / YOUR CERTIFICATE. / *YOUR* *CAREER* *SUPPORT.*')}</div>`,s11);
 // 12 ending, part two: brand and contact
-S[12].classList.add('lt');S[12].l=[['office',0,1.2,1.3,'brightness(1.25) saturate(.9) blur(9px)']];
-$('<div class=s style="background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.7) 50%,rgba(255,255,255,.9))"></div>',S[12]);
-const L9=logo(S[12],W?'left:110px;top:206px;width:760px;z-index:20':'left:215px;top:260px;width:650px;z-index:20');
-const row=(id,i,a,b)=>`<div class=rw id=${id}>${ic(i,'width:96px;height:96px;border-radius:30px;flex:none')}<div><small>${a}</small><b>${b}</b></div></div>`;
-const e9=$(`<div class="s" style="z-index:32"><div class=a style="${W?'left:960px;width:870px;top:150px':'left:70px;width:940px;top:800px'}"><div class="h" style="font-size:${W?84:100}px;color:var(--n);text-align:${W?'left':'center'}">${words('Aaj hi *call* karo')}</div>
-<div id=btn style="margin-top:36px;height:${W?170:196}px;border-radius:50px;background:linear-gradient(100deg,#0a1246,#4a25a3);box-shadow:0 30px 60px rgba(40,18,110,.38),inset 0 0 0 4px #e2b24a;display:flex;align-items:center;justify-content:center;gap:30px;color:#fff;font-size:${W?100:112}px;font-weight:800;letter-spacing:-.01em">${ic('ph','background:#ffc94d;border-radius:50%;width:108px;height:108px;flex:none').replace('<svg','<svg style="stroke:#0a1246;width:60px;height:60px"')}<span id=num style="white-space:nowrap">${[...'74155 25567'].map(d=>d==' '?'<i style="display:inline-block;width:24px"></i>':`<i class=dg style="display:inline-block;font-style:normal">${d}</i>`).join('')}</span></div>
-${row('url','web','Website','decodespark.in')}${row('ml','mail','Email','decodespark77@gmail.com')}${row('ct9','pin','Classes','Mhow, Indore aur Live Online')}</div></div>`,S[12]);
+const bg12=$(`<div class=s style="background:radial-gradient(circle at ${W?'26% 46%':'50% 20%'},#fff 0,#f7f5fd 45%,#e6e0f6)"></div>`,S[12]);
+// navy-purple sheet with a gold edge, holding the contact details
+const sh=$(`<svg class=a style="inset:0" width=${VW} height=${VH} viewBox="0 0 ${VW} ${VH}"><path d="${W?'M960 0Q850 540 960 1080H1920V0Z':'M0 720Q540 600 1080 720V1920H0Z'}" fill="url(#nv)"/><path d="${W?'M960 0Q850 540 960 1080':'M0 720Q540 600 1080 720'}" fill=none stroke="url(#gd)" stroke-width=10 /></svg>`,S[12]);
+const L9=logo(S[12],W?'left:90px;top:256px;width:760px;z-index:20':'left:190px;top:120px;width:700px;z-index:20');
+const row=(id,i,a,b)=>`<div class=rw id=${id}>${ic(i,'width:92px;height:92px;border-radius:28px;flex:none')}<div><small>${a}</small><b>${b}</b></div></div>`;
+const e9=$(`<div class="s" style="z-index:32"><div class=a style="${W?'left:1010px;width:850px;top:120px':'left:60px;width:960px;top:762px'}"><div class="h" style="font-size:${W?92:124}px;text-align:center">${words('Aaj hi *call* karo')}</div>
+<div id=btn style="margin-top:${W?30:34}px;height:${W?160:208}px;border-radius:52px;background:linear-gradient(100deg,#e9ab2f,#ffe08a 45%,#f2b93f);box-shadow:0 26px 60px rgba(0,0,0,.4),inset 0 3px 0 rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;gap:28px;color:#0a1246;font-size:${W?96:122}px;font-weight:800;letter-spacing:-.02em;white-space:nowrap">${ic('ph',`background:#0a1246;box-shadow:none;border-radius:50%;width:${W?96:116}px;height:${W?96:116}px;flex:none`).replace('<svg','<svg style="stroke:#ffc94d;width:60px;height:60px"')}<span>74155 25567</span></div>
+${row('url','web','Website','decodespark.in')}${row('ml','mail','Email','decodespark77@gmail.com')}${row('ct9','pin','Classes','Mhow, Indore aur Live Online')}<div id=pr style="margin-top:${W?30:44}px;text-align:center;font-size:${W?32:38}px;color:#ffd988">Course Completion Certificate &nbsp;•&nbsp; 100% Job Support</div></div></div>`,S[12]);
 
 const pop=(e,t,a,ex='')=>{const k=spring(P(t,a,.9));css(e,{opacity:P(t,a,.16),transform:`translateY(${(1-k)*110}px) scale(${.82+.18*k}) ${ex}`})};
+if(W)S[11].querySelectorAll('.js').forEach(e=>e.style.textAlign='center');
 const D7=T[8]-T[7];
 const shine=(c,t,a,k)=>{const e=c.querySelector('.shine'),x=P(t,a,1.3);if(k&&x==0)return;e.style.display=x>0&&x<1?'':'none';e.style.transform=`translateX(${lerp(-70,190,x)}%) skewX(-18deg)`};
 const jsup=(e,t,a,b)=>{const p=e.querySelector('.pc'),j=e.querySelector('.jt'),k=out(P(t,a,.7)),q=out(P(t,b,.7));css(p,{opacity:P(t,a,.2),transform:`scale(${1.25-.25*k})`,backgroundPosition:`${lerp(100,0,P(t,a+.7,1.6))}% 0`});css(j,{opacity:q,transform:`translateY(${(1-q)*50}px)`})};
@@ -141,11 +144,10 @@ t=>{cut(S[7],t,S[7].l);const k=out(P(t,Q.ct,1.2)),z=io(P(t,Q.ct+1.6,D7-Q.ct-1.6)
 t=>{cut(S[8],t,S[8].l);const si=g8.querySelector('#si');si.style.display=t<Q.hp-.05?'':'none';rise(si,t,.35,.12);jsup(g8.querySelector('#big'),t,Q.hp,Q.js);g8.querySelector('.nt').style.opacity=.92*P(t,Q.js,.4);g8.querySelectorAll('.j').forEach((e,i)=>{const a=J[i][2],k=out(P(t,a,.6));css(e,{opacity:k,transform:`translateX(${(1-k)*-90}px)`});e.querySelector('.tick').style.strokeDashoffset=1-P(t,a+.3,.3)})},
 t=>{cut(S[9],t,S[9].l);const h=g9.querySelectorAll('.h');h[0].style.display=t<Q.a2?'':'none';h[1].style.display=t<Q.a2?'none':'';rise(h[0],t,Q.a0,.12);rise(h[1],t,Q.a2+.05,.12)},
 t=>{cut(S[10],t,S[10].l);const h=h9.querySelectorAll('.h');[0,Q.p1].forEach((a,i)=>{const n=[Q.p1,99][i];h[i].style.display=t>=a&&t<n?'':'none';rise(h[i],t,a+.08,.09)})},
-t=>{cut(S[11],t,S[11].l);const k=out(P(t,0,.8)),x=io(P(t,1.7,.6));css(c11,{opacity:1-x,transform:`perspective(2200px) scale(${(W?.98:1)*(.93+.05*k+t*.012)-x*.12}) rotateY(${Math.sin(t)*3}deg)`});shine(c11.firstElementChild,t,.5);
-  jsup(b11,t,2.0,2.35);rise(l11,t,3.0,.12)},
-t=>{cut(S[12],t,S[12].l);drawLogo(L9,t-.05);rise(e9.querySelector('.h'),t,Q.e0,.09);const b=e9.querySelector('#btn'),k=out(P(t,Q.e1,.6));css(b,{opacity:k,transform:`translateY(${(1-k)*40}px)`});
-  e9.querySelectorAll('.dg').forEach((d,i)=>{const z=out(P(t,Q.D[i]-.05,.28));css(d,{opacity:z,transform:`translateY(${(1-z)*40}px)`})});
-  [['#url',.3],['#ml',.5],['#ct9',.7]].forEach(([s,a])=>{const e=e9.querySelector(s),z=out(P(t,Q.e1+a,.5));css(e,{opacity:z,transform:`translateY(${(1-z)*40}px)`})})}
+t=>{cut(S[11],t,S[11].l);const k=out(P(t,0,.8)),x=io(P(t,1.35,.8));css(c11,{transform:`translate(${W?-400*x:0}px,${W?0:-375*x}px) perspective(2200px) scale(${(.95+.05*k)*(W?1-.14*x:1-.04*x)}) rotateY(${Math.sin(t)*3}deg)`});shine(c11.firstElementChild,t,.4);
+  jsup(b11,t,1.85,2.15);rise(l11,t,2.7,.1)},
+t=>{const k=out(P(t,0,.8));sh.style.transform=W?`translateX(${(1-k)*1100}px)`:`translateY(${(1-k)*1350}px)`;drawLogo(L9,t-.15);rise(e9.querySelector('.h'),t,.65,.08);
+  [['#btn',1.0],['#url',1.35],['#ml',1.5],['#ct9',1.65],['#pr',1.9]].forEach(([s,a])=>{const e=e9.querySelector(s),z=out(P(t,a,.6)),p=s=='#btn'&&t>Q.D[0]&&t<Q.D[9]+.4?1+.018*Math.sin((t-Q.D[0])*Math.PI*2)**2:1;css(e,{opacity:z,transform:`translateY(${(1-z)*50}px) scale(${p})`})})}
 ];
 window.renderAt=async t=>{let i=T.findIndex((a,k)=>t<T[k+1]);if(i<0||i>=NS)i=NS-1;
   S.forEach((s,k)=>s.style.display=k==i?'':'none');F[i](t-T[i]);
@@ -153,8 +155,8 @@ window.renderAt=async t=>{let i=T.findIndex((a,k)=>t<T[k+1]);if(i<0||i>=NS)i=NS-
   wm.style.display=(W&&i==3&&t-T[3]<Q.wk||i<3||i==7||i>10||(i==3&&t-T[3]<Q.on-.1)||(i==9&&t-T[9]>Q.a2-.05))?'none':'';
   grain.style.display=[2,5,7,11,12].includes(i)?'none':'';const gf=Math.floor(t*24);grain.style.backgroundPosition=`${gf*397%1080}px ${gf*811%1920}px`;
   // star wipes into the two logo scenes, soft whips elsewhere
-  let w=0,wi=0;for(const c of [T[2],T[12]]){const a=P(t,c-.42,.42),b=P(t,c,.45);if(a>0&&b<1){w=a<1?Math.pow(a,2.4):1;wi=b}}
+  let w=0,wi=0;for(const c of [T[2]]){const a=P(t,c-.42,.42),b=P(t,c,.45);if(a>0&&b<1){w=a<1?Math.pow(a,2.4):1;wi=b}}
   const [p,q]=wipe.children;wipe.style.display=w?'':'none';p.setAttribute('transform',`scale(${w*42}) rotate(${w*45})`);wipe.style.opacity=wi?1-out(wi):1;q.setAttribute('transform',`scale(${Math.max(0,w-.35)/.65*42}) rotate(${w*45})`);
-  let f=0;for(const c of T.slice(3,12))if(t>=c&&t<c+.35)f=.32*(1-(t-c)/.35)**2;flash.style.opacity=f;flash.style.display=f?'':'none';
+  let f=0;for(const c of T.slice(3,13))if(t>=c&&t<c+.35)f=.32*(1-(t-c)/.35)**2;flash.style.opacity=f;flash.style.display=f?'':'none';
   await Promise.all(pend.splice(0));};
 Promise.all([document.fonts.ready,...[500,600,700,800].map(w=>document.fonts.load(w+' 40px J')),document.fonts.load('700 40px C'),document.fonts.load('700 40px PF'),document.fonts.load('40px GV'),...[...document.images].map(i=>i.decode())]).then(()=>window.ready=1);

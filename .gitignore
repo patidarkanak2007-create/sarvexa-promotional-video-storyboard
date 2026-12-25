@@ -28,3 +28,5 @@ decode-spark/video/seg/
 decode-spark/video/mix.wav
 decode-spark/video/list*.txt
 decode-spark/video/fx.wav
+decode-spark/video/raw4k/
+decode-spark/video/clips4k/
