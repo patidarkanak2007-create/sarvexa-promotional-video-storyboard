@@ -7,7 +7,7 @@ def rms(x):return np.sqrt((x**2).mean())
 def add(b,x,t,g=1):
     i=int(t*SR);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*g
 vo=np.zeros((N,2),'f4')
-for i,t in enumerate([3.5,7.9,12.4,17.9,22.3,26.4,35.9,45.2]):
+for i,t in enumerate([3.5,7.9,12.4,17.9,22.3,26.4,35.5,45.2]):
     x=load(f'vo/f/{i+1}.wav','highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3800:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2')
     loud=x[np.abs(x).max(1)>.03];x*=.13/rms(loud);x[-960:]*=np.linspace(1,0,960)[:,None];add(vo,x,t)
 fx=np.zeros((N,2),'f4')
