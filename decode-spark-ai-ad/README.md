@@ -1,12 +1,12 @@
 # Decode Spark: Artificial Intelligence Course ad
 
-70 s, 30 fps, in two layouts from one page: 16:9 at 3840 × 2160 (`index.html?ls`) and 9:16 at 1080 × 1920. The finished video goes in `output/`, which is not committed.
+70 s, 30 fps, in two layouts from one page: 16:9 at 3840 × 2160 (`index.html?ls`) and 9:16 at 2160 × 3840. The finished video goes in `output/`, which is not committed.
 
 | File | Purpose |
 | --- | --- |
 | `web/app.js`, `web/index.html` | The animation. `seek(t)` draws the frame at `t` seconds. |
 | `web/cfg.js` | Scene times and subtitles (Hindi in Roman script) |
-| `shot.js` | Renders stills (`still 1,2,3`) or frames (`frames 0 2100 4 <worker>`); `LS=1 DSF=2` selects the 4K landscape layout |
+| `shot.js` | Renders stills (`still 1,2,3`) or frames (`frames 0 2100 4 <worker>`); `DSF=2` renders 4K and `LS=1` selects the landscape layout |
 | `render.sh` | Renders and encodes both layouts |
 | `depth.py`, `prep.py`, `det.py` | Depth maps and cut-outs, logo layers, object detection |
 | `tts/` | Female voiceover takes used (Chatterbox Multilingual, synthetic reference voice) |
@@ -16,6 +16,6 @@ This repository is public, so the supplied images, the logo, the stock clips and
 
 ## Credits
 
-- Footage (Pexels): Geancarlo Peruzzolo 18868077, Sandin Redzo 41301003, Mikhail Nilov 9198352, Mizuno K 12893579, Pavel Danilyuk 8328148, Sora Shimazaki 5925283, 7683487
+- Footage (Pexels): Geancarlo Peruzzolo 18868077, Sandin Redzo 41301003, A frame in motion 10150922, 10150923, 10150927, 10150928, 10150929, 10166643
 - Music and most sound effects: Mixkit ("Ramp It Up"). Check the Mixkit licence before running paid ads.
 - Fonts: Anek Latin, Anek Devanagari and Caveat (OFL)
