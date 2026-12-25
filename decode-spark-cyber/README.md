@@ -2,6 +2,8 @@
 
 Two cuts, 25 fps: 16:9 (3840 x 2160, 62 s, `src-16x9/`) and the earlier vertical one (1080 x 1920, 30 s, `src/`). The finished MP4s are not stored here.
 
+`src-9x16-full/` is the 62 s cut in 1080 x 1920, with the same audio mix as the 16:9 cut.
+
 The 16:9 cut adds the certificate, 100% Job Support and the new contact ending. Render it with `WEB=<page folder> DSF=2 node render.js x <start> <end> out.mp4`.
 
 - `src/index.html`: all scenes, timing, text and subtitles. `render.js` renders it frame by frame.
