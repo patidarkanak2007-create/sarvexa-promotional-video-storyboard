@@ -30,3 +30,7 @@ Check single frames with `S=1 node render2.js en stills 7,30,60 frame-` from `vi
 - Voiceover: Kokoro (`tts/say.py`). The recorded lines are in `tts/en` and `tts/hi`.
 - Music and sound effects come from Mixkit and are downloaded by `setup.sh`, not stored here. Check their licence before running paid ads.
 - Still needed: a sharper app recording, the original logo file, the store name for the closing line, and corrected "Purifer", "Prefered Trainer" and Air Conditioner entries in the app.
+
+## Decode Spark ad
+
+Source for the 3D website course ad is in `decode-spark-ad/`.
