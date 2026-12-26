@@ -10,6 +10,7 @@ curl -fsSL -o models/midas.onnx https://github.com/isl-org/MiDaS/releases/downlo
 curl -fsSL -o models/esr.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -fsSL -o tts/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
 curl -fsSL -o aud/m31.mp3 https://assets.mixkit.co/music/31/31.mp3
+curl -fsSL -o aud/m126.mp3 https://assets.mixkit.co/music/126/126.mp3
 for i in 1492 1490 1489 2568 3109 3108 1143 2350 3005 1486; do curl -fsSL -o aud/s$i.mp3 https://assets.mixkit.co/active_storage/sfx/$i/$i-preview.mp3; done
 python3 -m venv tts/env; tts/env/bin/pip -q install kokoro-onnx soundfile onnxruntime onnx opencv-python-headless
 tts/env/bin/python prep.py 01 02 03 04 05 06 07 08 09 10 11 12 13 p1 p2 p3; tts/env/bin/python logo.py; node chip3d.js 0 150 1; node cert.js main 0 425 1; node cert.js end 0 87 1

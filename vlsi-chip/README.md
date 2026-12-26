@@ -27,6 +27,10 @@ Music and effects are from Mixkit; three office photos are from Pexels. Check th
 
 `web/char.js` is Ananya, a 3D character built in code. `web/story.html` is the 15 s sample scene: no photos, lip sync from `web/lip.json`. Render with `S=1 node story.js 0 462 1`, mix with `mix_sample.py`.
 
+## High-energy cut
+
+`buildfast.sh` makes the 76 s version: voice at 1.2x, cuts on the beat, word-by-word captions. `plan.py` holds the shot list. Music: Mixkit "Trap Electro Vibes".
+
 ## Footage
 
 The ad uses moving footage, not photos (`footage.py`). Clips from Pexels: Ketut Subiyanto (4332771, 4333090, 4333472), A frame in motion (10271738, 10220594), Mikhail Nilov (9198446, 9198259), Pavel Danilyuk (8061455), RDNE Stock project (7581162), Tech Box Hindi (31003345), Azhaan Bashmil (31155915), Tima Miroshnichenko (6754834), Route4Design Agency (35977437).
