@@ -2,7 +2,9 @@
 import cv2,numpy as np,sys,os,json
 from footage import Clip,white,W,H,F,GR,gx
 from plates import gy
-PL=json.load(open('work/plan.json'));SH,strong=PL['sh'],PL['strong'];_x,_o=np.array(PL['knots']).T;old=lambda t:float(np.interp(t,_x,_o))
+PL=json.load(open(os.environ.get('PLAN','work/plan.json')));SH,strong=PL['sh'],PL['strong'];
+if 'seg' in PL: old=lambda t:next((x+(y-x)*(t-a)/(b-a) for a,b,x,y in PL['seg'] if a-1e-6<=t<b-1e-6),.5)
+else: _x,_o=np.array(PL['knots']).T;old=lambda t:float(np.interp(t,_x,_o))
 x=np.arange(256)/255.;c=np.clip(x-.045*np.sin(2*np.pi*x),0,1);LUT=(np.stack([c*1.0+.03*(1-x)**2,c*.985,c*1.0],1).clip(0,1)*255).astype('uint8').reshape(1,256,3)
 VG=cv2.resize(np.clip(1.08-.75*(gx**2+gy**2*.8),.6,1),(W,H));VG=cv2.merge([(VG*255).clip(0,255).astype('uint8')]*3);CL={}
 def frame(f):
@@ -31,7 +33,7 @@ def frame(f):
     im=cv2.LUT(im,LUT);g=cv2.cvtColor(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR);im=cv2.addWeighted(im,1.2,g,-.2,0) if n!='35977437' else im
     im=cv2.multiply(im,VG,scale=1/255);return cv2.addWeighted(im,1,GR[f%5],.5,-64)
 if __name__=='__main__':
-    a,b=map(int,sys.argv[1:3]);os.makedirs('work/fb',exist_ok=True)
+    a,b=map(int,sys.argv[1:3]);O='work/'+os.environ.get('FB','fb');os.makedirs(O,exist_ok=True)
     for f in range(a,b):
         im=frame(f)
-        if im is not None: cv2.imwrite(f'work/fb/{f:05d}.jpg',im,[1,94])
+        if im is not None: cv2.imwrite(f'{O}/{f:05d}.jpg',im,[1,94])

@@ -27,6 +27,10 @@ Music and effects are from Mixkit; three office photos are from Pexels. Check th
 
 `web/char.js` is Ananya, a 3D character built in code. `web/story.html` is the 15 s sample scene: no photos, lip sync from `web/lip.json`. Render with `S=1 node story.js 0 462 1`, mix with `mix_sample.py`.
 
+## Sales cut
+
+`buildsell.sh` makes the 54 s sales version: hook, course, syllabus, certificate, job support, offer, enroll. The script is in `sell_lines.py`, the shot list in `plansell.py`.
+
 ## High-energy cut
 
 `buildfast.sh` makes the 76 s version: voice at 1.2x, cuts on the beat, word-by-word captions. `plan.py` holds the shot list. Music: Mixkit "Trap Electro Vibes".
