@@ -1,0 +1,51 @@
+1
+00:00:00,040 --> 00:00:01,944
+Client demo mein sab taali maar rahe the…
+
+2
+00:00:01,964 --> 00:00:03,671
+aur engineer ki saans atak gayi.
+
+3
+00:00:03,691 --> 00:00:05,278
+AI ne ek policy quote ki.
+
+4
+00:00:05,298 --> 00:00:07,243
+Clean citation. Full confidence.
+
+5
+00:00:07,263 --> 00:00:09,599
+Bas… woh policy exist hi nahi karti.
+
+6
+00:00:09,619 --> 00:00:10,972
+Khatra slow bot nahi tha.
+
+7
+00:00:10,992 --> 00:00:12,297
+Khatra tha yeh polite liar.
+
+8
+00:00:12,317 --> 00:00:14,565
+Na grounding, na evals. Phir bhi live.
+
+9
+00:00:14,585 --> 00:00:17,198
+Usne decodespark.in khola. Gate locked.
+
+10
+00:00:17,218 --> 00:00:19,320
+Andar: Agents, RAG, Evals.
+
+11
+00:00:19,340 --> 00:00:21,426
+₹35,000 par 90% OFF.
+
+12
+00:00:21,446 --> 00:00:23,832
+Final number? Comment karo: AI
+
+13
+00:00:23,852 --> 00:00:24,980
+Kyunki us din bhi…
