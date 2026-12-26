@@ -39,7 +39,7 @@ function render(t){let h='';const C=D.cuts,sh=C.findLastIndex(c=>t>=c-1e-6),u=t-
   h+=`<div class=c style="top:1165px;font-size:40px;font-weight:700;color:#bdf1ff;text-shadow:0 2px 20px #000">You will learn</div><div class=c style="left:50px;right:50px;top:1222px;font-size:${l.z}px;line-height:1.02;letter-spacing:-4px;opacity:${cl((t-l.s+.08)/.08)};transform:translateY(${(1-p)*50}px) scale(${1.12-.12*p});text-shadow:0 8px 50px #000c">${l.txt}</div>`;
   for(let i=0;i<6;i++)h+=`<div class=bar style="left:${150+i*132}px;width:120px;top:1572px"><i style="width:${i<n?100:i==n?cl(u/(C[sh+1]-C[sh]))*100:0}%"></i></div>`}
  // end card
- const E=t-C[18];$('#shade').style.opacity=E>=0?.55:1;
+ const E=t-C[19];$('#shade').style.opacity=E>=0?.55:sh==17?.25:1;
  if(E>=0){const a=(d,n=.35)=>out((E-d)/n),fl=Math.sin(E*1.6)*3;
   h+=`<div class=f style="background:radial-gradient(700px 600px at 50% 21%,#0b6bff66,#0000),radial-gradient(520px 900px at 0 78%,#12c8ff55,#0000),radial-gradient(520px 900px at 100% 78%,#1264ff66,#0000)"></div>`;
   for(let i=0;i<46;i++){const r=(n)=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)},y=1920-((r(1)*1920+E*(18+r(2)*46))%1920);h+=`<div style="position:absolute;left:${r(3)*1080}px;top:${y}px;width:${3+r(4)*6}px;height:${3+r(4)*6}px;border-radius:50%;background:#6fe4ff;opacity:${.25+.45*Math.abs(Math.sin(E*1.3+i))}"></div>`}
@@ -53,7 +53,7 @@ function render(t){let h='';const C=D.cuts,sh=C.findLastIndex(c=>t>=c-1e-6),u=t-
  const punch=[1,4,7,9,10,11,12,13,14,16].includes(sh)?.10*Math.pow(1-cl(u/.22),3):0;
  const beat=sh>=9&&sh<=16?.012*Math.exp(-((t%.5)/.5)*5):0;$('#bg').style.transform=`scale(${1.0+punch+beat})`;
  const F=(t0,d,a)=>t>=t0&&t<t0+d?a*Math.pow(1-(t-t0)/d,2):0;
- const st=0,fw=Math.max(F(C[7],.35,.85),F(C[15],.25,.45),F(C[18],.3,.5)),lo=cl((t-44.6)/.4);
+ const st=0,fw=Math.max(F(C[7],.35,.85),F(C[15],.25,.45),F(C[19],.3,.5)),lo=cl((t-44.6)/.4);
  $('#fl').style.background=`radial-gradient(circle at 50% 45%,#e8fbff,#28b8ff 45%,#0a4cff00 95%)`;$('#fl').style.opacity=Math.max(fw,Math.sin(lo*Math.PI)*.55);
  $('#lp').style.opacity=cl((t-44.68)/.26);$('#ls').style.opacity=$('#lp').style.opacity;$('#lp').style.transform=`scale(${1.10-.10*out(lo)})`}
 const load=(e,u)=>new Promise((r,j)=>{e.onload=r;e.onerror=j;e.src=u});
