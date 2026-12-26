@@ -12,3 +12,7 @@ Version 5: 75.5 s, 30 fps, one Hindi female voice. Sizes: 2160 × 3840 (reels, 4
 3. `video/build.sh reel4k` makes the 9:16 4K video (run `video/clips.sh 4k` first), `video/build.sh` the 9:16 HD one, `video/build.sh 4k` the 16:9 one. They go to `output/`.
 
 Voice: Veena, speaker maitri, Apache 2.0 (`video/vo.py`, lines in `script-hi.json`). Footage: Pexels licence, nine clips are 4K, the others are HD and enlarged. Music and effects: Mixkit licence, check it before paid ads. The certificate is a sample design.
+
+## SPARK reel
+
+25 s, 2160 × 3840: `video/spark-build.sh` (first `video/clips.sh`, `video/clips.sh 4k`, `video/spark-clips.sh`). Scenes: `video/spark.js`, times: `video/spark-sync.js`, sound: `video/spark-mix.py`, voice lines: `video/tts-spark/`. Script: `reel-scripts-5-tracks.md`. The final fee stays masked.
