@@ -9,3 +9,8 @@ One narrator voice; nobody on screen is meant to be speaking. Every phrase appea
 
 Not in this repository: logo, fonts, music, sound effects, footage and the finished video.
 Footage (Pexels, "A frame in motion"): 10149023, 10149025, 10149026, 10149028, 10149030, 10149031, 10149177, 10149187, 10149189, 10150928, 10220589, 10220593, 11194546
+
+## Version 2
+
+`ad2.py` re-records the lines that say "AI" as "ए आई" (`fm.py` checks that each one starts with the "ए" vowel). `mix6.py` replaces `mix5.py`: scene cuts sit on the half beat of the music. `wowfix.py` removes grey background left around the hair. The page now matches version 2 (856 frames).
+Extra footage: 10166643, 10220594, 10515014
