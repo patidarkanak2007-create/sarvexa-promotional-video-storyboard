@@ -14,3 +14,8 @@ for i in 1492 1490 1489 2568 3109 3108 1143 2350 3005 1486; do curl -fsSL -o aud
 python3 -m venv tts/env; tts/env/bin/pip -q install kokoro-onnx soundfile onnxruntime onnx opencv-python-headless
 tts/env/bin/python prep.py 01 02 03 04 05 06 07 08 09 10 11 12 13 p1 p2 p3; tts/env/bin/python logo.py; node chip3d.js 0 150 1; node cert.js main 0 425 1; node cert.js end 0 87 1
 echo Ready.
+# Pexels footage used by footage.py
+mkdir -p work/v; V=https://videos.pexels.com/video-files
+for i in 4332771:25 10271738:24 10220594:24 4333472:25 4333090:25 8061455:25 6754834:25; do n=${i%:*}; curl -fsSL -o work/v/u$n.mp4 $V/$n/$n-uhd_3840_2160_${i#*:}fps.mp4; curl -fsSL -o work/v/$n.mp4 $V/$n/$n-hd_1920_1080_${i#*:}fps.mp4; done
+for u in 9198446/9198446-hd_1920_1080_25fps 9198259/9198259-hd_1920_1080_25fps 7581162/7581162-hd_1920_1080_30fps 31155915/13312023_1920_1080_60fps 31003345/13252335_2048_1080_50fps 35977437/15254965_1920_1080_24fps; do curl -fsSL -o work/v/${u%%/*}.mp4 $V/$u.mp4; done
+ffmpeg -v error -y -ss 4 -i work/v/35977437.mp4 -frames:v 1 -vf "scale=1920:-2,gblur=sigma=6" web/end.jpg

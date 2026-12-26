@@ -1,8 +1,9 @@
 #!/bin/bash
-# Full 4K render. Needs work/ (prep.py), web/logo.png + web/p*.jpg (logo.py), work/3d (chip3d.js), work/ct (cert.js) and tts/hf_alpha (say.py).
+# Full 4K render. Needs work/v (Pexels clips, setup.sh), web/logo.png (logo.py), work/3d (chip3d.js), work/ct (cert.js) and tts/hf_alpha (say.py).
 set -e; cd "$(dirname "$0")"; mkdir -p work/seg ../output; P=tts/env/bin/python
 $P mix.py
-seq 0 58 2864 | xargs -P4 -I{} sh -c "$P plates.py {} \$(({}+58))"; echo plates done
+[ -d work/tiles/12 ] || seq 0 12 | xargs -P4 -I{} $P footage.py tiles {}
+(seq 0 50 1399; seq 1600 50 2864) | xargs -P4 -I{} sh -c "$P footage.py {} \$(({}+50))"; echo footage done
 rm -f work/seg/*; seq 0 101 3179 | xargs -P4 -I{} sh -c 'e=$(({}+101)); [ $e -gt 3180 ] && e=3180; node render.js {} $e work/seg/$(printf %05d {}).mp4'
 for f in work/seg/*.mp4; do echo "file '$PWD/$f'"; done > work/list.txt
 O=../output/VLSI-Chip
