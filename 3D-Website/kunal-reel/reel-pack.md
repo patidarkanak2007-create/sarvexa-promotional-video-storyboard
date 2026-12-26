@@ -19,7 +19,7 @@ Loop: aakhri shabd "jab" seedhe pehli line se judta hai: "...jab **yaar, coachin
 | 0:00–0:02.8 | Kunal kamre mein phone dekh kar jhunjhlata hai, phir upar shor machati websites | Yaar, coaching dhoondhne ke liye website kholi... | **Hook:** har student khud ko dekhta hai |
 | 0:02.8–0:05.5 | Kunal haath utha kar thak jaata hai | Bhaari banners, lambe PDF... | **Watch time:** pehchana hua pal |
 | 0:05.5–0:09.4 | Andhere studio mein shield ke saamne, phir website ke upar gol ghere mein chehra | Tabhi mila, Decode Spark!... | **Pattern interrupt:** jagah, rang aur music ek saath badalte hain |
-| 0:09.4–0:13.5 | Kunal price ki taraf ishara karta hai: ₹40,000 kata hua, 90% OFF, phir ₹ _ _ _ _ | Chalis hazaar ka course... Locked! | **Curiosity gap:** number band rehta hai |
+| 0:09.4–0:13.5 | Kunal price ki taraf ishara karta hai: ₹40,000 kata hua, 90% OFF, phir "Final price" par taala | Chalis hazaar ka course... Locked! | **Curiosity gap:** number band rehta hai |
 | 0:13.5–0:17.7 | Upar Gen AI ka graphic, neeche Kunal | Gen AI: Agents, RAG pipelines, Evals | **Send rate:** dost ko bhejne layak "tu kaunsa lega?" |
 | 0:17.7–0:20.7 | Cyber Security ke topics ek-ek karke | Cyber Security: Threat Hunting... | **Send rate:** doosra raasta |
 | 0:20.7–0:24.4 | Upar certificate aur 100% Job Support, neeche Kunal | Course poora karo, certificate paao... | **Bharosa:** haath mein kya milega |
@@ -34,7 +34,7 @@ Loop: aakhri shabd "jab" seedhe pehli line se judta hai: "...jab **yaar, coachin
 > Gen AI: Agents, RAG pipelines, Evals
 > Cyber Security: Threat Hunting, Network Defense, Hands-On Labs
 >
-> ₹40,000 kata hua. 90% OFF. Final price: ₹ _ _ _ _
+> ₹40,000 kata hua. 90% OFF. Final price: Locked
 >
 > Tum kaunsa gate khologe? Comment mein DECODE likho.
 > Us dost ko bhejo jo abhi bhi PDF syllabus padh raha hai.
