@@ -1,7 +1,7 @@
 // node render.js lang start end out.mp4 | node render.js lang stills t1,t2,.. out-prefix
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const T={'.js':'text/javascript','.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
-(async()=>{const s=http.createServer((q,r)=>{const f=path.join(__dirname,"v3",decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[path.extname(f)]||'text/plain'});r.end(b)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+(async()=>{const s=http.createServer((q,r)=>{const f=path.join(__dirname,"v4",decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[path.extname(f)]||'text/plain'});r.end(b)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
 const [L,a,b,o]=process.argv.slice(2),br=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await br.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:+(process.env.DSF||1)});
 p.on('pageerror',e=>{console.error('ERR',e.message);process.exit(1)});p.on('console',m=>m.type()=='error'&&console.error(m.text(),m.location().url));
 await p.goto(`http://127.0.0.1:${s.address().port}/index.html?raw`);await p.waitForFunction('window.ready',null,{timeout:60000});

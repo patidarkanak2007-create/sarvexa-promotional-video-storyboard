@@ -1,21 +1,19 @@
-import json,sys
-# L2/L8: take, trim start, trim end, word times
-L2=json.load(open('v3/l2.json'));L8=json.load(open('v3/l8.json'))
+import json
 T={};VO=[];CP=[]
-def ln(f,a,b,t,g=1):VO.append([f,a,round(b,2),round(t,2),g]);return (lambda w:round(t+w-a,2)),t+b-a
-def cap(x,w,ts,end):CP.append([round(ts[0]-.05,2),round(end,2),x,[round(q,2) for q in (ts if len(ts)==len(x.split()) else [ts[0]+(ts[-1]-ts[0])*i/(len(x.split())-1) for i in range(len(x.split()))])]])
-w,e=ln('01_5',0,1.62,.05,1.12);T['s2']=round(e+.2,2)
-w,e=ln(L2['f'],L2['a'],L2['b'],T['s2']+.08,1.06)
-T['laal']=w(L2['laal']);T['login']=w(L2['login']);T['scan']=w(L2['scan']);cap('Rohan ka phone achanak *laal *ho *gaya!',0,[w(L2['rohan']),w(L2['laal'])+.4],w(L2['login'])+.0)
-T['s3']=round(e+.35,2);w,e=ln('03_5',0,5.56,T['s3']+.08);T['av']=w(2.0);T['tr']=w(3.2);T['kk']=w(4.42);cap('Usne turant *Wi-Fi *band kiya',0,[w(.05),w(1.4)],w(1.8))
-T['s4']=round(e+.35,2);w,e=ln('04_6',0,4.28,T['s4']+.1);T['m1']=w(1.65);T['m1b']=w(3.3);cap('Rohan ne senior se poocha',0,[w(.05),w(1.0)],w(1.6))
-T['s5']=round(e+.25,2);w,e=ln('05_5',0,3.84,T['s5']);T['m2']=w(1.12);T['m3']=w(2.5)
-b=e+.35;w,e=ln('06_6',0,6.88,b);T['s6']=w(1.36);T['ds']=w(1.75);T['k70']=w(4.12);T['off']=w(5.95)
-T['s7']=round(e+.45,2);w,e=ln('07_5',0,3.45,T['s7']+.08);T['q7']=w(1.35);cap('Rohan ne poocha',0,[w(.05),w(.6)],w(1.3))
-T['s8']=round(e+.2,2);w,e=ln(L8['f'],L8['a'],L8['b'],T['s8']+.02,1.06)
-for k in('th','nd','hl'):T[k]=w(L8[k])
-T['s9']=round(e+.5,2);w,e=ln('09_5',0,6.38,T['s9']+.08);T['dr']=w(.88);T['at']=w(2.0);T['bl']=w(5.6);cap('Rohan ki team ne seconds mein *block *kar *diya!',0,[w(4.05),w(4.4),w(4.6),w(4.8),w(5.1),w(5.45),w(5.6),w(5.9),w(6.0)],w(6.9))
-T['s10']=round(e+.6,2);w,e=ln('10_6',0,6.54,T['s10']+.08,1.05);T['ks']=w(1.62);T['lg']=w(3.33);T['cs']=w(4.6)
-T['s11']=round(e+.45,2);w,e=ln('11_6',0,3.78,T['s11']+.1);T['cy']=w(3.2);cap('Tum bhi *seekhna chahte ho?',0,[w(.05),w(1.1)],w(1.8))
+def ln(f,a,b,t,g=1):
+    VO.append([f,a,b,round(t,2),g]);return (lambda w:round(t+w-a,2)),t+b-a
+def cap(w,x,ts,end):CP.append([round(w(ts[0])-.08,2),w(end),x,[w(q)-.04 for q in ts]]);assert len(ts)==len(x.split()),x
+w,e=ln('1_6',.84,1.42,.03,1.1);w,e=ln('1_6',2.05,2.95,.74,1.1);T['ye']=.72;T['s2']=round(e+.2,2)
+w,e=ln('1_6',3.17,6.64,T['s2']+.06);T['baje']=w(4.15);T['laal']=w(5.8);cap(w,'Rohan ka phone achanak *laal *ho *gaya!',[4.5,4.9,5.1,5.4,5.8,6.1,6.3],7.0)
+w,e=ln('1_6',6.85,8.42,e+.1);T['login']=w(6.9);w,e=ln('1_6',8.64,9.92,e+.08);T['scan']=w(8.68)
+T['s3']=round(e+.2,2);w,e=ln('2_6',.45,6.35,T['s3']+.05);T['wo']=w(1.62);T['av']=w(2.7);T['tr']=w(3.84);T['kk']=w(5.2);cap(w,'Usne turant *Wi-Fi *band kiya',[.5,.9,1.2,1.65,1.9],2.5)
+T['s4']=round(e+.2,2);w,e=ln('3_6',.42,9.12,T['s4']+.05);T['m1']=w(2.28);T['m1b']=w(3.75);T['s5']=w(4.8);T['m2']=w(6.2);T['m3']=w(7.7)
+cap(w,'Rohan ne senior ko message kiya',[.5,.8,.95,1.3,1.4,1.7],2.25);cap(w,'Senior ka jawab aaya',[4.85,5.2,5.3,5.7],6.15)
+w,e=ln('4_6',.42,8.0,e+.25);T['s6']=w(2.0);T['ds']=w(2.36);T['k70']=w(5.28);T['off']=w(6.88);cap(w,'Saath mein ek *reel thi',[.5,.8,.92,1.05,1.35],1.95)
+T['s7']=round(e+.35,2);w,e=ln('5_6',.55,9.2,T['s7']+.05);T['q7']=w(1.9);T['s8']=w(4.36);T['th']=w(5.35);T['nd']=w(6.64);T['hl']=w(7.95);cap(w,'Rohan ne poocha',[.6,1.05,1.2],1.88)
+T['s9']=round(e+.4,2);w,e=ln('6_5',.6,7.32,T['s9']+.05);T['dr']=w(1.84);T['at']=w(2.7);T['bl']=w(6.42)
+cap(w,'Par is baar, Rohan ki team ne',[4.03,4.2,4.35,4.86,5.2,5.3,5.5],5.62);cap(w,'use *seconds mein *block *kar *diya!',[5.7,5.9,6.3,6.42,6.7,6.85],7.7)
+T['s10']=round(e+.45,2);w,e=ln('7_6',.64,6.1,T['s10']+.05,1.03);T['ks']=w(2.0);T['lg']=w(3.24);T['cs']=w(4.45)
+w,e=ln('7_6',6.14,9.44,e+.3);T['s11']=w(6.0);T['cy']=w(8.88);cap(w,'Tum bhi *seekhna chahte ho?',[6.2,6.4,6.5,6.85,7.1],7.55);cap(w,'To comment mein likho *CYBER',[7.6,7.8,8.2,8.4,8.88],11.0)
 T['end']=round((T['cy']+3.5)*25)/25
-json.dump(T,open('v3/tl.json','w'));json.dump(VO,open('v3/vo.json','w'));json.dump(CP,open('v3/cap.json','w'));print(T)
+json.dump(T,open('v4/tl.json','w'));json.dump(VO,open('v4/vo.json','w'));json.dump(CP,open('v4/cap.json','w'));print(T)
