@@ -19,7 +19,7 @@
 | 0:13–0:14.4 | Price lands and holds. | Original value ₹70K | Original value sattar hazaar. |
 | 0:14.4–0:15.1 | Line strikes through in 0.34 s, number greys out. Music drops away at 0:14.8. | ₹70K, struck through | (pause) |
 | 0:15.1–0:16 | Stamp drops from 270% to 100% in 5 frames, tilted 5°. Screen shake, ring through the dots. | 90% OFF | Ninety percent off! |
-| 0:16–0:18 | Masked price rises in. Four blanks light up one by one and are never filled. | Final price ₹ _ _ _ _ | (music) |
+| 0:16–0:18 | Slow push-in on the stamp. | ₹70K struck through, 90% OFF | (music) |
 | 0:18–0:22 | Dots turn orange and form the star, the star lands in the logo. Tagline at 0:20. | Logo, DIGITAL DUNIYA KE RAKSHAK BANIYE | Decode Spark ke saath, digital duniya ke rakshak baniye. |
 | 0:22–0:25 | Logo moves up. CYBER is typed into a comment box, contacts follow by 0:22.9 and hold. | See end card | Abhi comment kijiye, CYBER. |
 
@@ -42,7 +42,6 @@
 | 0:14.4 | Slash on the strikethrough | -9 dB |
 | 0:15.05 | Riser peaks before the stamp | -13 dB |
 | 0:15.28 | Stamp: deep hit plus paper impact | -4 / -8 dB |
-| 0:16.16 on | Four ticks, one per blank | -15 dB |
 | 0:17.85 | Whoosh as dots gather | -14 dB |
 | 0:19.3 | Logo chime | -10 dB |
 | 0:22.2 | Five key taps for CYBER | -19 dB |
