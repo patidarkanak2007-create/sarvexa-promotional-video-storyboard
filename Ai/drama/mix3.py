@@ -18,7 +18,8 @@ V=np.zeros((N,2),'f4')
 FX={'c':'rubberband=pitch=0.94,','e':'','t':'','b':'rubberband=pitch=1.22,flanger=delay=3:depth=1.5:regen=30:speed=.4,chorus=.7:.7:22|31:.35|.3:.25|.4:1.5|2,'}
 for l in ln:
   w='cbecbetetet'[l['i']];r=.12 if w!='b' else .06
-  o=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar','48000','-ac','1','-i','-','-af',FX[w]+f'highpass=f=85,equalizer=f=3500:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=110:makeup=2,apad=pad_dur=.6,aecho=.9:.5:28|47:{r}|{r*.7},loudnorm=I=-16:TP=-2:LRA=7,aresample=48000','-ac','2','-f','f32le','-'],input=LEN[l['i']].tobytes(),capture_output=True).stdout
+  o=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar','48000','-ac','1','-i','-','-af',FX[w]+f'highpass=f=85,equalizer=f=3500:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=110:makeup=2,apad=pad_dur=0.6,aecho=.9:.5:28|47:{r}|{r*.7},loudnorm=I=-16:TP=-2:LRA=7,aresample=48000','-ac','2','-f','f32le','-'],input=LEN[l['i']].tobytes(),capture_output=True).stdout
+  assert len(o)>9e4,(l["i"],"empty voice")
   put(V,np.frombuffer(o,'f4').reshape(-1,2),l['t'])
 T={s_['n']:s_['a']/30 for s_ in sh};wt=lambda i,k:next(l['t']+l['d']*.94*sum(len(x)+1 for x in l['txt'].split()[:k])/len(l['txt']) for l in ln if l['i']==i)
 c=dict(sh=sh,ln=ln,nf=T['e2']+.95,r=[wt(5,0),wt(5,2),wt(5,7)],m=[wt(6,5),wt(6,6),wt(6,8)],strike=wt(8,0)+.7,stamp=wt(8,4)-.1,box=T['e9']+.9,cta=wt(10,0),D=D)
@@ -49,4 +50,6 @@ for l in ln:
 s(1486,c['stamp']+.15,.3)
 k=tm;dr=(np.sin(2*np.pi*55*k)+.6*np.sin(2*np.pi*58.3*k)+.35*np.sin(2*np.pi*110.4*k))*np.interp(k,[0,T['e2'],T['e2']+.3,T['t6']-.3,T['t6']],[0,0,.07,.12,0]);X+=np.stack([dr,dr],1).astype('f4')
 env=sosfilt(butter(1,5,fs=SR,output='sos'),abs(V).max(1));u=np.clip(env/.1,0,1);M*=(1/(1+u*2.6))[:,None];X*=(1/(1+u*.7))[:,None]
-O=V*1.5+M*.5+X;subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','volume=1dB,alimiter=limit=.8:level=0','-ar','48000','aud/mix3.wav'],input=O.astype('f4').tobytes());print({k:round(v,2) for k,v in T.items()})
+O=V*1.5+M*.5+X*.65;subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','volume=-1.5dB,alimiter=limit=.8:level=0','-ar','48000','aud/mix3.wav'],input=O.astype('f4').tobytes());print({k:round(v,2) for k,v in T.items()})
+db=lambda z,a,b:round(float(20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())+1e-9)),1)
+for l in ln:a,b=l['t'],l['t']+l['d'];print(l['i'],'V',db(V*1.5,a,b),'M',db(M*.5,a,b),'X',db(X,a,b))
