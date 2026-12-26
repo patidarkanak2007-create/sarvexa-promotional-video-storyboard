@@ -27,6 +27,10 @@ Music and effects are from Mixkit; three office photos are from Pexels. Check th
 
 `web/char.js` is Ananya, a 3D character built in code. `web/story.html` is the 15 s sample scene: no photos, lip sync from `web/lip.json`. Render with `S=1 node story.js 0 462 1`, mix with `mix_sample.py`.
 
+## Creator-style reel (9:16)
+
+`buildreel.sh` makes the 57 s vertical ad: `planreel.py` (timeline), `reelbg.py` (footage), `web/reel.html` (graphics).
+
 ## Sales cut
 
 `buildsell.sh` makes the 54 s sales version: hook, course, syllabus, certificate, job support, offer, enroll. The script is in `sell_lines.py`, the shot list in `plansell.py`.
