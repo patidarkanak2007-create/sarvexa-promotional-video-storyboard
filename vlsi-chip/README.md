@@ -22,3 +22,7 @@
 One frame: `python plates.py 900 901`, then `node render.js stills 30`.
 
 Music and effects are from Mixkit; three office photos are from Pexels. Check the licence before paid advertising.
+
+## Character version (sample)
+
+`web/char.js` is Ananya, a 3D character built in code. `web/story.html` is the 15 s sample scene: no photos, lip sync from `web/lip.json`. Render with `S=1 node story.js 0 462 1`, mix with `mix_sample.py`.

@@ -1,0 +1,3 @@
+// S=1 node story.js stills t1,t2,..  |  node story.js <f0> <f1> <step>   -> work/sy/NNNNN.jpg
+const fs=require('fs');(async()=>{const [a,b,st]=process.argv.slice(2);fs.mkdirSync('work/sy',{recursive:true});const{p,close}=await require('./serve')('story.html');const fr=a=='stills'?b.split(',').map(t=>Math.round(t*30)):[];if(a!='stills')for(let f=+a;f<+b;f+=+(st||1))fr.push(f);const t0=Date.now();
+for(const f of fr){await p.evaluate(t=>renderAt(t),f/30);fs.writeFileSync(`work/${a=='stills'?'st/s':'sy/'}${String(f).padStart(5,'0')}.jpg`,await p.screenshot({type:'jpeg',quality:95}))}console.log('ms/frame',(Date.now()-t0)/fr.length);await close()})()
