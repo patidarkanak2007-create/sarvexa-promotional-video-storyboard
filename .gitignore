@@ -32,3 +32,4 @@ decode-spark/video/raw4k/
 decode-spark/video/clips4k/
 decode-spark/video/spark-*.wav
 decode-spark/video/admission-*.wav
+decode-spark/video/listadm.txt

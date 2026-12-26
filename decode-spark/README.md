@@ -16,3 +16,7 @@ Voice: Veena, speaker maitri, Apache 2.0 (`video/vo.py`, lines in `script-hi.jso
 ## SPARK reel
 
 25 s, 2160 × 3840: `video/spark-build.sh` (first `video/clips.sh`, `video/clips.sh 4k`, `video/spark-clips.sh`). Scenes: `video/spark.js`, times: `video/spark-sync.js`, sound: `video/spark-mix.py`, voice lines: `video/tts-spark/`. Script: `reel-scripts-5-tracks.md`. The final fee stays masked.
+
+## Admission ad (31 s, 9:16, 4K)
+
+`cd decode-spark/video && bash admission-build.sh` renders `admission.html` to `output/DecodeSpark-Admission-Ad-9x16-4K.mp4` (clips: `clips.sh 4k` and `spark-clips.sh`; set `PY` to a Python with numpy and soundfile). Times are in `admission-sync.js`, voice lines in `tts-admission/`.
