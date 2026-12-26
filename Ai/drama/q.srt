@@ -1,0 +1,43 @@
+1
+00:00:00,733 --> 00:00:04,092
+Waah! Kamaal ka bot hai! Refund policy kya hai?
+
+2
+00:00:04,267 --> 00:00:06,893
+60 din mein full refund! Policy 4.2!
+
+3
+00:00:07,100 --> 00:00:09,305
+Sir… aisi koi policy hai hi nahi!
+
+4
+00:00:09,367 --> 00:00:10,904
+Matlab yeh toh POLITE LIAR hai!
+
+5
+00:00:11,467 --> 00:00:13,495
+Ji haan! Par poore confidence se!
+
+6
+00:00:14,067 --> 00:00:17,228
+Na grounding, na evals… aur maine ise LIVE kar diya!
+
+7
+00:00:17,133 --> 00:00:21,189
+Ruko! Decode Spark mein seekho: Agents, RAG aur Evals!
+
+8
+00:00:21,233 --> 00:00:22,421
+Aur fees kitni hai?
+
+9
+00:00:22,467 --> 00:00:24,986
+₹35,000… aur us par 90% OFF!
+
+10
+00:00:25,033 --> 00:00:27,607
+Arre waah! Final price?
+
+11
+00:00:27,667 --> 00:00:30,472
+Comment karo: AI! Ya abhi call karo!
