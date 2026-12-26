@@ -20,7 +20,7 @@ const pcs=[`0 0,${Zx},${rv(Zy)}`,`100% 0,${Zx},${Zy2}`,`0 100%,${Zy},${Zx2}`,`10
 const g0=top(R[0],dark()+`<div class=a id=pdf style="left:60px;top:300px;width:540px;height:720px">${pcs.map(p=>`<div class=a style="inset:0;clip-path:polygon(${p})">${pdf}<div class="a rd" style="inset:0;background:rgba(255,40,55,.5);mix-blend-mode:multiply"></div></div>`).join('')}</div>`+head(1240,'4 seniors.',150)+head(1400,'4 failures.',172,`--hl:${RED};color:${RED}`)+head(1240,'Wajah? / Har baar / *alag!*',150));
 
 // 1: four failures
-const FL=[['sn_ai','AI ka jhooth',1.15,0],['bright','Checkout lock',1.75,-7],['sn_vl','Timing fail',1.25,-2.5],['talk','Alert mute',1.45,-9]];
+const FL=[['sn_ai','AI ka jhooth',1.15,0],['bright','Checkout lock',1.75,-7],['sn_vl','Timing fail',1.2,1],['talk','Alert mute',1.45,-9]];
 R[1].l=FL.map((f,i)=>[f[0],Q.k[i],f[2],f[2]+.1,'contrast(1.12) saturate(.7) brightness(.8)',f[3],i==1?0:0]);
 const wave=`<svg class=a style="left:44px;top:214px" width=870 height=150><path d="M0 30H140V120H340V30H540V120H740V30H870" fill=none stroke="${CY}" stroke-width=7 /><path class=sig d="M0 120H230L250 60H480L500 120H870" fill=none stroke="${RED}" stroke-width=7 pathLength=1 stroke-dasharray=1 /></svg>`;
 const UI=[
