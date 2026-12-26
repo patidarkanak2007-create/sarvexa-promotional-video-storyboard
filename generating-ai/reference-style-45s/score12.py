@@ -1,4 +1,4 @@
-src=open('py/score6.py').read().split("mel,pds,low,dr=bus()")[0].replace('w6/data.json','w11/data.json').replace("T=D['T'];q=D['q'];","P=None;");exec(src)
+src=open('py/score6.py').read().split("mel,pds,low,dr=bus()")[0].replace('w6/data.json','w12/data.json').replace("T=D['T'];q=D['q'];","P=None;");exec(src)
 B=60/128;mel,pds,low,dr,fxb=bus(),bus(),bus(),bus(),bus();kt=[]
 stop=8.72;drop=D['C'];q0=D['E'];live=D['N2'];card=D['card']
 CH=[([53,60,65,68,72],29),([49,56,61,65,68],37),([56,63,68,72,75],32),([51,58,63,67,70],39)]
@@ -29,4 +29,4 @@ for t in kt:
     i=int(t*SR);n=int(.2*SR);m=min(n,N-i);side[i:i+m]=np.minimum(side[i:i+m],(.2+.8*np.linspace(0,1,n)**.8)[:m])
 ir=rng.normal(size=(int(.9*SR),2))*np.exp(-np.arange(int(.9*SR))/SR*7)[:,None]*.011
 wet=np.stack([fftconvolve(mel[:,i]+pds[:,i],ir[:,i])[:N] for i in(0,1)],1)
-x=(pds+mel+wet)*side[:,None]+low*(side**.4)[:,None]+dr+fxb;x=np.tanh(x*1.35);k=int((END-.12)*SR);x[k:]*=np.linspace(1,0,N-k)[:,None]**3;sf.write('music11.wav',x/abs(x).max()*.9,SR);print('music',round(N/SR,1))
+x=(pds+mel+wet)*side[:,None]+low*(side**.4)[:,None]+dr+fxb;x=np.tanh(x*1.35);k=int((END-.12)*SR);x[k:]*=np.linspace(1,0,N-k)[:,None]**3;sf.write('music12.wav',x/abs(x).max()*.9,SR);print('music',round(N/SR,1))

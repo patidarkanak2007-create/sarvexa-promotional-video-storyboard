@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
-const TT={'.js':'text/javascript','.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.json':'application/json'},R=path.join(__dirname,'w11');
+const TT={'.js':'text/javascript','.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.json':'application/json'},R=path.join(__dirname,'w12');
 (async()=>{const s=http.createServer((q,r)=>{const f=path.join(R,decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':TT[path.extname(f)]||'text/plain'});r.end(b)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
 const [m,b,o]=process.argv.slice(2),br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:+(process.env.DS||1)});
 p.on('pageerror',e=>console.error('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.error(m.text()));

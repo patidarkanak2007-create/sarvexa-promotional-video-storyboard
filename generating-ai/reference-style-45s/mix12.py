@@ -2,7 +2,7 @@ from scipy.signal import fftconvolve as _fc
 def fconv(a,b,mode='full'):return _fc(a,b,mode)
 import numpy as np,json,soundfile as sf,pyloudnorm as pl,librosa
 from scipy.signal import butter,sosfilt
-SR=48000;D=json.load(open('w11/data.json'));E=D['end'];N=int(E*SR);V=json.load(open('vo11.json'))
+SR=48000;D=json.load(open('w12/data.json'));E=D['end'];N=int(E*SR);V=json.load(open('vo12.json'))
 def load(p):
     x,s=sf.read(p,always_2d=True);x=x.mean(1);return librosa.resample(x,orig_sr=s,target_sr=SR) if s!=SR else x
 vo=np.zeros(N)
@@ -18,11 +18,11 @@ def S(n,t,vol,pan=0,rate=1,cut=None):
     i=int(max(0,t)*SR);x=x[:max(0,N-i)];fx[i:i+len(x),0]+=x*vol*(1-max(0,pan));fx[i:i+len(x),1]+=x*vol*(1+min(0,pan))
 
 for t in D['n2']:S('pop',t,.16)
-S('pop',D['n3'][1]+.1,.2);S('pop',D['n3'][2]+.1,.2);S('ping',D['card']+.6,.14)
-mu,_=sf.read('music11.wav');mu=mu[:N];mt=pl.Meter(SR);mu*=10**((-23.5-mt.integrated_loudness(mu))/20)
+S('pop',D['n3'][1]+.1,.2);S('pop',D['n3'][2]+.1,.2);S('ping',D['n5'][1],.14);S('ping',D['card']+.6,.14)
+mu,_=sf.read('music12.wav');mu=mu[:N];mt=pl.Meter(SR);mu*=10**((-23.5-mt.integrated_loudness(mu))/20)
 en=fconv(np.abs(vo),np.ones(4800)/4800,'same');k=np.clip(en/.03,0,1);w=int(.25*SR);k=fconv(k,np.hanning(w)/np.hanning(w).sum(),'same');mu*=(1.2-.68*k)[:,None];fx*=(1-.3*k)[:,None]
 m=vo[:,None]*1.45+mu+fx;m*=10**((-13.5-mt.integrated_loudness(m))/20)
 # lookahead limiter at -1.5 dBFS
 p=np.abs(m).max(1);C=10**(-1.7/20);gn=np.minimum(1,C/np.maximum(p,1e-9));from scipy.ndimage import minimum_filter1d,uniform_filter1d
 gn=uniform_filter1d(minimum_filter1d(gn,481),241);m*=gn[:,None];m[-int(.03*SR):]*=np.linspace(1,0,int(.03*SR))[:,None]
-sf.write('mix11.wav',m,SR,subtype='PCM_24');print('LUFS',round(mt.integrated_loudness(m),2),'peak dB',round(20*np.log10(abs(m).max()),2),'gain reduction dB',round(20*np.log10(gn.min()),1),'vo-vs-music dB',round(mt.integrated_loudness(vo[vo!=0])-mt.integrated_loudness(mu),1))
+sf.write('mix12.wav',m,SR,subtype='PCM_24');print('LUFS',round(mt.integrated_loudness(m),2),'peak dB',round(20*np.log10(abs(m).max()),2),'gain reduction dB',round(20*np.log10(gn.min()),1),'vo-vs-music dB',round(mt.integrated_loudness(vo[vo!=0])-mt.integrated_loudness(mu),1))
