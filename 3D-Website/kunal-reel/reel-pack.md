@@ -1,30 +1,30 @@
 # Decode Spark Reel pack: Kunal ki kahani
 
-## 1. Voiceover (30 second, single take, loop)
+## 1. Voiceover (29 second, Kunal khud camera par bolta hai, loop)
 
-> Kunal ne coaching dhoondhne ke liye ek website kholi, aur wahi purana shor! Bhaari banners, dhundhle vaade, lambe PDF syllabus. Do minute mein mann oob gaya.
+> Yaar, coaching dhoondhne ke liye website kholi, aur wahi purana shor! Bhaari banners, lambe PDF, do minute mein mann bhar gaya!
 >
-> Tabhi dikhi, decodespark.in! Ghoomti hui 3D shield, chalis hazaar kata hua, 90 percent off, aur final price? Locked!
+> Tabhi mila, Decode Spark! Yahan theory nahi, seedha asli kaam sikhate hain! Chalis hazaar ka course, ab nabbe percent off! Aur final price? Locked!
 >
-> Saamne do raaste. Gen AI: Agents, RAG pipelines, Evals. Cyber Security: Threat Hunting, Network Defense, Hands-On Labs. Copy-paste nahi, asli kaam!
+> Saamne do raaste! Gen AI: Agents, RAG pipelines, Evals! Ya Cyber Security: Threat Hunting, Network Defense, Hands-on Labs!
 >
-> Apna track chuno, comment mein likho DECODE, aur gate unlock karo. Kyunki ye sab shuru hua, jab...
+> Course poora karo, certificate paao, aur saath mein hundred percent Job Support! To soch kya rahe ho? Aaj hi join karo! Comment mein likho, DECODE! Kyunki ye sab shuru hua, jab...
 
-Loop: aakhri shabd "jab" seedhe pehle shabdon se judta hai: "...jab **Kunal ne coaching dhoondhne ke liye ek website kholi**".
+Loop: aakhri shabd "jab" seedhe pehli line se judta hai: "...jab **yaar, coaching dhoondhne ke liye website kholi**".
 
 ## 2. Shot-by-shot table
 
 | Time | Screen par | Voice | Kaam kya karta hai |
 |---|---|---|---|
-| 0:00–0:04 | Kunal phone scroll kar raha hai, charo taraf shor machate tabs | Kunal ne coaching dhoondhne ke liye ek website kholi, aur wahi purana shor! | **Hook:** har student khud ko dekhta hai |
-| 0:04–0:07.4 | Banner, vaade aur PDF apne-apne shabd par ud kar aate hain | Bhaari banners, dhundhle vaade, lambe PDF syllabus | **Watch time:** har second mein nayi cheez |
-| 0:07.4–0:09 | Kunal ubaasi leta hai | Do minute mein mann oob gaya | **Watch time:** mazedaar, pehchana hua pal |
-| 0:09–0:12.2 | Tabs phat kar ud jaate hain, shield jalti hai, Kunal chaunk kar upar dekhta hai | Tabhi dikhi, decodespark.in! Ghoomti hui 3D shield | **Pattern interrupt:** rang, jagah aur bhaav ek saath badalte hain |
-| 0:12.2–0:16.5 | Kunal ishara karta hai: ₹40,000 kata hua, 90% OFF, phir ₹ _ _ _ _ | ...aur final price? Locked! | **Curiosity gap:** number band rehta hai |
-| 0:16.5–0:23 | Do cards: Gen AI ke agent nodes, Cyber Security ki firewall | Saamne do raaste... Hands-On Labs | **Send rate:** dost ko bhejne layak "tu kaunsa lega?" |
-| 0:23–0:24.7 | Kunal seedhe camera se baat karne ke andaaz mein | Copy-paste nahi, asli kaam | **Watch time:** ek line mein poora fark |
-| 0:24.7–0:28.2 | Shield, decodespark.in, 7415525567, decodespark77@gmail.com | Apna track chuno, comment mein likho DECODE | **Engagement velocity:** ek shabd ka comment, sabse aasaan kaam |
-| 0:28.2–0:30 | Kunal phone uthata hai, tabs wapas bhar jaate hain | Kyunki ye sab shuru hua, jab... | **Loop:** pehle frame par khatm |
+| 0:00–0:02.8 | Kunal kamre mein phone dekh kar jhunjhlata hai, phir upar shor machati websites | Yaar, coaching dhoondhne ke liye website kholi... | **Hook:** har student khud ko dekhta hai |
+| 0:02.8–0:05.5 | Kunal haath utha kar thak jaata hai | Bhaari banners, lambe PDF... | **Watch time:** pehchana hua pal |
+| 0:05.5–0:09.4 | Andhere studio mein shield ke saamne, phir website ke upar gol ghere mein chehra | Tabhi mila, Decode Spark!... | **Pattern interrupt:** jagah, rang aur music ek saath badalte hain |
+| 0:09.4–0:13.5 | Kunal price ki taraf ishara karta hai: ₹40,000 kata hua, 90% OFF, phir ₹ _ _ _ _ | Chalis hazaar ka course... Locked! | **Curiosity gap:** number band rehta hai |
+| 0:13.5–0:17.7 | Upar Gen AI ka graphic, neeche Kunal | Gen AI: Agents, RAG pipelines, Evals | **Send rate:** dost ko bhejne layak "tu kaunsa lega?" |
+| 0:17.7–0:20.7 | Cyber Security ke topics ek-ek karke | Cyber Security: Threat Hunting... | **Send rate:** doosra raasta |
+| 0:20.7–0:24.4 | Upar certificate aur 100% Job Support, neeche Kunal | Course poora karo, certificate paao... | **Bharosa:** haath mein kya milega |
+| 0:24.4–0:27.9 | Kunal seedhe camera ki taraf ishara, Comment DECODE, decodespark.in, 7415525567, decodespark77@gmail.com | Aaj hi join karo! Comment mein likho, DECODE! | **Engagement velocity:** ek shabd ka comment |
+| 0:27.9–0:29.3 | Wapas kamre mein, phone haath mein | Kyunki ye sab shuru hua, jab... | **Loop:** pehle frame par khatm |
 
 ## 3. Instagram caption
 

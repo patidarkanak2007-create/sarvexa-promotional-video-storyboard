@@ -1,0 +1,60 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:Sora;src:url(../web/x/fontsource-variable-sora-5.3.1/files/sora-latin-wght-normal.woff2);font-weight:100 800}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05080f;font-family:Sora,'Noto Sans',sans-serif;color:#F4F7FB}
+#v{position:absolute;overflow:hidden;z-index:2}#f{position:absolute;left:0;width:1080px;height:1920px}#o,#sh,#g{position:absolute;inset:0}#g{z-index:1;overflow:hidden}#sh{z-index:3}#o{z-index:4}
+#sh{background:linear-gradient(#0000 58%,rgba(4,7,14,.55) 100%)}
+.a{position:absolute;transform-origin:50% 50%}
+.cap{left:60px;right:60px;top:1500px;text-align:center;font-weight:800;font-size:82px;line-height:1.12;letter-spacing:-2px;-webkit-text-stroke:14px #05080f;paint-order:stroke fill;text-shadow:0 10px 30px #000b}
+
+.top{position:absolute;left:0;top:0;width:1080px;height:952px;overflow:hidden}
+.cap b{color:#FFE100;font-weight:800}
+.pop{width:430px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 22px 50px #0009;color:#111;font-family:Arial,sans-serif}
+.pop h4{margin:0;padding:22px 18px;font-size:44px;line-height:1.05;color:#fff;text-align:center;font-weight:900}.pop p{margin:16px 20px;height:12px;background:#c9cdd3}
+.glass{background:rgba(7,13,26,.86);border:3px solid rgba(98,170,255,.75);border-radius:34px;box-shadow:0 26px 60px #000a,inset 0 1px 0 #ffffff30}
+.card{left:70px;width:940px;top:1130px;padding:44px 50px 48px}.card h3{margin:0 0 26px;font-size:92px;letter-spacing:-4px;font-weight:800;line-height:1}
+.it{display:flex;align-items:center;gap:22px;font-size:58px;font-weight:650;letter-spacing:-2px;margin-top:16px}.it i{width:44px;height:44px;border-radius:50%;background:#3FE0F5;flex:none;display:grid;place-items:center}
+.it i:after{content:'';width:20px;height:11px;border:solid #04121b;border-width:0 0 6px 6px;transform:rotate(-45deg) translate(1px,-3px)}
+</style><div id="g"></div><div id="v"><img id="f"></div><div id="sh"></div><div id="o"></div><script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=t=>1-(1-cl(t))**4,bk=t=>{t=cl(t);const c=2.2;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
+let C,FR=25;const el=(cls,st,h)=>`<div class="a ${cls}" style="${st}">${h}</div>`;
+// p: pop-in with overshoot at time a, gone at b
+const P=(t,a,b=99)=>{const k=bk((t-a)/.26);return t<a||t>b?null:{s:k,o:cl((t-a)/.08)*(1-cl((t-b+.12)/.12))}};
+const pop=(t,a,b,x,y,r,c,h,w=430)=>{const p=P(t,a,b);if(!p)return'';const d=Math.sin((t+x)*2.3)*7;return el('pop',`left:${x}px;top:${y+d}px;width:${w}px;opacity:${p.o};transform:rotate(${r}deg) scale(${p.s})`,`<h4 style="background:${c}">${h}</h4><p></p><p style="width:60%"></p>`)};
+const cap=(t,a,b,h,top=1500)=>{const p=P(t,a,b);return p?el('cap',`top:${top}px;opacity:${p.o};transform:scale(${.86+.14*p.s})`,h):''};
+window.draw=(src,n)=>{const i=document.querySelector('#f');i.src=src;const t=n/FR;let k=C.S.findIndex((s,j)=>t<s.t0+s.n/FR);const s=C.S[k],q=t-s.t0,W=j=>s.w[j][1];let h='';
+ // hard cut punch: every scene starts closer and settles, then creeps in
+ const cx=s.k=='s4'?'70% 38%':'50% 36%',z=1.0+.10*(1-eo(q/.35))+.035*q/(s.n/FR);let zz=z;
+ if(s.k=='s4')zz+=.05*(1-eo((t-W(5))/.3))*(t>=W(5))+.06*(1-eo((t-W(11))/.3))*(t>=W(11));
+ i.style.transformOrigin=cx;i.style.transform=`scale(${zz})`;const E=s.t0+s.n/FR+1;
+ if(s.k=='s1'){h+=cap(t,s.t0-.3,W(7),'Coaching ke liye<br>website kholi')+cap(t,W(8)-.1,E,'wahi <b>purana shor!</b>',895)}
+ if(s.k=='s2'){const g=t>W(7)?(t-W(7))**2*5200:0;h+=`<div style="position:absolute;inset:0;transform:translateY(${g}px)">`+pop(t,s.t0,E,-40,150,-7,'#D81F26','SASTA<br>COURSE!!!')+pop(t,s.t0+.1,E,700,100,6,'#E58A00','LIMITED<br>SEATS')+pop(t,W(1),E,-30,1040,5,'#7A2FB5','JOIN<br>NOW!!!');
+  const p=P(t,W(2),E);if(p)h+=el('',`right:-10px;top:${900}px;width:390px;height:500px;overflow:hidden;background:#f7f7f4;border-radius:8px;box-shadow:0 22px 50px #0009;opacity:${p.o};transform:rotate(-4deg) scale(${p.s});color:#222;font:700 34px Arial;padding:26px`,`Syllabus.pdf<div style="transform:translateY(${-(t-W(2))*520}px)">${Array.from({length:60},(_,j)=>`<div style="height:11px;margin:15px 0;background:#b9bcc2;width:${70+(j*37%30)}%"></div>`).join('')}</div>`);h+='</div>';
+  h+=cap(t,s.t0,W(2),'Bhaari banners')+cap(t,W(2),W(4),'lambe PDF')+cap(t,W(4),E,'2 minute mein<br><b>mann bhar gaya!</b>')}
+ if(s.k=='s3'){h+=cap(t,s.t0,W(2),'Tabhi mila...')+cap(t,W(2),W(4),'<span style="font-size:128px;letter-spacing:-6px">Decode<b>Spark</b></span>',1440)+cap(t,W(4),W(7),'Theory nahi',930)+cap(t,W(7),E,'seedha <b>asli kaam!</b>',930)}
+ if(s.k=='s4'){let p=P(t,s.t0+.02,E);if(p){const u=eo((t-W(3))/.25);h+=el('glass',`left:36px;top:330px;padding:22px 34px;white-space:nowrap;font-size:104px;font-weight:800;letter-spacing:-5px;color:#D5DEEA;opacity:${p.o};transform:rotate(-3deg) scale(${p.s})`,`<span style="position:relative">₹40,000<span style="position:absolute;left:-3%;top:52%;height:13px;width:${106*u}%;background:#FF4B55;border-radius:7px;transform:rotate(-5deg)"></span></span>`)}
+  p=P(t,W(5),E);if(p)h+=el('',`left:36px;top:540px;white-space:nowrap;padding:18px 32px 24px;border-radius:30px;background:#3FE0F5;color:#04121b;font-size:104px;font-weight:800;letter-spacing:-6px;box-shadow:0 26px 60px #000a;opacity:${p.o};transform:rotate(3deg) scale(${p.s})`,'90% OFF');
+  p=P(t,W(9),E);if(p){const l=t>=W(11),x=l?Math.sin((t-W(11))*70)*16*Math.max(0,1-(t-W(11))/.35):0;h+=el('glass',`left:90px;top:1340px;width:900px;padding:34px 50px;display:flex;align-items:center;justify-content:space-between;opacity:${p.o};transform:translateX(${x}px) scale(${p.s});border-color:${l?'#3FE0F5':'rgba(98,170,255,.75)'}`,`<div><div style="font-size:44px;font-weight:650;letter-spacing:-1px;color:#A9C3E4">Final price</div><div style="font-size:112px;font-weight:800;white-space:nowrap;line-height:1.1">₹ _ _ _ _</div></div><svg width="150" height="170" viewBox="0 0 150 170"><path d="M38 78V${l?52:40}a37 37 0 0 1 74 0v${l?26:4}" fill="none" stroke="#3FE0F5" stroke-width="17" stroke-linecap="round"/><rect x="15" y="74" width="120" height="90" rx="20" fill="#3FE0F5"/><circle cx="75" cy="114" r="12" fill="#04121b"/><rect x="69" y="116" width="12" height="26" rx="6" fill="#04121b"/></svg>`)}}
+ const card=(a,ttl,it)=>{const p=P(t,a,E);if(!p)return'';return el('glass card',`opacity:${p.o};transform:scale(${.8+.2*p.s})`,`<h3>${ttl}</h3>`+it.map(([x,at])=>{const u=bk((t-at)/.24),v=cl((t-at)/.08);return`<div class="it" style="opacity:${v};transform:translateX(${(1-u)*-60}px)"><i></i>${x}</div>`}).join(''))};
+ if(s.k=='s5')h+=cap(t,s.t0,W(3),'Saamne <b>do raaste</b>');
+ if(s.k=='s6')h+=card(s.t0,'Cyber Security',[['Threat Hunting',W(3)],['Network Defense',W(5)],['Hands-On Labs',W(7)]]);
+ if(s.k=='s8')h+=cap(t,s.t0,W(3),'Course poora karo');
+ if(s.k=='s7'){h+=cap(t,s.t0,W(5),'Soch kya rahe ho?',1200)+cap(t,W(5),W(9),'Aaj hi <b>join karo!</b>',1200);
+  let p=P(t,W(9),E);if(p){const b=1+.03*Math.sin((t-W(9))*13);h+=el('',`left:0;right:0;top:1120px;text-align:center;opacity:${p.o};transform:scale(${p.s*b})`,`<span style="display:inline-block;background:#3FE0F5;color:#04121b;border-radius:34px;padding:24px 50px 30px;font-size:88px;font-weight:800;letter-spacing:-4px;box-shadow:0 26px 60px #000a">Comment DECODE</span>`)}
+  p=P(t,s.t0+.1,E);if(p)h+=el('glass',`left:80px;width:920px;top:1330px;padding:34px 20px 38px;text-align:center;opacity:${p.o};transform:scale(${.8+.2*p.s})`,`<div style="font-size:98px;font-weight:800;letter-spacing:-5px;line-height:1.1">decodespark.in</div><div style="font-size:84px;font-weight:700;letter-spacing:-2px;line-height:1.2;color:#3FE0F5;font-variant-numeric:tabular-nums">7415525567</div><div style="font-size:48px;font-weight:600;letter-spacing:-1px;margin-top:8px">decodespark77@gmail.com</div>`)}
+ if(s.k=='s9')h+=cap(t,s.t0,E,'Kyunki ye sab<br>shuru hua, jab...');
+ // white-blue flash on the big turn
+ // layouts taken from how talking-head course ads cut: full face / graphic on top + face below / page behind + face in a circle
+ let m='full',g='',a0=0;const V=document.querySelector('#v');
+ if(s.k=='s1'&&t>=W(5)){m='split';a0=W(5)}if(s.k=='s3'&&t>=W(4)){m='pip';a0=W(4)}if(s.k=='s5'&&t>=W(3)){m='split';a0=W(3)}if(s.k=='s8'&&t>=W(3)){m='split';a0=W(3)}
+ const y=eo((t-a0)/.22);
+ if(m=='full'){V.style.cssText='left:0;top:0;width:1080px;height:1920px;border-radius:0';i.style.top='0';i.style.left='0'}
+ if(m=='split'){V.style.cssText=`left:0;width:1080px;height:968px;top:${952*y}px;border-top:16px solid #fff`;i.style.left='0';i.style.top=(s.k=='s1'?-215:-190)+'px';
+  if(s.k=='s1')g=`<div class="top" style="background:#dfe3e8;font-family:Arial"><div style="height:104px;background:#fff;display:flex;align-items:center;padding:0 30px;border-bottom:3px solid #c9ced6"><div style="flex:1;background:#eceff3;border-radius:40px;padding:17px 34px;font-size:40px;color:#444">best coaching near me</div></div><div style="position:relative;transform:translateY(${-(t-a0)*150}px)">${[['#D81F26','SASTA COURSE!!!'],['#E58A00','LIMITED SEATS HURRY!'],['#168A3A','INDIA KI NO. 1 COACHING'],['#7A2FB5','JOIN NOW!!!'],['#0B62C4','MEGA OFFER!!!']].map(([c,x],j)=>`<div style="margin:26px 40px 0;background:#fff;border-radius:10px;overflow:hidden;transform:rotate(${j%2?1.2:-1.2}deg)"><div style="background:${c};color:#fff;font-weight:900;font-size:66px;padding:30px;text-align:center">${x}</div><div style="height:14px;width:80%;background:#c9cdd3;margin:22px 30px"></div><div style="height:14px;width:55%;background:#c9cdd3;margin:0 30px 26px"></div></div>`).join('')}</div></div>`;
+  if(s.k=='s5')g=`<div class="top" style="background:radial-gradient(90% 90% at 80% 10%,#123a7a,#070d1c 70%);padding:92px 80px"><div style="font-size:170px;font-weight:800;letter-spacing:-9px;line-height:1">Gen AI</div>${[['Agents',5],['RAG pipelines',6],['Evals',8]].map(([x,j])=>{const u=bk((t-W(j))/.24),v=cl((t-W(j))/.08);return`<div class="it" style="font-size:84px;margin-top:44px;opacity:${v};transform:translateX(${(1-u)*-80}px)"><i style="width:66px;height:66px"></i>${x}</div>`}).join('')}</div>`;
+  if(s.k=='s8'){const J=t>=W(8)-.05,z=1+.05*(t-(J?W(8):a0));g=J?`<div class="top" style="background:radial-gradient(80% 90% at 50% 40%,#17357e,#070d1c 75%);display:grid;place-content:center;text-align:center;font-weight:800"><div style="transform:scale(${(.7+.3*bk((t-W(8)+.05)/.26))*z})"><div style="font-size:290px;letter-spacing:-18px;line-height:.95;color:#FFE100">100%</div><div style="font-size:124px;letter-spacing:-6px">Job Support</div></div></div>`:`<div class="top"><img src="cert.jpg" style="position:absolute;width:1705px;height:952px;left:-262px;top:0;transform-origin:47% 56%;transform:scale(${1.22-.2*eo((t-a0)/.5)+.03*(t-a0)})"></div>`}}
+ if(m=='pip'){const d=560;V.style.cssText=`left:${260}px;top:${1120}px;width:${d}px;height:${d}px;border-radius:50%;border:12px solid #fff;box-shadow:0 30px 70px #000c;transform:scale(${.6+.4*bk((t-a0)/.28)})`;i.style.left='-290px';i.style.top='-320px';g=`<img src="pg0.jpg" style="position:absolute;left:0;top:0;width:1080px;transform:scale(${1.02+.03*(t-a0)});transform-origin:50% 25%">`}
+ document.querySelector('#g').innerHTML=g;document.querySelector('#sh').style.opacity=m=='full'?1:.6;
+ // the strip that stays on screen
+ if(t>=C.S[3].t0&&s.k!='s7'&&s.k!='s9')h+=`<div style="position:absolute;left:0;right:0;top:1752px;text-align:center"><span style="display:inline-block;background:#fff;color:#0b1430;border-radius:60px;padding:15px 38px 19px;font-size:44px;font-weight:750;letter-spacing:-1px;box-shadow:0 12px 34px #0008">90% OFF<span style="color:#1667E0;margin-left:22px">decodespark.in</span></span></div>`;
+ const fl=s.k=='s3'?1-eo(q/.3):0;h+=`<div style="position:absolute;inset:0;background:#cfeeff;opacity:${fl*.85}"></div>`;
+ document.querySelector('#o').innerHTML=h;return Promise.all([...document.images].map(x=>x.decode()))}
+</script>
