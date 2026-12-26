@@ -19,3 +19,7 @@ Extra footage: 10166643, 10220594, 10515014
 
 No cut-out people and no shake: every shot is full-screen footage from real locations. Voice, timing and audio are the same as version 2. `ext.sh`, then `ext2.sh`, list the clip, start time, length and crop of each shot; `mk7.py` derives the page from the version 2 page.
 Footage (Pexels): 7581342, 7581345, 7581373, 10150922, 10150923, 10150928, 10150929, 10166640, 10166643, 10220589, 10220591, 10220593, 10220594, 10220595, 10220597
+
+## Version 4 (`v4/`)
+
+Direct-to-viewer script with split screens, proof cards, a fixed "Admission open" strip and a comment form. `v4.py` records the lines, `mix8.py` sets the timing, captions and audio, `cert.py` prepares the supplied certificate picture, `shot8.js` renders the page. Footage is the same as version 3.
