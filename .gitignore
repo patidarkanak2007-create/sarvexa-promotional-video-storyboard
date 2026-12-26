@@ -30,3 +30,4 @@ decode-spark/video/list*.txt
 decode-spark/video/fx.wav
 decode-spark/video/raw4k/
 decode-spark/video/clips4k/
+decode-spark/video/spark-*.wav

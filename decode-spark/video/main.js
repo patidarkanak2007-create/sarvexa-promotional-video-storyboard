@@ -159,4 +159,4 @@ window.renderAt=async t=>{let i=T.findIndex((a,k)=>t<T[k+1]);if(i<0||i>=NS)i=NS-
   const [p,q]=wipe.children;wipe.style.display=w?'':'none';p.setAttribute('transform',`scale(${w*42}) rotate(${w*45})`);wipe.style.opacity=wi?1-out(wi):1;q.setAttribute('transform',`scale(${Math.max(0,w-.35)/.65*42}) rotate(${w*45})`);
   let f=0;for(const c of T.slice(3,13))if(t>=c&&t<c+.35)f=.32*(1-(t-c)/.35)**2;flash.style.opacity=f;flash.style.display=f?'':'none';
   await Promise.all(pend.splice(0));};
-Promise.all([document.fonts.ready,...[500,600,700,800].map(w=>document.fonts.load(w+' 40px J')),document.fonts.load('700 40px C'),document.fonts.load('700 40px PF'),document.fonts.load('40px GV'),...[...document.images].map(i=>i.decode())]).then(()=>window.ready=1);
+Promise.all([document.fonts.ready,...[500,600,700,800].map(w=>document.fonts.load(w+' 40px J')),document.fonts.load('700 40px C'),document.fonts.load('700 40px PF'),document.fonts.load('40px GV'),...[...document.images].map(i=>i.decode())]).then(()=>{if(typeof SPK=="undefined")window.ready=1});
