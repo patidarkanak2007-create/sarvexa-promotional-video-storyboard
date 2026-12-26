@@ -1,0 +1,17 @@
+<!DOCTYPE html><style>@font-face{font-family:Sora;src:url(../web/x/fontsource-variable-sora-5.3.1/files/sora-latin-wght-normal.woff2);font-weight:100 800}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Sora;color:#F2F6FB}
+#f,.v{position:absolute;inset:0;width:1080px;height:1920px}.c{position:absolute;left:70px;right:150px;top:1440px;font-weight:700;font-size:62px;line-height:1.16;letter-spacing:-2px;text-shadow:0 3px 22px #000c,0 0 4px #000a}
+.c span{background:#070A0Fe0;box-shadow:0 0 0 14px #070A0Fe0;border-radius:4px}
+.e{position:absolute;left:0;right:0;text-align:center;font-weight:700;letter-spacing:-2px}</style><img id="f"><div class="v" id="g"></div><div id="o"></div><script>
+const K=1/.918,D=30,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=t=>1-(1-cl(t))**4,ez=t=>{t=cl(t);return t*t*t*(t*(6*t-15)+10)};
+// [start, end, caption] in the raw take's seconds; each caption shows exactly while its words are spoken
+const C=[[0,2.2,'Kunal ne coaching ke liye website kholi'],[2.24,3.68,'Wahi purana shor!'],[3.7,4.66,'Bhaari banners'],[4.68,5.38,'Dhundhle vaade'],[5.4,6.8,'Lambe PDF syllabus'],[6.85,8.28,'2 minute mein mann oob gaya'],[8.31,10.35,'Tabhi dikhi decodespark.in'],[10.45,11.55,'Ghoomti 3D shield'],[13.68,14.85,'Final price? Locked!'],[14.94,16.0,'Saamne do raaste'],[21.28,22.6,'Copy-paste nahi, asli kaam'],[25.72,27.35,'Kyunki ye sab shuru hua, jab']];
+window.draw=(src,t)=>{const i=document.querySelector('#f');i.src=src;let h='';const r=t/K;
+ for(const[a,b,s]of C)if(r>=a&&r<b){const p=a==0?1:eo((r-a)/.18),top=r<8.3||r>25?1500:1580;h+=`<div class="c" style="top:${top}px;opacity:${p};transform:translateY(${(1-p)*18}px)"><span>${s}</span></div>`}
+ const e=22.75*K,o=1-ez((t-28.1)/.5),q=d=>eo((t-e-d)/.55)*o;
+ if(t>e-.1&&t<29){h+=`<div class="e" style="top:655px;font-size:92px;opacity:${q(.1)};transform:translateY(${(1-q(.1))*24}px)">decodespark.in</div><div class="e" style="top:784px;font-size:78px;font-variant-numeric:tabular-nums;opacity:${q(.3)}">7415525567</div><div class="e" style="top:896px;font-size:48px;letter-spacing:-1px;font-weight:600;color:#BFD3EC;opacity:${q(.5)}">decodespark77@gmail.com</div>`;
+  const k=eo((r-23.5)/.3)*(1-ez((r-25.55)/.2));h+=`<div class="e" style="top:1530px;opacity:${k};transform:scale(${.92+.08*k})"><span style="display:inline-block;background:#45DDF2;color:#04121b;border-radius:22px;padding:20px 40px;font-size:54px;letter-spacing:-1px">Comment DECODE</span></div>`}
+ const cut=t<9.2?1:t>29.4?ez((t-29.4)/.5):1-ez((t-9.2)/.5);
+ document.querySelector('#g').style.background=`radial-gradient(75% 62% at 50% 45%,#0000 40%,rgba(4,7,11,${.35+.45*cut}) 100%)`;
+ document.querySelector('#o').innerHTML=h;return i.decode()}
+</script>

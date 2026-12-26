@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:4600,height:2400}});await p.goto('file://'+__dirname+'/tex.html');await p.evaluate(()=>document.fonts.load('700 20px Sora'));await p.waitForTimeout(300);
+for(const i of ['w0','w1','w2','w3','w4','p0','p1','p2','cur','tag','off','mask','t0','t1'])await p.locator('#'+i).screenshot({path:__dirname+'/tex/'+i+'.png',omitBackground:true});await b.close()})()

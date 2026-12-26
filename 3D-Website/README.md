@@ -10,3 +10,9 @@ Source for the 38.75 s vertical ad (1080 x 1920, 24 fps).
 
 The scripts use absolute paths to the working folder they were made in, so change those paths before running.
 The logo, client website recordings and Mixkit footage and music are not stored here.
+
+## Kunal reel and unlock gate
+
+- `unlock-gate.html`: single-file 3D hero, tilt cards and unlock gate. Open it in a browser (loads three.js and the font online).
+- `kunal-reel/`: 30 second 9:16 looped reel. `k2.py` is the scene and acting, `char.py` the character, `over.html` the captions, `mixk.py` the sound, `reel-pack.md` the script, shot table, caption, DM and call script.
+- The Kunal character and motion clips come from Microsoft Rocketbox (MIT License, Copyright (c) 2020 Microsoft). They are not stored here.
