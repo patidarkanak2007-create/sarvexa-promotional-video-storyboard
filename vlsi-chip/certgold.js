@@ -1,0 +1,1 @@
+(async()=>{const{p,close}=await require('./serve')('certgold.html');await p.setViewportSize({width:1920,height:1358});await p.screenshot({path:'work/certtext.png',omitBackground:true});await close()})()

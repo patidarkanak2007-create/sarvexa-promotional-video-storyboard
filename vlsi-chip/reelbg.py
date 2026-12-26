@@ -9,7 +9,7 @@ for f in range(a,b):
     t=f/30;q=next(j for j,s in enumerate(P['sh']) if s[0]-1e-6<=t<s[1]-1e-6);A,_,_,sl=P['sh'][q];u=t-A
     for slot,n,st,z,cx,cy,m,v in sl:
         if n=='3d': i=cv2.imread(f'work/3d/{min(149,round((st+u*1.1)*30)):03d}.jpg')
-        elif n=='ct': i=cv2.imread(f'work/ct/main{min(424,round((st+u)*30)):03d}.jpg')
+        elif n=='ct': i=cv2.imread(f'work/cg/reel/{min(119,round(u*30)):03d}.jpg')
         else:
             if (q,slot) not in CL: CL[q,slot]=Clip(n)
             cl=CL[q,slot]

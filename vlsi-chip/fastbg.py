@@ -14,9 +14,10 @@ def frame(f):
     z=1.0+.05*u+.17*np.exp(-u/.10);z+=.03*np.exp(-min([t-b for b in strong if b<=t+1e-6] or [9])/.13);rot=(1 if k%2 else -1)*2.2*np.exp(-u/.12);m=0
     if n in('ct','ce','3d'):
         o=old(t);i=cv2.imread(f'work/3d/{max(0,min(149,round((o-30.8+.25)*F))):03d}.jpg' if n=='3d' else f'work/ct/main{max(0,min(424,round((o-53.35+.25)*F))):03d}.jpg' if n=='ct' else f'work/ct/end{max(0,min(86,round(u*F*1.5))):03d}.jpg')
+        if n=='ct' and 'seg' in PL: i=cv2.imread(f'work/cg/wide/{min(119,round(u*30)):03d}.jpg')
         zz=1.0;cx=cy=.5
         if n=='3d': z=1.0;rot=0 # labels are pinned to this model
-        elif n=='ct' and o>57: z=1+.10*np.exp(-u/.10)
+        elif n=='ct' and o>57: rot=0;z=1+.10*np.exp(-u/.10)
     else:
         st,zz,cx,cy,m=s[3:]
         if k not in CL: CL.clear();CL[k]=Clip(n)
