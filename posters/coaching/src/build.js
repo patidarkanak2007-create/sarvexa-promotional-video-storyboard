@@ -6,7 +6,7 @@ const L=(k,x,y,w,st='')=>`<img class="a" src="logo-${k}.png" style="left:${x}px;
 const T=(x,y,s,t,st='')=>`<div class="a" style="left:${x}px;top:${y}px;font-size:${s}px;${st}">${t}</div>`;
 const TC=(y,s,t,st='')=>`<div class="a" style="left:0;width:1080px;text-align:center;top:${y}px;font-size:${s}px;${st}">${t}</div>`;
 const B=(x,y,w,h,st='',t='')=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}">${t}</div>`;
-const con=(c,s=32,ig=true)=>`<div class="row" style="gap:16px;color:${c};font-size:${s}px;font-weight:600">${ic('phone',s+4)}${C.phone}</div>${ig?`<div class="row" style="gap:14px;color:${c};font-size:${s}px;font-weight:600">${IG(s+6)}${C.insta}</div>`:''}`;
+const con=(c,s=32,ig=true)=>`<div class="row" style="gap:16px;color:${c};font-size:${s}px;font-weight:600">${ic(C.phone?'phone':'send',s+4)}${C.phone||'DM Us to Join'}</div>${ig?`<div class="row" style="gap:14px;color:${c};font-size:${s}px;font-weight:600">${IG(s+6)}${C.insta}</div>`:''}`;
 const foot=(y,h,bg,c)=>B(0,y,1080,h,`background:${bg};display:flex;align-items:center;justify-content:space-between;padding:0 64px`,con(c));
 const shadow=(x,y,w,h=40,o=.45)=>B(x,y,w,h,`border-radius:50%;background:rgba(0,0,0,${o});filter:blur(18px)`);
 const line='<svg viewBox="0 0 200 80" style="width:100%"><path d="M4 66 C30 40 45 62 70 48 S110 58 130 34 S170 30 196 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>';
@@ -49,7 +49,7 @@ ${shadow(400,1104,300,30,.4)}${P(446,436,248)}
 ${chip(70,690,'video','Reels &amp; Video','#ff1f8f')}${chip(690,470,'search','SEO &amp; Google','#12a5ff')}${chip(700,790,'megaphone','Ads &amp; Marketing','#6d9200')}${chip(76,826,'pen-tool','Graphic Design','#12a5ff')}
 ${T(76,950,33,'Skill seekho.<br>Kaam karke dikhao.<br>Career banao.','font-weight:700;color:#071426;line-height:1.3')}
 ${B(740,956,264,130,'background:#071426;color:#fff;transform:rotate(3deg);border-radius:14px;display:grid;place-items:center;text-align:center;font-family:archivo;font-size:36px;line-height:1.1','NEW<br>BATCH')}
-${B(64,1140,952,120,'background:#071426;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#fff',`<div style="font-size:26px;font-weight:600;line-height:1.15">ADMISSIONS<br>OPEN FOR</div><div style="font-family:archivo;font-size:84px;color:#b8f400">2027</div><div style="background:#b8f400;color:#071426;border-radius:14px;padding:16px 28px;font-size:32px;font-weight:800">CALL NOW</div>`)}
+${B(64,1140,952,120,'background:#071426;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#fff',`<div style="font-size:26px;font-weight:600;line-height:1.15">ADMISSIONS<br>OPEN FOR</div><div style="font-family:archivo;font-size:84px;color:#b8f400">2027</div><div style="background:#b8f400;color:#071426;border-radius:14px;padding:16px 28px;font-size:32px;font-weight:800">${C.phone?'CALL NOW':'DM NOW'}</div>`)}
 ${B(64,1282,952,40,'display:flex;justify-content:space-between',con('#071426',28))}</body>`};
 pg['05-degree-skill']=()=>`<body style="background:#f6b71a"><svg class="a" width="1080" height="1350"><path d="M0 380 L700 1350 H0Z" fill="#e5a30d" opacity=".55"/><path d="M0 1060 H1080 V1350 H0Z" fill="#eaaa12"/></svg>
 ${L('dark',64,54,230)}${TC(196,104,'Degree hai.','font-family:kalam;color:#111219;line-height:1.15')}${TC(306,104,'Ab skill bhi lo.','font-family:kalam;color:#fff;line-height:1.15;text-shadow:0 3px 14px rgba(140,80,0,.45)')}
