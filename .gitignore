@@ -33,3 +33,7 @@ decode-spark/video/clips4k/
 decode-spark/video/spark-*.wav
 decode-spark/video/admission-*.wav
 decode-spark/video/listadm.txt
+# the owner's photo stays out of git
+decode-spark/poster/person.png
+decode-spark/poster/qr.svg
+decode-spark/poster/curtain.png

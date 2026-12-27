@@ -1,0 +1,3 @@
+// node render.js [scale] [out folder] [poster numbers]: PNGs of the posters. Scale 3 gives 3240 x 4050.
+const {chromium}=require('playwright');(async()=>{const [s=3,o='../output/posters',n='12345']=process.argv.slice(2);const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:+s});await p.goto('file://'+__dirname+'/posters.html');await p.waitForFunction('window.ready');
+for(const i of n){await p.evaluate(i=>document.querySelectorAll('.po').forEach(e=>e.style.display=e.id=='p'+i?'block':'none'),i);await p.screenshot({path:`${o}/DecodeSpark-Poster-${i}.png`})}await b.close()})()
