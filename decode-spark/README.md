@@ -21,6 +21,6 @@ Voice: Veena, speaker maitri, Apache 2.0 (`video/vo.py`, lines in `script-hi.jso
 
 `cd decode-spark/video && bash admission-build.sh` renders `admission.html` to `output/DecodeSpark-Admission-Ad-9x16-4K.mp4` (clips: `clips.sh 4k` and `spark-clips.sh`; set `PY` to a Python with numpy and soundfile). Times are in `admission-sync.js`, voice lines in `tts-admission/`.
 
-## Posters (23, 4:5)
+## Posters (23 + a 10-page carousel, 4:5)
 
-`cd decode-spark/poster && node render.js` writes 3240 x 4050 PNGs to `output/posters/` (1-5 `posters.html`, 6-15 `posters2.html`, 16-23 `posters3.html`). Not stored here, needed first: `person.png` (cut-out of the owner's photo, 1882 x 3344), `curtain.png` (`curtain.py`), `qr.svg` (QR of https://decodespark.in), `cert-photo.jpg` (copy from `video/`) and `chair.jpg` (Pexels photo 18721873).
+`cd decode-spark/poster && node render.js` writes 3240 x 4050 PNGs to `output/posters/` (1-5 `posters.html`, 6-15 `posters2.html`, 16-23 `posters3.html`, 24-33 `posters4.html`: the Data Analyst carousel). Not stored here, needed first: `person.png` (cut-out of the owner's photo, 1882 x 3344), `person-pocket.png` (second pose, 986 x 3344), `curtain.png` (`curtain.py`), `qr.svg` (QR of https://decodespark.in), `cert-photo.jpg` (copy from `video/`) and `chair.jpg` (Pexels photo 18721873).
