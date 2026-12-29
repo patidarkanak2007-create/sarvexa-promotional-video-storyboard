@@ -1,0 +1,35 @@
+// Text badalne ke baad: node build.js
+const fs=require('fs'),{chromium}=require('playwright');
+const HANDLE='@pixelrisemedia2026',NAME='PixelRise Media',COL='#62ccff',INK='#0d0f16';
+const box=(x,y,w,h,s,t='')=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${s}">${t}</div>`;
+const hl=t=>`<span class="hl"><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M10 10 L272 3 L270 9 L294 12 L289 34 L299 40 L296 72 L30 78 L32 72 L4 70 L9 44 L1 38Z" fill="${COL}"/></svg><b>${t}</b></span>`;
+const svg=(b,sw=9)=>`<svg class="a" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const out=(c,r)=>[0,45,90,135,180,225,270,315].map(d=>`drop-shadow(${(r*Math.cos(d*Math.PI/180)).toFixed(1)}px ${(r*Math.sin(d*Math.PI/180)).toFixed(1)}px 0 ${c})`).join(' ');
+const pic=(f,x,y,w,o={})=>`<img class="a" src="${f}" style="left:${x}px;top:${y}px;width:${w}px;filter:${o.bw?'grayscale(1) contrast(1.12) ':''}${o.o?out(o.o,4):'drop-shadow(10px 10px 14px rgba(0,0,0,.22))'};${o.flip?'transform:scaleX(-1)':''}">`;
+const H=(y,s,t)=>`<div class="a h" style="top:${y}px;font-size:${s}px">${t}</div>`,Sb=(y,s,t)=>`<div class="a s" style="top:${y}px;font-size:${s}px">${t}</div>`;
+const list=(y,a)=>`<div class="a s" style="top:${y}px;font-size:43px;line-height:1.52">${a.map(t=>`<div>•&ensp;${t}</div>`).join('')}</div>`;
+const share=`<div class="a f" style="left:60px">Share it <svg width="50" height="42" viewBox="0 0 24 20"><path d="M14 0 L24 8.5 L14 17 V12 C7 12 3 14 0 20 C0 11 5 5 14 5Z" fill="${INK}"/></svg></div>`,
+save=`<div class="a f" style="right:60px">Save it <svg width="30" height="40" viewBox="0 0 15 20"><path d="M0 0 H15 V20 L7.5 13.5 L0 20Z" fill="${INK}"/></svg></div>`;
+const laptop=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="30" y="0" width="240" height="160" rx="14" fill="#fff"/><path d="M0 184 H300 L282 206 H18Z" fill="${COL}"/><path d="M112 52 L82 80 L112 108 M188 52 L218 80 L188 108 M162 42 L138 118"/></g>`;
+const bulb=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M45 130 C45 100 10 95 10 55 A50 50 0 0 1 110 55 C110 95 75 100 75 130Z" fill="#ffd84d"/><path d="M45 148 H75 M50 164 H70"/></g>`;
+const slides={
+1:H(196,88,`Kuch Students IT Mein<br>${hl('Aage')} Kyun Nikal<br>Jaate Hain?`)+Sb(494,42,'(Aur baaki wahin atke rehte hain)')
+ +svg(`<path d="M150 590 C160 740 260 850 420 880"/><path d="M372 832 L424 881 L362 912"/>`,11)+pic('person.png',440,600,680,{bw:1,o:COL})+share,
+2:H(196,82,`Aage Badhne Wale<br>${hl('Students:')}`)+list(392,['Roz thodi practice karte hain','Basics strong rakhte hain','Khud projects banate hain','Doubt turant poochte hain'])
+ +svg(`<path d="M330 800 L398 836 M306 900 L382 906 M392 716 L436 776 M742 800 L812 752 M766 890 L846 872 M690 740 L724 676"/>`)+pic('person.png',368,742,480)+share+save,
+3:H(196,82,`Atke Hue ${hl('Students:')}`)+list(300,['Sirf videos dekhte rehte hain','Practice nahi karte','Baar baar course badalte hain','Doubt poochne se darte hain'])
+ +svg(`<path d="M170 620 C160 790 250 900 400 940"/><path d="M350 894 L404 941 L340 968"/><g transform="translate(150 985)"><rect x="0" y="0" width="230" height="150" rx="14" fill="#fff"/><path d="M92 45 L148 75 L92 105Z" fill="${COL}"/><path d="M20 128 H210"/></g>`)+pic('person-half.png',470,770,610,{bw:1,flip:1})+share+save.replace('class="a f"','class="a f w"'),
+4:H(196,82,`IT Talent Nahi,<br>${hl('Practice')} Hai`)+Sb(382,42,'Sahi guidance ho to<br>seekhna aasan ho jata hai.')
+ +svg(laptop(66,676,.92)+`<path d="M250 640 C290 580 400 552 530 566"/><path d="M490 530 L536 567 L486 598"/>`+bulb(850,840,1.25)+`<g><path d="M790 680 H960 V780 H870 L838 812 V780 H790Z" fill="#8fe0a0"/><path d="M822 714 H928 M822 746 H900"/></g><g transform="translate(120 950)"><path d="M0 170 H240 M0 0 V170"/><path d="M36 170 V120 H72 V170 M96 170 V84 H132 V170 M156 170 V40 H192 V170" fill="${COL}"/></g>`,8)
+ +box(566,512,460,120,`font:104px bg;letter-spacing:4px;color:#fff;-webkit-text-stroke:5px ${INK};paint-order:stroke fill;text-shadow:3px 3px 0 ${INK},6px 6px 0 ${INK},9px 9px 0 ${INK},12px 12px 0 ${INK};transform:rotate(-3deg)`,'PRACTICE')+pic('person.png',384,668,420)+share+save,
+5:H(196,88,`IT Course Ke Liye<br>${hl('Ready Ho?')}`)
+ +svg(`<circle cx="800" cy="330" r="10" fill="${INK}"/><path d="M800 330 C960 360 1010 520 930 640 C880 716 790 716 800 660 C812 604 890 640 860 720 C840 770 800 800 760 812"/><path d="M806 772 L756 814 L820 832"/>`+laptop(540,470,.82)+`<path d="M92 678 L142 730 M190 610 L214 676 M46 780 L112 798"/>`)
+ +pic('person-half.png',0,690,640)
+ +box(668,880,352,214,`background:${INK};border-radius:28px;color:#fff;padding:34px 0 0;text-align:center;transform:rotate(-2deg)`,`<div style="font:600 34px m">DM karo</div><div style="font:700 60px/1.2 ls;color:${COL};margin-top:6px">IT COURSE</div><div style="font:600 27px m;margin-top:4px">aur details pao</div>`)+save};
+const css=`@font-face{font-family:ls;src:url(fonts/ls.woff2)}@font-face{font-family:m;font-weight:400;src:url(fonts/m4.woff2)}@font-face{font-family:m;font-weight:600;src:url(fonts/m6.woff2)}@font-face{font-family:bg;src:url(fonts/bg.woff2)}*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;color:${INK};background:linear-gradient(#dfe1e5 2px,transparent 2px) 0 40px/90px 90px,linear-gradient(90deg,#dfe1e5 2px,transparent 2px) 44px 0/90px 90px,#fcfcfc}
+.a{position:absolute}.h{left:60px;font-family:ls;font-weight:700;line-height:1.08;letter-spacing:-.015em;white-space:nowrap}.s{left:62px;font-family:m;line-height:1.3;white-space:nowrap}
+.hl{position:relative;display:inline-block;padding:0 14px;margin:0 -6px}.hl svg{position:absolute;left:0;top:-6%;width:100%;height:100%}.hl b{position:relative}
+.f{bottom:50px;font:600 40px m;display:flex;align-items:center;gap:16px}.w{background:#fcfcfc;padding:10px 18px;border-radius:14px;margin:0 -18px -10px 0}`;
+const head=`<div class="a" style="left:54px;top:44px;display:flex;align-items:center;gap:18px"><div style="width:96px;height:96px;border-radius:50%;background:#fff;border:3px solid ${COL};display:grid;place-items:center"><img src="mark.png" style="width:66px"></div><div><div style="font:600 32px/1.2 m">${HANDLE}</div><div style="font:400 26px/1.3 m">${NAME} | IT Course</div></div></div><svg class="a" style="right:0;top:0" width="250" height="170" fill="none" stroke="${COL}" stroke-width="8" stroke-linecap="round"><path d="M20 56 L82 -8 M56 112 L166 -8 M112 150 L250 4 M178 160 L256 84 M44 -8 L198 162 M112 -8 L250 134 M182 -8 L256 62"/></svg>`;
+(async()=>{const b=await chromium.launch();await Promise.all(Object.entries(slides).map(async([n,h])=>{const f=`${__dirname}/.${n}.html`;fs.writeFileSync(f,`<!doctype html><meta charset=utf-8><style>${css}</style><body>${head}${h}`);const p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file://'+f);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${__dirname}/../it-course-${n}.png`});fs.unlinkSync(f)}));await b.close()})();
