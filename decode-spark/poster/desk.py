@@ -29,11 +29,17 @@ for x in range(E*k+X*k):
 g=np.random.default_rng(5).normal(0,1,(C.shape[0],1+(E+88)*k//60));g=cv2.resize(g,((E+88)*k,C.shape[0]),interpolation=cv2.INTER_CUBIC);C[:,:(E+88)*k,:3]+=(g*2.2)[...,None]*(C[:,:(E+88)*k,3:]>0)
 n=(E+X)*k;m=np.clip((np.arange(C.shape[1])-(E+88)*k)/((X-88)*k),0,1)[None,:,None];C[:,:n]=np.where(C[:,:n,3:]>0,C[:,:n]*(1-m[:,:n])+np.where(O[:,:n,3:]>0,O[:,:n],C[:,:n])*m[:,:n],O[:,:n])
 C[:,:18,3]*=0
-# Decode Spark logo as a die-cut sticker on the laptop lid, in the lid's own perspective
-L=cv2.imread('logo_full.png',-1).astype(np.float32);p=60;L=cv2.copyMakeBorder(L,p,p,p,p,cv2.BORDER_CONSTANT,value=(0,0,0,0));lh,lw=L.shape[:2];a=L[...,3:]/255
-o=cv2.GaussianBlur(cv2.dilate(a[...,0],e(int(lw*.022)|1)),(0,0),1.5)[...,None];Z=np.dstack([L[...,:3]*a+244*(1-a),o*255])
-q=cv2.getPerspectiveTransform(np.float32([(0,0),(1,0),(1,1),(0,1)]),np.float32([(700,757),(1184,738),(1090,1122),(608,1168)]))
-sw=.50;sh=sw*484/395*lh/lw;b=np.float32([[(.5-sw/2,.48-sh/2),(.5+sw/2,.48-sh/2),(.5+sw/2,.48+sh/2),(.5-sw/2,.48+sh/2)]]);b=cv2.perspectiveTransform(b,q)[0]*k+[E*k,0]
-Z[...,:3]*=Z[...,3:]/255;Z=cv2.warpPerspective(Z,cv2.getPerspectiveTransform(np.float32([(0,0),(lw,0),(lw,lh),(0,lh)]),np.float32(b)),(C.shape[1],C.shape[0]),flags=cv2.INTER_AREA)
-za=Z[...,3:]/255;sd=cv2.GaussianBlur(np.roll(za[...,0],4,0),(0,0),5)[...,None]*.3;C[...,:3]=(C[...,:3]*(1-sd))*(1-za)+Z[...,:3]*.95
+# laptop lid mark (apple.png, dark polished like the real lid) in the lid's own perspective
+A=cv2.GaussianBlur(cv2.imread('apple.png',-1)[...,3],(0,0),2);lh,lw=A.shape;q=cv2.getPerspectiveTransform(np.float32([(0,0),(1,0),(1,1),(0,1)]),np.float32([(700,757),(1184,738),(1090,1122),(608,1168)]))
+sw=.155;sh=sw*484/395;b=np.float32([[(.5-sw/2,.49-sh/2),(.5+sw/2,.49-sh/2),(.5+sw/2,.49+sh/2),(.5-sw/2,.49+sh/2)]]);b=cv2.perspectiveTransform(b,q)[0]*k+[E*k,0]
+A=cv2.resize(A,(300,300),interpolation=cv2.INTER_AREA);z=cv2.warpPerspective(A,cv2.getPerspectiveTransform(np.float32([(0,0),(300,0),(300,300),(0,300)]),np.float32(b)),(C.shape[1],C.shape[0]),flags=cv2.INTER_LINEAR).astype(np.float32)/255
+lit=cv2.GaussianBlur(np.roll(z,2,0),(0,0),1);C[...,:3]+=((lit-z).clip(0,1)*38)[...,None]
+yy=np.linspace(0,1,C.shape[0])[:,None];shade=(62-26*np.clip((yy*C.shape[0]/k-880)/140,0,1))[...,None];C[...,:3]=C[...,:3]*(1-z[...,None])+shade*np.float32([1.04,1,1])*z[...,None]
+# Decode Spark logo printed on the mug: navy letters turned white for the black mug, bent round the cylinder
+L=cv2.imread('logo_full.png',-1).astype(np.float32);ys,xs=np.where(L[...,3]>20);L=L[ys.min():ys.max()+1,xs.min():xs.max()+1];a=L[...,3:]/255;nv=(L[...,0:1]>L[...,2:3]);L[...,:3]=np.where(nv,246,L[...,:3])
+lw=600;lh=int(L.shape[0]*lw/L.shape[1]);a=cv2.resize(a,(lw,lh),interpolation=cv2.INTER_AREA);c3=cv2.resize(L[...,:3]*(L[...,3:]/255),(lw,lh),interpolation=cv2.INTER_AREA)
+cx,R,wd,cy=229.5,71,112,1108;x0,x1,y0,y1=160,300,1040,1184;yg,xg=np.mgrid[y0*k:y1*k,x0*k:x1*k].astype(np.float32);th=np.arcsin(np.clip((xg/k-cx)/R,-.999,.999));hd=wd*lh/lw
+mx=(th*R/wd+.5)*lw;my=((yg/k-(cy-9*(1-np.cos(th))))/hd+.5)*lh
+ma=cv2.remap(a,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR);mc=cv2.remap(c3,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR);sh=(.72+.28*np.cos(th*1.15))[...,None]
+W=(slice(y0*k,y1*k),slice((E+x0)*k,(E+x1)*k));C[W][...,:3]=C[W][...,:3]*(1-ma[...,None])+mc*sh
 cv2.imwrite(sys.argv[4],C.clip(0,255).astype(np.uint8)[:, :(E+1147)*k])
