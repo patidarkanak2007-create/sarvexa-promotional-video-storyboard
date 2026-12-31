@@ -43,6 +43,15 @@ ${bar(44,120,'megaphone','Ads','#fff','#b9ccf5','#0d1020')}${bar(170,200,'globe'
 <svg class="a" width="1080" height="1350" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="22"><path d="M52 1040 L224 960 L350 876 L492 756"/><path d="M436 758 L494 754 L488 812"/></g><g stroke="#0d1020" stroke-width="11"><path d="M52 1040 L224 960 L350 876 L492 756"/><path d="M436 758 L494 754 L488 812"/></g></svg>
 <img class="a" src="person2.png" style="right:0;top:412px;width:540px;filter:drop-shadow(-6px 6px 12px rgba(5,15,60,.3))">
 ${foot('#0d1020','#fff')}</body>`};
+pg['1d-new-year-clean']=()=>{const bar=(x,h,bg)=>B(x,1256-h,86,h,`background:${bg};border-radius:12px 12px 0 0`);
+return `<body style="background:linear-gradient(165deg,#fff 35%,#dce7ff)"><svg class="a" width="1080" height="1350"><circle cx="835" cy="880" r="335" fill="#0066ff"/></svg>
+${Lg('dark',64,54,220)}${T(66,196,66,'Happy','font-weight:600;color:#0d1020;line-height:1.1')}
+${T(57,258,189,'NEW YEAR','font-weight:900;color:#0d1020;line-height:1;letter-spacing:-.035em')}
+${T(54,436,216,'2027','font-weight:900;color:#0066ff;line-height:1;letter-spacing:-.035em')}
+${T(66,690,41,'Your business needs<br><b style="color:#0066ff;font-weight:800;font-size:54px">a growth plan.</b>','font-weight:600;color:#0d1020;line-height:1.28')}
+${bar(66,90,'#c3d6ff')}${bar(170,150,'#8fb4ff')}${bar(274,215,'#0066ff')}${bar(378,290,'#0d1020')}
+<img class="a" src="person2.png" style="right:0;top:448px;width:517px">
+${foot('#0d1020','#fff')}</body>`};
 pg['2-our-services']=()=>{const pl=(x,y,i,t)=>B(x-8,y,474,122,'transform:rotate(6deg);background:linear-gradient(100deg,#ffe07a,#f5b92c 60%,#e79f17);border-radius:18px;box-shadow:0 3px 0 #c98310,0 7px 0 #a86a08,0 12px 0 #7d4d04,0 30px 34px rgba(0,0,0,.55);display:flex;align-items:center;gap:26px;padding:0 34px;color:#0c1020;font-size:31px;font-weight:800;line-height:1.16',`${ic(i,56)}<i style="width:2px;height:70px;background:#0c102055"></i><span>${t}</span>`);
 return `<body style="background:radial-gradient(circle at 40% 55%,#1b2850,#070a16 72%)">${fw(975,190,180,'#ffc64a','#fff1c0')}${fw(150,390,150,'#1a8cff','#ff4fc3',38)}
 ${Lg('light',60,50,230)}${TC(140,112,'Our 2027','font-family:gv;color:#ffd978;line-height:1.1')}${TC(232,128,'SERVICES','font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.01em')}
